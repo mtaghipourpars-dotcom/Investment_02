@@ -71,6 +71,8 @@ Reference documents:
 
 ## 3. Initial reuse decision
 
+The detailed file-level preliminary findings and evidence register are maintained in [asset-audit.md](asset-audit.md). This pilot document remains the workflow and status record; it does not duplicate the full audit.
+
 These are preliminary decisions based on static inspection, not final migration approvals.
 
 | Asset | Preliminary disposition | Reason / next check |
