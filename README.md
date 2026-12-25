@@ -19,6 +19,7 @@ The separate Company repository is for company-wide governance, cross-product de
 - [Iranian product model](docs/iran-market-product-model.md)
 - [Opportunity research track](docs/opportunity-research-track.md)
 - [Agent architecture](docs/agent-architecture.md)
+- [Agent operating pilot — Portfolio Intelligence](docs/agent-operating-pilot.md)
 - [Product roadmap](docs/roadmap.md)
 - [Decision log](docs/decision-log.md)
 - [Prior discussion archive and evidence register](docs/prior-discussions-and-evidence.md)
