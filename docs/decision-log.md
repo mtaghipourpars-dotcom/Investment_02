@@ -9,7 +9,7 @@
 
 ## DEC-002 — Separate product repository
 - **Date:** 2026-12-25
-- **Decision:** All Investment_02 product-specific decisions, plans, requirements, research, technical work and changes are stored in `mtaghipourpars-dotcom/Investment_02`.
+- **Decision:** All Investment_02 product-specific decisions, plans, requirements, research, technical work and changes are stored in mtaghipourpars-dotcom/Investment_02.
 - **Company repository:** company-wide governance and cross-product agreements only.
 - **Previous Investment repository:** historical/technical reference; no further product changes there unless explicitly approved.
 - **Status:** Approved by product owner.
@@ -43,3 +43,15 @@
 - **Date:** 2026-12-25
 - **Decision:** Use Morningstar, Seeking Alpha, Sharesight and TradingView as relevant benchmark families; use robo-advisors as contrast, not the chosen product model.
 - **Status:** Initial desk benchmark; detailed hands-on competitive review remains future work.
+
+## DEC-009 — Agentic opportunity research with human execution
+- **Date:** 2026-12-25
+- **Decision:** Agents may dynamically discover research candidates, select approved analyses, propose falsifiable new hypotheses/tools and run backtests in an isolated research environment. The investor remains responsible for all investment decisions and execution.
+- **Controls:** deterministic services own data, calculations, scoring and backtest mechanics; agents orchestrate and interpret. New methods require validation, independent challenge and versioned approval before production use. No order placement or autonomous strategy promotion.
+- **Status:** Approved product direction; detailed implementation and validation remain staged.
+
+## DEC-010 — Iran market opportunity research track
+- **Date:** 2026-12-25
+- **Decision:** Preserve the previously discussed Iran-market opportunity discovery problem as a product research track: scan a supported universe, monitor meaningful condition changes during the local session, and deliver evidence-linked research briefs/alerts for a time-constrained self-directed investor.
+- **Constraints:** TSETMC/BRSAPI access, the reported historical database, candidate universe, session calendar and execution assumptions must be audited. Public action-oriented rankings/signals remain gated by legal review and validation.
+- **Status:** Approved as a research track, not as an unconditional public feature commitment.
