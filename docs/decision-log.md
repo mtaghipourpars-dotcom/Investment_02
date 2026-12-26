@@ -61,3 +61,9 @@
 - **Decision:** Investment_02 must be architected and verified for 1,000 concurrent users; every user must have a complete and useful personal profile; Safety & Security is a non-negotiable, release-blocking requirement.
 - **Controls:** 1,000-user capacity must be demonstrated through realistic load testing, not inferred from architecture claims. Profile design must be purpose-limited and user-controllable. Security and privacy must be built into identity, authorisation, tenant isolation, data, APIs, agent workflows, operations and release gates.
 - **Status:** Approved by product owner. Detailed performance SLOs, workload mix and implementation choices remain to be validated and documented in [non-functional-requirements.md](non-functional-requirements.md).
+
+## DEC-012 — Integrated product architecture before detailed technical architecture
+- **Date:** 2026-12-26
+- **Decision:** Before major technical implementation or locking the technology stack, complete an integrated product architecture through the following sequence: (1) reverse-engineer leading international products and extract proven capabilities/workflows; (2) localize them for Iran; (3) analyze leading domestic products and competitors and incorporate relevant strengths; (4) consolidate into one integrated capability map, domain model, user journeys and staged release architecture; (5) validate the product architecture; (6) derive the technical architecture and implementation stack.
+- **Principles:** The product is one integrated architecture developed incrementally, not a collection of disconnected clones. Competitor features are evidence to evaluate, not requirements to copy. Use lawful public documentation, legitimate demos and observed workflows; do not access private data or proprietary source code without authorization.
+- **Status:** Approved by product owner. See [integrated-product-architecture.md](integrated-product-architecture.md).
