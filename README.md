@@ -3,17 +3,14 @@
 **Product direction:** An intelligent research, discovery and portfolio decision-support companion for individual investors in Iran. The investor remains in control: the product does not take custody of assets, place trades, or autonomously manage/rebalance a portfolio.
 
 ## Product promise
-
 Help an individual investor understand their financial position, discover and compare investment opportunities, monitor risks and relevant changes, and make better-informed decisions — while keeping the final decision and execution with the investor.
 
 ## Source of truth
-
 This repository is the canonical home for all product-specific decisions, requirements, research, plans, designs, technical work and operating procedures for Investment_02. From 2026-12-25 onward, new product changes belong here.
 
 The separate Company repository is for company-wide governance, cross-product decisions and collaboration rules. The previous Investment repository is a historical/technical reference and initial code-review baseline; it is not the active product source of truth unless a specific migration is approved and documented here.
 
 ## Start here
-
 - [Product charter](docs/product-charter.md)
 - [Global model benchmark and validation](docs/global-benchmark-and-validation.md)
 - [Iranian product model](docs/iran-market-product-model.md)
@@ -21,12 +18,12 @@ The separate Company repository is for company-wide governance, cross-product de
 - [Agent architecture](docs/agent-architecture.md)
 - [Agent operating pilot — Portfolio Intelligence](docs/agent-operating-pilot.md)
 - [Preliminary asset audit — Portfolio Intelligence](docs/asset-audit.md)
+- [Non-functional requirements — capacity, profile and security](docs/non-functional-requirements.md)
 - [Product roadmap](docs/roadmap.md)
 - [Decision log](docs/decision-log.md)
 - [Prior discussion archive and evidence register](docs/prior-discussions-and-evidence.md)
 
 ## Operating rules
-
 1. Preserve the self-directed model: ideas, research and decision support from the product; investment decisions and execution by the user.
 2. Agents may discover hypotheses and run sandbox research/backtests, but cannot place orders or autonomously promote a new live strategy.
 3. Do not promise returns, certainty, or guaranteed buy/sell timing.
@@ -36,7 +33,7 @@ The separate Company repository is for company-wide governance, cross-product de
 7. Validate willingness to pay with a focused demo before building a broad platform.
 8. Record every durable decision and convert completed recurring processes into reusable playbooks.
 9. Keep company-level governance in Company; keep all Investment_02 product work here.
+10. Treat 1,000 concurrent users, useful user profiles and Safety & Security as foundational product requirements; see the non-functional requirements document.
 
 ## Status
-
 Strategic direction: Self-directed investing. Initial commercial demo recommendation: Portfolio Intelligence; opportunity discovery and research is a core subsequent capability and may be researched in parallel in a sandbox. Market demand, willingness to pay, data rights/quality, and legal product boundaries remain validation items — not proven facts.
