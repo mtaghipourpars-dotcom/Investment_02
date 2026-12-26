@@ -55,3 +55,9 @@
 - **Decision:** Preserve the previously discussed Iran-market opportunity discovery problem as a product research track: scan a supported universe, monitor meaningful condition changes during the local session, and deliver evidence-linked research briefs/alerts for a time-constrained self-directed investor.
 - **Constraints:** TSETMC/BRSAPI access, the reported historical database, candidate universe, session calendar and execution assumptions must be audited. Public action-oriented rankings/signals remain gated by legal review and validation.
 - **Status:** Approved as a research track, not as an unconditional public feature commitment.
+
+## DEC-011 — Foundational capacity, profile and security requirements
+- **Date:** 2026-12-26
+- **Decision:** Investment_02 must be architected and verified for 1,000 concurrent users; every user must have a complete and useful personal profile; Safety & Security is a non-negotiable, release-blocking requirement.
+- **Controls:** 1,000-user capacity must be demonstrated through realistic load testing, not inferred from architecture claims. Profile design must be purpose-limited and user-controllable. Security and privacy must be built into identity, authorisation, tenant isolation, data, APIs, agent workflows, operations and release gates.
+- **Status:** Approved by product owner. Detailed performance SLOs, workload mix and implementation choices remain to be validated and documented in [non-functional-requirements.md](non-functional-requirements.md).
