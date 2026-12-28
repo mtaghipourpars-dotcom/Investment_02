@@ -1,0 +1,110 @@
+{
+  "classification": "LOCAL_SYNTHETIC_HTTP_LOAD_NOT_PRODUCTION",
+  "mode": "warm",
+  "warmupSec": 1.32,
+  "date": "2026-12-28T16:53:57.097Z",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "logicalCPUs": 9,
+  "memoryGB": 9.73,
+  "database": "SQLite WAL on temporary disk",
+  "vus": 1000,
+  "rounds": 3,
+  "completed": 1000,
+  "peakActiveJourneys": 1000,
+  "peakClientInflight": 1000,
+  "peakHandlers": 1000,
+  "requests": 17200,
+  "durationSec": 12.12,
+  "rps": 1336.88,
+  "latencyMs": {
+    "count": 16200,
+    "p50": 718.3,
+    "p95": 1140.11,
+    "p99": 1154.91,
+    "max": 1205.82
+  },
+  "byRoute": {
+    "me": {
+      "count": 3000,
+      "p50": 774.84,
+      "p95": 929.64,
+      "p99": 940.18,
+      "max": 942.68
+    },
+    "profile": {
+      "count": 3000,
+      "p50": 769.26,
+      "p95": 1146.71,
+      "p99": 1169.26,
+      "max": 1205.82
+    },
+    "portfolio": {
+      "count": 3000,
+      "p50": 479.73,
+      "p95": 735.06,
+      "p99": 737.15,
+      "max": 772.41
+    },
+    "decision": {
+      "count": 1000,
+      "p50": 1140.04,
+      "p95": 1155.77,
+      "p99": 1156.61,
+      "max": 1156.96
+    },
+    "activity": {
+      "count": 3000,
+      "p50": 623.44,
+      "p95": 861.62,
+      "p99": 862.34,
+      "max": 863.08
+    },
+    "order": {
+      "count": 200,
+      "p50": 793.21,
+      "p95": 1060.98,
+      "p99": 1064.93,
+      "max": 1065.39
+    },
+    "history": {
+      "count": 3000,
+      "p50": 716.05,
+      "p95": 1058.71,
+      "p99": 1064.94,
+      "max": 1065.59
+    }
+  },
+  "failures": 0,
+  "firstFailures": [],
+  "rssPeakMB": 297.91,
+  "eventLoopP99Ms": 676.86,
+  "dbBytes": 5910528,
+  "expected": {
+    "users": 1000,
+    "profiles": 3000,
+    "decisions": 1000,
+    "verified": 100,
+    "audit": 7200
+  },
+  "actual": {
+    "users": 1000,
+    "profiles": 3000,
+    "decisions": 1000,
+    "verified": 100,
+    "audit": 7200
+  },
+  "integrity": true,
+  "provisionalGate": {
+    "p95Ms": 500,
+    "p99Ms": 1500,
+    "zeroErrors": true,
+    "result": "NOT_PASS_OR_REDUCED_SCOPE"
+  },
+  "limitations": [
+    "loopback, one Node process, synthetic authentication and small rows",
+    "no real Internet, production D1/PostgreSQL, live market, agent/report workload, provider, multi-instance, cache failure or sustained soak",
+    "client and server share machine; capacity cannot be inferred for production"
+  ]
+}

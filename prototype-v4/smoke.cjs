@@ -3,6 +3,7 @@ const els=new Map(),el=id=>{if(!els.has(id))els.set(id,{innerHTML:'',textContent
 const ctx=vm.createContext({window:{addEventListener(){}},document:{getElementById:el,body:{classList:{remove(){}}},querySelectorAll(){return[]}},requestAnimationFrame(){},setTimeout(){},clearTimeout(){},Intl,console});ctx.window.scrollTo=()=>{};
 vm.runInContext(fs.readFileSync('dist/catalog.js','utf8')+'\nconst {CAPABILITIES,REFERENCE}=window;',ctx);
 vm.runInContext(fs.readFileSync('dist/commercial.js','utf8'),ctx);
+vm.runInContext(fs.readFileSync('dist/ops.js','utf8'),ctx);
 vm.runInContext(fs.readFileSync('dist/app.js','utf8'),ctx);
 const check=(expr,msg)=>assert.ok(vm.runInContext(expr,ctx),msg);
 check('CAPABILITIES.length===33 && new Set(CAPABILITIES.map(c=>c.id)).size===33 && CAPABILITIES.reduce((n,c)=>n+c.deps.length,0)===125','canonical catalogue');
