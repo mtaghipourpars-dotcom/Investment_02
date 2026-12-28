@@ -330,15 +330,9 @@ The final sequence must reflect the reverse-engineering findings, user evidence,
 
 ## 12. Current status and next work
 
-**Current status:** Initial global and domestic desk research exists, but no complete feature-by-feature teardown or approved integrated product architecture exists yet.
+2026-12-28 — Four international research documents are available. The [Iranian market comparison](competitive-research/iran-landscape.md) covers 43 domestic products and adjacent services at public-source level. The [Features & Functions catalogue](features-and-functions.md) maps the A–K capabilities to acceptance examples and proposed release priorities.
 
-**Next work:**
-1. Complete detailed international teardowns, beginning with Sharesight and Morningstar for portfolio intelligence, then Seeking Alpha and TradingView for research and monitoring.
-2. Produce a capability-by-capability comparison with screenshots/workflow evidence where legitimately available.
-3. Create the localization and feature disposition matrix.
-4. Complete domestic competitor teardown as a distinct subsequent stage.
-5. Consolidate into version 1.0 of this integrated product architecture.
-6. Only then finalize technical architecture and implementation stack.
+Next validate the closest alternatives using identical test data, verify data rights and coverage, and test the portfolio demo with customers before architecture approval. The technical stack remains open.
 
 ## 13. Research limitations
 
