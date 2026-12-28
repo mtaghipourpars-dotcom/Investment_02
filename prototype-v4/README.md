@@ -3,7 +3,7 @@
 V4 is a new separate, responsive RTL Persian demonstration preserving V3 and its audit. It uses synthetic data and one browser-session state, no persistent customer data, no production integrations. All 33 capability IDs, names, descriptions, priorities and 125 dependency references are copied from the canonical catalogue and acceptance manifest at `216f55b`; the catalogue routes each ID to the corresponding workflow example. Stored reference model output is shown separately, not executed in the browser.
 
 ## Reproduce
-Open `dist/index.html` in a browser (no dependencies, network or build). From this directory run `node smoke.cjs`. Host all four files under dist together.
+Open `dist/index.html` in a browser (no dependencies, network or build). From this directory run `node smoke.cjs`. Host all files under dist together. Run `node commercial-smoke.cjs` for the commercial model checks.
 Hosted source commit: efe854ce9bfac8fd67b127ac3a1691ecc07a0cd6.
 
 ## Verified
@@ -13,3 +13,6 @@ Hosted source commit: efe854ce9bfac8fd67b127ac3a1691ecc07a0cd6.
 
 ## Scope limits
 Every capability has a visual route or interaction, not full business implementation. Structured import/image rows and market disclosures are pre-defined; OCR, live data, authentication, payment, external notification, full portfolio accounting and AI inference are absent. User decisions and rules disappear on refresh; export of notes is local. No trade path. All figures explicitly synthetic. Performance approximates flow at period start; scenario and option examples are independent, not advice. Reference evidence remains the previously recorded 27 scoped checks across 14 partially implemented capabilities; not new acceptance evidence. V3 product defects are not closed by this UI demo or the scoped checks.
+
+## V4 commercial increment — 2026-12-28
+[Commercial hypothesis and pricing](../docs/monetization-model.md). Existing URL, audience and all 33 functionality routes retained; J1 routes to Plans. Added subscription plan comparison, monthly/annual offer, simulated trial/pending/failure/verified/cancel/expiry, one-off report, organization interest fixture, in-context plan disclosure, and owner economics calculator. Hosted source 47ad8f8dab065b04b17c1d4b8955cf8fdfbbfbb7. 13 existing scoped UI checks + 17 commercial model checks pass; desktop browser checked plan cards, annual offer, pending/verified state and preserved decision after expiry. No actual provider, charge, contract, server auth, tenant security, usage quota enforcement or commercial acceptance. Price/limits/costs are explicitly experiments. All session state volatile. Historical initial V4 source commit above remains valid for the previous publication.
