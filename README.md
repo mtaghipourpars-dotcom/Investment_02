@@ -12,6 +12,7 @@ The separate Company repository is for company-wide governance, cross-product de
 
 ## Start here
 - [Product charter](docs/product-charter.md)
+- [Integrated demo v3](https://sarang-invest-02-demo.partedheron16.chatgpt.site) · [33 capabilities, references and rationale](docs/demo-coverage.md)
 - [UX architecture](docs/ux-architecture.md) · [Interactive prototype source](prototype/index.html)
 - [Four Iranian competitor workflows and regression cases](docs/competitive-research/iran-four-teardown.md)
 - [Features & Functions — acceptance criteria](docs/features-and-functions.md)
