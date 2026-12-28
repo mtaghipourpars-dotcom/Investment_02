@@ -1,0 +1,218 @@
+{
+  "classification": "SYNTHETIC_GOLDEN_ONLY",
+  "scope": {
+    "tenant": "T1",
+    "accountIds": [
+      "A",
+      "B"
+    ],
+    "scopeId": "[\"T1\",[\"A\",\"B\"]]"
+  },
+  "transfer": {
+    "status": "committed",
+    "items": [
+      {
+        "row": 1,
+        "status": "valid"
+      }
+    ],
+    "committed": 1
+  },
+  "repeatedTransfer": {
+    "status": "committed",
+    "items": [
+      {
+        "row": 1,
+        "status": "duplicate"
+      }
+    ],
+    "committed": 0
+  },
+  "ledger": {
+    "scopeId": "[\"T1\",[\"A\",\"B\"]]",
+    "asOf": "2026-12-03T08:00:00.000Z",
+    "knownAt": "2026-12-03T08:00:00.000Z",
+    "cash": "150",
+    "accountBalances": [
+      {
+        "accountId": "A",
+        "cash": "100"
+      },
+      {
+        "accountId": "B",
+        "cash": "50"
+      }
+    ],
+    "positions": [],
+    "realizedIRR": "0",
+    "incomeIRR": "0",
+    "feesIRR": "0",
+    "method": "FIFO_CANDIDATE_WHOLE_QUANTITY"
+  },
+  "performance": {
+    "status": "valid",
+    "scopeId": "[\"T1\",[\"A\",\"B\"]]",
+    "startValueIRR": "130",
+    "endValueIRR": "150",
+    "externalFlowIRR": "20",
+    "profitIRR": "0",
+    "method": "VALUE_CHANGE_MINUS_EXTERNAL_FLOW"
+  },
+  "guest": {
+    "mode": "whole",
+    "coveragePct": 50,
+    "unknownPct": 50,
+    "relative": [
+      {
+        "instrumentId": "F1",
+        "weightPct": 60
+      },
+      {
+        "instrumentId": "F2",
+        "weightPct": 40
+      }
+    ],
+    "hypothetical": true,
+    "persisted": false
+  },
+  "fundPremium": {
+    "status": "valid",
+    "premiumPct": 5
+  },
+  "exposureBefore": {
+    "target": "S",
+    "asOf": "2026-12-02T08:00:00.000Z",
+    "knownAt": "2026-12-02T08:00:00.000Z",
+    "directPct": 10,
+    "indirectPct": 8,
+    "knownExposurePct": 18,
+    "unknownWeightPct": 0,
+    "complete": true,
+    "paths": [
+      {
+        "path": [
+          "S"
+        ],
+        "sourceVersions": [],
+        "weightPct": 10
+      },
+      {
+        "path": [
+          "F1",
+          "S"
+        ],
+        "sourceVersions": [
+          "f1v1"
+        ],
+        "weightPct": 6
+      },
+      {
+        "path": [
+          "F2",
+          "S"
+        ],
+        "sourceVersions": [
+          "f2v1"
+        ],
+        "weightPct": 2
+      }
+    ],
+    "unknownPaths": [],
+    "method": "UNLEVERED_DIRECT_MULTIPLICATIVE"
+  },
+  "exposureAfter": {
+    "target": "S",
+    "asOf": "2026-12-02T08:00:00.000Z",
+    "knownAt": "2026-12-05T08:00:00.000Z",
+    "directPct": 10,
+    "indirectPct": 6.5,
+    "knownExposurePct": 16.5,
+    "unknownWeightPct": 0,
+    "complete": true,
+    "paths": [
+      {
+        "path": [
+          "S"
+        ],
+        "sourceVersions": [],
+        "weightPct": 10
+      },
+      {
+        "path": [
+          "F1",
+          "S"
+        ],
+        "sourceVersions": [
+          "f1v2"
+        ],
+        "weightPct": 4.5
+      },
+      {
+        "path": [
+          "F2",
+          "S"
+        ],
+        "sourceVersions": [
+          "f2v1"
+        ],
+        "weightPct": 2
+      }
+    ],
+    "unknownPaths": [],
+    "method": "UNLEVERED_DIRECT_MULTIPLICATIVE"
+  },
+  "previousDecision": {
+    "accountIds": [
+      "A",
+      "B"
+    ],
+    "at": "2026-12-02T08:00:00.000Z",
+    "choice": "no-action",
+    "evidence": {
+      "asOf": "2026-12-02T08:00:00.000Z",
+      "complete": true,
+      "directPct": 10,
+      "indirectPct": 8,
+      "knownAt": "2026-12-02T08:00:00.000Z",
+      "knownExposurePct": 18,
+      "method": "UNLEVERED_DIRECT_MULTIPLICATIVE",
+      "paths": [
+        {
+          "path": [
+            "S"
+          ],
+          "sourceVersions": [],
+          "weightPct": 10
+        },
+        {
+          "path": [
+            "F1",
+            "S"
+          ],
+          "sourceVersions": [
+            "f1v1"
+          ],
+          "weightPct": 6
+        },
+        {
+          "path": [
+            "F2",
+            "S"
+          ],
+          "sourceVersions": [
+            "f2v1"
+          ],
+          "weightPct": 2
+        }
+      ],
+      "target": "S",
+      "unknownPaths": [],
+      "unknownWeightPct": 0
+    },
+    "hypothetical": true,
+    "id": "j1",
+    "profileVersion": "FIXTURE-v1",
+    "scopeId": "[\"T1\",[\"A\",\"B\"]]",
+    "tenant": "T1"
+  }
+}

@@ -13,6 +13,7 @@ The separate Company repository is for company-wide governance, cross-product de
 ## Start here
 - [Product charter](docs/product-charter.md)
 - [Integrated demo v3](https://sarang-invest-02-demo.partedheron16.chatgpt.site) · [33 capabilities, references and rationale](docs/demo-coverage.md)
+- [Executable Functional Reference Model — Slice 1](reference-model/README.md) — synthetic executable behavior, 27 scoped checks passed.
 - [WHAT / HOW / PROOF — all 33 capability specifications](docs/capability-specs/README.md) — candidate functional baseline, dependency matrix, 113 capability tests, 8 integrated scenarios and synthetic reference checks.
 - [Capability-to-architecture playbook](docs/capability-to-architecture-playbook.md) — proposed evidence-gated execution method.
 - [Comprehensive product audit & reproducible QA baseline](docs/product-audit-v3.md) — 33 IDs reviewed, 20 VM cases (19 pass, 1 fail), product gate open.
