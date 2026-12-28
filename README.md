@@ -13,6 +13,7 @@ The separate Company repository is for company-wide governance, cross-product de
 ## Start here
 - [Product charter](docs/product-charter.md)
 - [Integrated demo v3](https://sarang-invest-02-demo.partedheron16.chatgpt.site) · [33 capabilities, references and rationale](docs/demo-coverage.md)
+- [Capability-to-architecture playbook](docs/capability-to-architecture-playbook.md) — proposed evidence-gated execution method.
 - [Comprehensive product audit & reproducible QA baseline](docs/product-audit-v3.md) — 33 IDs reviewed, 20 VM cases (19 pass, 1 fail), product gate open.
 - [UX architecture](docs/ux-architecture.md) · [Interactive prototype source](prototype/index.html)
 - [Four Iranian competitor workflows and regression cases](docs/competitive-research/iran-four-teardown.md)
