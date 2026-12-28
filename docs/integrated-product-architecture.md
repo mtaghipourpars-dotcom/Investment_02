@@ -1,7 +1,7 @@
 # Integrated Product Architecture Blueprint
 
-**Version:** 0.1 — Architecture discovery baseline  
-**Date:** 2026-12-26  
+**Version:** 1.0-rc.1 — Product architecture candidate  
+**Date:** 2026-12-28  
 **Status:** Product architecture in discovery; not yet frozen  
 **Product model:** Self-directed investing  
 **Architecture principle:** One integrated investor workspace, developed incrementally through evidence-gated capability releases.
@@ -328,11 +328,33 @@ The final sequence must reflect the reverse-engineering findings, user evidence,
 - Product-specific source of truth: this repository.
 - Company-wide governance: the separate Company repository.
 
-## 12. Current status and next work
+## 12. Release candidate and module contracts
+
+[Four domestic investigations](competitive-research/iran-four-teardown.md) change the first experience. Test the guest flow alongside portfolio import for time-constrained Iranian investors holding multiple funds across accounts. Their immediate task is to explain concentration before sharing transaction history. This segment remains a hypothesis.
+
+|Owner and stage|Reads → owns and produces|Local constraint and boundary|
+|---|---|---|
+|A Workspace P0|Guest weights or authorized account selection → scoped view|Persian labels for whole versus selected assets. Never persist guest input implicitly|
+|B Identity P0|Consent and preferences → versioned investor context|Tehran time and display currency. No account required for public examples|
+|C Ledger P0|B scope, imported rows and instrument IDs → reconciled positions|Rial/toman and broker mapping. Only C writes real movements|
+|D Analytics P0/P1|A or C, E snapshots → exposure paths and coverage, later simulations|Distinguish unknown composition from cash. No model scenario writes to C|
+|E Data P0|Published reports and quotes → immutable source versions|Separate effective, published and retrieved times. Preserve corrections and unit type|
+|F Research P0/P1|D exposure and E versions → comparisons and saved cases|Comparable fund groups, disclosure intervals and NAV times|
+|G Alerts P1|B preferences, E revisions and D effects → trigger and delivery records|One alert per rule, revision and scope with local quiet hours|
+|H Journal P0|B scope, D and F snapshots plus user thesis → immutable review|Keep original and revised views separate even when local filings change|
+|I Education P0|Metric definition and provenance → Persian worked example|Explain denominator and data gaps in context|
+|J Subscription P1|Account and plan → entitlements|Toman billing hypothesis. Preserve safety warnings and history|
+|K Research support P1|Authorized E, D and F evidence → sourced explanation|No order or ledger writes. Abstain on missing evidence|
+
+Stage 0 includes A3 guest and E7 revision history. Stage 1 adds D7 scenarios. The remaining stage assignments are governed by the functional catalogue. All joins use stable instrument IDs and versioned snapshots. The guest path uses public data with transient inputs. Importing a scenario into an account requires explicit consent and creates a hypothetical view only. A decision snapshot references the input scope, units, methodology, coverage and source versions. Corrections append linked revisions. For a historical replay exclude records published after the cutoff. Distinguish provider availability from when our system first received the data.
+
+**Approval remains open under section 9.** No commercial validation, data license, signed-in competitor parity, load capacity or regulatory clearance is inferred from this review.
+
+### Current status and next work
 
 2026-12-28 — Four international research documents are available. The [Iranian market comparison](competitive-research/iran-landscape.md) covers 43 domestic products and adjacent services at public-source level. The [Features & Functions catalogue](features-and-functions.md) maps the A–K capabilities to acceptance examples and proposed release priorities.
 
-Next validate the closest alternatives using identical test data, verify data rights and coverage, and test the portfolio demo with customers before architecture approval. The technical stack remains open.
+Next complete the remaining signed-in comparisons using identical test data, verify data rights and coverage, and test the portfolio demo with customers before architecture approval. The technical stack remains open.
 
 ## 13. Research limitations
 
