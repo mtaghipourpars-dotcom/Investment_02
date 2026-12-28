@@ -12,6 +12,8 @@ The separate Company repository is for company-wide governance, cross-product de
 
 ## Start here
 - [Product charter](docs/product-charter.md)
+- [Features & Functions — acceptance criteria](docs/features-and-functions.md)
+- [Iranian competitive landscape](docs/competitive-research/iran-landscape.md)
 - [Integrated product architecture blueprint](docs/integrated-product-architecture.md)
 - [Global benchmark and validation](docs/global-benchmark-and-validation.md)
 - [Iranian product model](docs/iran-market-product-model.md)
@@ -38,4 +40,4 @@ The separate Company repository is for company-wide governance, cross-product de
 11. Finalize integrated product architecture before selecting and locking detailed technical architecture or starting major implementation.
 
 ## Status
-Strategic direction: Self-directed investing. Initial global and domestic desk research exists, but the integrated product architecture remains in discovery. The next phase is evidence-based international product teardown, Iran localization, domestic competitor analysis and consolidation into an approved product architecture. Portfolio Intelligence remains the first commercial demo hypothesis; exact customer segment, willingness to pay, data rights/quality and legal boundaries require validation.
+Strategic direction: Self-directed investing. Four global studies and an Iranian public-source comparison inform the proposed functional catalogue. Hands-on validation and architecture approval remain open. Portfolio Intelligence remains the first commercial demo hypothesis; exact customer segment, willingness to pay, data rights/quality and legal boundaries require validation.
