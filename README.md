@@ -11,6 +11,7 @@ This repository is the canonical home for all product-specific decisions, requir
 The separate Company repository is for company-wide governance, cross-product decisions and collaboration rules. The previous Investment repository is a historical/technical reference and initial code-review baseline; it is not the active product source of truth unless a specific migration is approved and documented here.
 
 ## Start here
+- [Integrated visual demo V4](https://sarang-investment02-workspace-v4.partedheron16.chatgpt.site) · [source and verification](prototype-v4/README.md) — 33 capability routes, synthetic shared session state; V3 preserved.
 - [Product charter](docs/product-charter.md)
 - [Integrated demo v3](https://sarang-invest-02-demo.partedheron16.chatgpt.site) · [33 capabilities, references and rationale](docs/demo-coverage.md)
 - [Executable Functional Reference Model — Slice 1](reference-model/README.md) — synthetic executable behavior, 27 scoped checks passed.
