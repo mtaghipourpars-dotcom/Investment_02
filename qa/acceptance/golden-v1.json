@@ -1,0 +1,549 @@
+{
+  "version": "DATA-01-v1",
+  "baselineCommit": "e65e44b1b99f037d3ce83ab342df186a61af4440",
+  "classification": "SYNTHETIC_GOLDEN_ONLY",
+  "notes": "Expected values independently specified by explicit hand-calculable formulas; reference checker does not execute product code or prove product acceptance. Amounts in stated artificial units; no real market/investor data.",
+  "cases": [
+    {
+      "id": "OR-01",
+      "links": [
+        "A1-01"
+      ],
+      "op": "uniqueSum",
+      "input": {
+        "portfolios": [
+          [
+            "X",
+            "Y"
+          ],
+          [
+            "X"
+          ]
+        ],
+        "values": {
+          "X": 100,
+          "Y": 50
+        }
+      },
+      "expected": 150
+    },
+    {
+      "id": "OR-02",
+      "links": [
+        "A3-01"
+      ],
+      "op": "wholeWeights",
+      "input": {
+        "weights": [
+          30,
+          20
+        ]
+      },
+      "expected": {
+        "coverage": 50,
+        "unknown": 50,
+        "relative": [
+          60,
+          40
+        ]
+      }
+    },
+    {
+      "id": "OR-03",
+      "links": [
+        "A3-02"
+      ],
+      "op": "relativeWeights",
+      "input": {
+        "weights": [
+          30,
+          20
+        ]
+      },
+      "expected": {
+        "coverage": null,
+        "unknown": null,
+        "relative": [
+          60,
+          40
+        ]
+      }
+    },
+    {
+      "id": "OR-04",
+      "links": [
+        "A3-03"
+      ],
+      "op": "wholeWeights",
+      "input": {
+        "weights": [
+          80,
+          30
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "OR-05",
+      "links": [
+        "C3-01"
+      ],
+      "op": "transfer",
+      "input": {
+        "a": 100,
+        "b": 30,
+        "transfer": 20
+      },
+      "expected": {
+        "a": 80,
+        "b": 50,
+        "total": 130,
+        "externalFlow": 0
+      }
+    },
+    {
+      "id": "OR-06",
+      "links": [
+        "C4-01"
+      ],
+      "op": "tomanToRial",
+      "input": {
+        "amount": 1000
+      },
+      "expected": 10000
+    },
+    {
+      "id": "OR-07",
+      "links": [
+        "A2-01",
+        "D2-01"
+      ],
+      "op": "pnlPair",
+      "input": {
+        "examples": [
+          {
+            "start": 100,
+            "end": 120,
+            "external": 10
+          },
+          {
+            "start": 100,
+            "end": 120,
+            "external": 20
+          }
+        ]
+      },
+      "expected": [
+        10,
+        0
+      ]
+    },
+    {
+      "id": "OR-08",
+      "links": [
+        "D2-02"
+      ],
+      "op": "fifoFixture",
+      "input": {
+        "lots": [
+          {
+            "qty": 10,
+            "cost": 10
+          },
+          {
+            "qty": 10,
+            "cost": 20
+          }
+        ],
+        "sellQty": 12,
+        "sellPrice": 25
+      },
+      "expected": {
+        "soldBasis": 140,
+        "gain": 160,
+        "remainingBasis": 160
+      }
+    },
+    {
+      "id": "OR-09",
+      "links": [
+        "D2-03"
+      ],
+      "op": "twr",
+      "input": {
+        "segments": [
+          [
+            100,
+            110
+          ],
+          [
+            130,
+            143
+          ]
+        ],
+        "start": 100,
+        "end": 143,
+        "external": 20
+      },
+      "expected": {
+        "returnPct": 21,
+        "pnl": 23
+      }
+    },
+    {
+      "id": "OR-10",
+      "links": [
+        "D2-04"
+      ],
+      "op": "oneYearNoFlow",
+      "input": {
+        "start": 100,
+        "end": 110
+      },
+      "expected": 10
+    },
+    {
+      "id": "OR-11",
+      "links": [
+        "D3-01",
+        "D3-02",
+        "G2-01"
+      ],
+      "op": "exposure",
+      "input": {
+        "direct": 10,
+        "holdings": [
+          [
+            30,
+            20
+          ],
+          [
+            10,
+            20
+          ]
+        ],
+        "revised": [
+          [
+            30,
+            15
+          ],
+          [
+            10,
+            20
+          ]
+        ]
+      },
+      "expected": {
+        "single": 16,
+        "original": 18,
+        "revised": 16.5,
+        "delta": -1.5
+      }
+    },
+    {
+      "id": "OR-12",
+      "links": [
+        "D4-01",
+        "D4-02"
+      ],
+      "op": "realReturn",
+      "input": {
+        "nominal": 20,
+        "references": [
+          25,
+          50
+        ]
+      },
+      "expected": [
+        -4,
+        -20
+      ]
+    },
+    {
+      "id": "OR-13",
+      "links": [
+        "D5-01",
+        "D5-02"
+      ],
+      "op": "liquidity",
+      "input": {
+        "bid": 99,
+        "ask": 101,
+        "depth": 500,
+        "request": 800
+      },
+      "expected": {
+        "spread": 2,
+        "visibleCoverage": 500,
+        "uncovered": 300
+      }
+    },
+    {
+      "id": "OR-14",
+      "links": [
+        "D6-01",
+        "D6-02"
+      ],
+      "op": "putPnl",
+      "input": {
+        "cost": 100,
+        "strike": 90,
+        "premium": 4,
+        "spots": [
+          65,
+          160
+        ],
+        "qty": 150,
+        "multiplier": 100,
+        "contracts": 1
+      },
+      "expected": {
+        "unhedged": [
+          -35,
+          60
+        ],
+        "hedged": [
+          -14,
+          56
+        ],
+        "uncovered": 50
+      }
+    },
+    {
+      "id": "OR-15",
+      "links": [
+        "D7-01"
+      ],
+      "op": "scenario",
+      "input": {
+        "baseWeight": 30,
+        "proposedWeight": 60,
+        "constantExposure": 12,
+        "holding": 20
+      },
+      "expected": {
+        "base": 18,
+        "proposed": 24,
+        "delta": 6
+      }
+    },
+    {
+      "id": "OR-16",
+      "links": [
+        "E2-01",
+        "E2-02"
+      ],
+      "op": "premium",
+      "input": {
+        "price": 105,
+        "nav": 100,
+        "zeroNav": 0
+      },
+      "expected": {
+        "premium": 5,
+        "invalid": null
+      }
+    },
+    {
+      "id": "OR-17",
+      "links": [
+        "E4-02"
+      ],
+      "op": "flow",
+      "input": {
+        "buy": 100,
+        "sell": 70,
+        "buyers": 10,
+        "sellers": 0
+      },
+      "expected": {
+        "net": 30,
+        "buyPer": 10,
+        "sellPer": null
+      }
+    },
+    {
+      "id": "OR-18",
+      "links": [
+        "E5-01",
+        "E5-02"
+      ],
+      "op": "chart",
+      "input": {
+        "prices": [
+          100,
+          110
+        ],
+        "splitRaw": [
+          100,
+          50
+        ],
+        "splitFactor": 2
+      },
+      "expected": {
+        "indexed": [
+          100,
+          110
+        ],
+        "adjusted": [
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "id": "OR-19",
+      "links": [
+        "F1-01",
+        "F1-03"
+      ],
+      "op": "drawdownOverlap",
+      "input": {
+        "prices": [
+          100,
+          120,
+          90,
+          110
+        ],
+        "weightsA": [
+          20,
+          30
+        ],
+        "weightsB": [
+          10,
+          25
+        ]
+      },
+      "expected": {
+        "maxDrawdown": 25,
+        "knownOverlap": 35
+      }
+    },
+    {
+      "id": "OR-20",
+      "links": [
+        "H2-01"
+      ],
+      "op": "outcomes",
+      "input": {
+        "success": 2,
+        "fail": 2,
+        "unknown": 1
+      },
+      "expected": {
+        "total": 5,
+        "eligible": 4,
+        "successPct": 50,
+        "unknown": 1
+      }
+    },
+    {
+      "id": "OR-21",
+      "links": [
+        "E7-01",
+        "E7-02"
+      ],
+      "op": "asOf",
+      "input": {
+        "versions": [
+          {
+            "id": "v1",
+            "published": 1,
+            "retrieved": 2
+          },
+          {
+            "id": "v2",
+            "published": 3,
+            "retrieved": 4
+          }
+        ],
+        "cutoffs": [
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": [
+        "v1",
+        "v1",
+        "v2"
+      ]
+    },
+    {
+      "id": "OR-22",
+      "links": [
+        "F2-01",
+        "F2-02"
+      ],
+      "op": "screen",
+      "input": {
+        "funds": [
+          [
+            "A",
+            8,
+            11
+          ],
+          [
+            "B",
+            6,
+            7
+          ],
+          [
+            "C",
+            10,
+            15
+          ],
+          [
+            "D",
+            9,
+            null
+          ]
+        ],
+        "minReturn": 5,
+        "maxDrop": 12
+      },
+      "expected": {
+        "matches": [
+          "A",
+          "B"
+        ],
+        "unknown": [
+          "D"
+        ]
+      }
+    },
+    {
+      "id": "OR-23",
+      "links": [
+        "G1-01"
+      ],
+      "op": "crossing",
+      "input": {
+        "observations": [
+          102,
+          105,
+          106,
+          103,
+          105
+        ],
+        "threshold": 104
+      },
+      "expected": 2
+    },
+    {
+      "id": "OR-24",
+      "links": [
+        "F3-01"
+      ],
+      "op": "dedupSources",
+      "input": {
+        "roots": [
+          "R1",
+          "R1",
+          "R1"
+        ]
+      },
+      "expected": 1
+    }
+  ]
+}
