@@ -18,7 +18,7 @@ test('local V1 HTTP end-to-end / persistence / negative boundaries',async t=>{
  service=await startV1({dbPath});let origin=service.origin;
  let alice,bob,orgAlice,orgBob,aliceId,aliceTenant,paidOrder;
  await t.test('private loopback static shell and 33 unique catalogue capabilities; host rebinding denied',async()=>{
-   const page=await call(origin,'/');assert.equal(page.status,200);assert.ok(page.headers.get('content-security-policy').includes("frame-ancestors 'none'"));assert.ok(page.data.includes('session.js'));
+   const page=await call(origin,'/');assert.equal(page.status,200);assert.ok(page.headers.get('content-security-policy').includes("frame-ancestors 'none'"));assert.ok(page.data.includes('studio.js'));assert.ok((await call(origin,'/legacy')).data.includes('session.js'));
    const script=await call(origin,'/catalog.js');assert.equal(script.status,200);const ctx=vm.createContext({window:{}});vm.runInContext(script.data,ctx);assert.equal(ctx.window.CAPABILITIES.length,33);assert.equal(new Set(ctx.window.CAPABILITIES.map(x=>x.id)).size,33);assert.equal(ctx.window.CAPABILITIES.reduce((n,x)=>n+x.deps.length,0),125);
    for(const path of ['/app.js','/ops.js','/session.js','/commercial.js','/style.css'])assert.equal((await call(origin,path)).status,200);
    const rebinding=await new Promise((resolve,reject)=>{const r=http.get(origin+'/v1/me',{headers:{Host:'rebinding.example.invalid'}},res=>{res.resume();res.on('end',()=>resolve(res.statusCode))});r.on('error',reject)});

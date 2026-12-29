@@ -13,7 +13,7 @@ try{
  browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--disable-dev-shm-usage']});
  const page=await browser.newPage({viewport:{width:1440,height:960}}),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
- await page.goto(server.origin);await page.locator('#local-gate').waitFor({state:'visible'});
+ await page.goto(server.origin+'/legacy');await page.locator('#local-gate').waitFor({state:'visible'});
  check(await page.locator('#local-login-form').isVisible(),'local login gate visible');
  await page.locator('#local-login-btn').click();await page.locator('#local-gate').waitFor({state:'hidden'});
  check(await page.getByRole('heading',{name:'نمای کلی سرمایه‌گذاری'}).isVisible()||await page.locator('#view h1').isVisible(),'main workspace after fixture login');

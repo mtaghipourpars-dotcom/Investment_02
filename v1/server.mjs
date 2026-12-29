@@ -6,6 +6,8 @@ import {dirname,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {Readable} from 'node:stream';
 import {randomUUID} from 'node:crypto';
+import {buildDecision,parseDecisionRequest} from './product/decision.mjs';
+import {createWorkflowStore,evaluateWorkflowAlerts} from './product/workflows.mjs';
 import {researchRequest} from './research/http.mjs';
 import {createLocalData} from './data/local-data.mjs';
 import {createDevIdentity} from './identity/dev-identity.mjs';
@@ -13,7 +15,7 @@ import {createHandler} from '../platform/app/handler.mjs';
 import {OPTIONS,UUID,parseProfile,HttpError} from '../platform/app/profile.mjs';
 
 const root=dirname(fileURLToPath(import.meta.url));
-const assets=new Map([['/','index.html'],['/index.html','index.html'],['/app.js','app.js'],['/catalog.js','catalog.js'],['/commercial.js','commercial.js'],['/ops.js','ops.js'],['/research-panel.js','research-panel.js'],['/session.js','session.js'],['/style.css','style.css']]);
+const assets=new Map([['/','studio.html'],['/studio.html','studio.html'],['/studio.js','studio.js'],['/studio.css','studio.css'],['/legacy','index.html'],['/index.html','index.html'],['/app.js','app.js'],['/catalog.js','catalog.js'],['/commercial.js','commercial.js'],['/ops.js','ops.js'],['/research-panel.js','research-panel.js'],['/session.js','session.js'],['/style.css','style.css']]);
 const secureHeaders={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Content-Security-Policy':"default-src 'self'; script-src 'self'; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'"};
 function response(status,body,cid=randomUUID()) {return new Response(JSON.stringify(body),{status,headers:{...secureHeaders,'Content-Type':'application/json; charset=utf-8','X-Request-Id':cid}})}
 function errorResponse(e,cid){
@@ -53,6 +55,16 @@ export async function startV1({dbPath,port=0,enableLoadFixtures=false,maxInFligh
  if(typeof dbPath!=='string'||dbPath===':memory:'||!Number.isInteger(port)||port<0||port>65535||!Number.isInteger(maxInFlight)||maxInFlight<1||maxInFlight>2000)throw Error('INVALID_LOCAL_CONFIG');
  const dbFile=resolve(dbPath);await mkdir(dirname(dbFile),{recursive:true,mode:0o700});
  const data=createLocalData(dbFile);
+ function productDecision(actor,request={}){
+  request=parseDecisionRequest(request);
+  const ledger=data.getLedger(actor,{sourceVersion:request.sourceVersion});
+  return buildDecision({ledger,profile:data.getProfile(actor),request});
+ }
+ const workflow=createWorkflowStore(dbFile+'.workflows.sqlite',{authorize:(actor,write)=>{data.getProfile(actor);if(write&&actor.role==='viewer')throw new HttpError(403,'ACCESS_DENIED')},snapshot:(actor,sourceVersion,symbol)=>{
+  const d=productDecision(actor,{sourceVersion,targetId:symbol});const row=d.market.rows.find(r=>r.id===symbol);if(!row)throw new HttpError(400,'INVALID_SYMBOL');
+  return {classification:'SYNTHETIC',symbol,sourceVersion,asOf:d.source.asOf,status:d.source.status,returnBps:row.returnBP??null,drawdownBps:row.drawdownBP??null,navPremiumBps:row.premiumBP??null,priceIRR:row.priceIRR??null};
+ }});
+ function decisionWithAlerts(actor,request={}){const d=productDecision(actor,request);return {...d,alertEvaluations:evaluateWorkflowAlerts(workflow.get(actor),d.market.rows,d.source.version)}}
  let origin,identity,inflight=0;
  const files=new Map();for(const [url,name] of assets) files.set(url,await readFile(resolve(root,'ui',name)));
  async function handle(request){
@@ -78,12 +90,14 @@ export async function startV1({dbPath,port=0,enableLoadFixtures=false,maxInFligh
    if(!path.startsWith('/api/ops/'))return response(404,{ok:false,code:'NOT_FOUND'},cid);
    const p=path.slice('/api/ops/'.length),write=method==='POST';if(!['GET','POST'].includes(method))return response(404,{ok:false,code:'NOT_FOUND'},cid);
    const verify=/^order\/([0-9a-f-]{36})\/verify$/i.exec(p);
-   const allowed=write?{profile:'profile:write',decision:'decision:write',activity:'profile:read',order:'billing:write','portfolio/ledger':'portfolio:write','research/scenario':'portfolio:read'}:{me:'profile:read',history:'profile:read',portfolio:'portfolio:read','portfolio/ledger':'portfolio:read','research/funds':'portfolio:read'};
+   const allowed=write?{profile:'profile:write',decision:'decision:write',activity:'profile:read',order:'billing:write','portfolio/ledger':'portfolio:write','research/scenario':'portfolio:read','product/decision':'portfolio:read','product/workflows':'portfolio:write'}:{me:'profile:read',history:'profile:read',portfolio:'portfolio:read','portfolio/ledger':'portfolio:read','research/funds':'portfolio:read','product/decision':'portfolio:read','product/workflows':'portfolio:read'};
    const permission=write&&verify?'billing:write':Object.hasOwn(allowed,p)?allowed[p]:null;if(!permission)return response(404,{ok:false,code:'NOT_FOUND'},cid);
    const actor=await identity.authenticateRequest(request,{action:permission});checkExpectedActor(request,actor);
    if(!write){
     if(p==='me')return response(200,{ok:true,mode:'LOCAL_SYNTHETIC_DURABLE',identity:'local-fixture',profile:await data.getProfile(actor),options:OPTIONS},cid);
     if(p==='history')return response(200,{ok:true,...await history(data,actor,url)},cid);
+    if(p==='product/decision'){ensure(!url.search);return response(200,{ok:true,...decisionWithAlerts(actor)},cid)}
+    if(p==='product/workflows'){ensure(!url.search);return response(200,{ok:true,...workflow.get(actor)},cid)}
     if(p==='research/funds')return response(200,{ok:true,...researchRequest('GET',url)},cid);
     if(p==='portfolio/ledger'){
      const query={};for(const k of url.searchParams.keys()){
@@ -95,6 +109,8 @@ export async function startV1({dbPath,port=0,enableLoadFixtures=false,maxInFligh
     if(p==='portfolio')return response(200,{ok:true,classification:'SYNTHETIC',scope:'own-demo',valueIRR:12500000000,accounts:[{id:'A',valueIRR:7500000000},{id:'B',valueIRR:5000000000}]},cid);
    }
    const b=await bodyJson(request);
+   if(p==='product/decision'){ensure(!url.search);return response(200,{ok:true,...decisionWithAlerts(actor,b)},cid)}
+   if(p==='product/workflows'){ensure(!url.search);return response(200,{ok:true,...workflow.apply(actor,b)},cid)}
    if(p==='research/scenario')return response(200,{ok:true,...researchRequest('POST',url,b)},cid);
    if(p==='portfolio/ledger'){ensure(!url.search,'INVALID_REQUEST');return response(200,{ok:true,event:await data.appendLedger(actor,b,cid)},cid)}
    if(p==='profile'){return response(200,{ok:true,profile:await data.appendProfile(actor,parseProfile(b),cid)},cid)}
@@ -126,9 +142,9 @@ export async function startV1({dbPath,port=0,enableLoadFixtures=false,maxInFligh
   finally{inflight--}
  });
  try{await new Promise((ok,fail)=>{server.once('error',fail);server.listen({port,host:'127.0.0.1',backlog:2048},ok)});origin='http://127.0.0.1:'+server.address().port;identity=createDevIdentity({data,publicOrigin:origin,enableLoadFixtures})}
- catch(e){server.closeAllConnections();server.close();data.close();throw e}
+ catch(e){server.closeAllConnections();server.close();workflow.close();data.close();throw e}
  let closed=false;
- return {origin,async close(){if(closed)return;closed=true;server.closeAllConnections();await new Promise(ok=>server.close(ok));try{await identity.close()}finally{data.close()}}};
+ return {origin,async close(){if(closed)return;closed=true;server.closeAllConnections();await new Promise(ok=>server.close(ok));try{await identity.close()}finally{workflow.close();data.close()}}};
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
  const port=Number(process.env.INVESTMENT_V1_PORT||8787),dbPath=process.env.INVESTMENT_V1_DB||resolve(root,'.local','investment-v1.sqlite');

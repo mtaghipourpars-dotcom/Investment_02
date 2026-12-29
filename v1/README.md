@@ -1,4 +1,6 @@
-# Investment_02 1.0.0-recovery.1 — local functional development build
+# Investment_02 1.1.0-studio.1 — Investment Decision Studio
+
+**Current entry:** the new Persian RTL studio at /, legacy workspace at /legacy. After login select "ثبت دارایی نمونه" from the decision center to populate the empty fixture ledger (only when empty). Use market, research, risk, watchlist, journal and profile in a unified session. All actions are local synthetic only. See [current release architecture and evidence](../docs/product-studio-release.md) and [33-capability/customer journey bridge](../docs/product-experience-acceptance.md). The following recovery notes describe the retained baseline; legacy navigation instructions apply to /legacy.
 **Status: local synthetic functional development build, NOT V1.0 Operational Release.** Recovery baseline `2f560006bd98c6ceded9eac198c236b56f307c3a`. See [recovery audit and gates](../docs/recovery-program.md). Baseline `f18063e70bb9afe8d5bf443a9c4f4ae8653384e4` (Production Data & Identity increment 1) and preceding V4 source. No public deployment, real identity provider, actual market feed, regulated advice, custody, bank charge, broker execution, or paid infrastructure. The previous private V4 Site remains unchanged.
 
 ## Run now (Windows / Linux / macOS)
