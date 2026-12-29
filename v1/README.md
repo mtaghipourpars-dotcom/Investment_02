@@ -1,5 +1,5 @@
-# Investment_02 V1.0.0-rc.1 — first runnable local product candidate
-**Status: local synthetic release candidate, NOT production.** Baseline `f18063e70bb9afe8d5bf443a9c4f4ae8653384e4` (Production Data & Identity increment 1) and preceding V4 source. No public deployment, real identity provider, actual market feed, regulated advice, custody, bank charge, broker execution, or paid infrastructure. The previous private V4 Site remains unchanged.
+# Investment_02 1.0.0-recovery.1 — local functional development build
+**Status: local synthetic functional development build, NOT V1.0 Operational Release.** Recovery baseline `2f560006bd98c6ceded9eac198c236b56f307c3a`. See [recovery audit and gates](../docs/recovery-program.md). Baseline `f18063e70bb9afe8d5bf443a9c4f4ae8653384e4` (Production Data & Identity increment 1) and preceding V4 source. No public deployment, real identity provider, actual market feed, regulated advice, custody, bank charge, broker execution, or paid infrastructure. The previous private V4 Site remains unchanged.
 
 ## Run now (Windows / Linux / macOS)
 Clone the canonical Investment_02 repository or update your existing checkout. Use Node.js 24+ (built-in SQLite). From repository root:
@@ -7,6 +7,12 @@ Clone the canonical Investment_02 repository or update your existing checkout. U
 node v1/server.mjs
 ```
 Open **http://127.0.0.1:8787** in your own browser. Select one of the four synthetic fixtures. No credentials or npm install required. Database is created in `v1/.local/investment-v1.sqlite` (ignored by Git). Stop with Ctrl+C; start again using the same DB path and select the same fixture to see its saved profile/decision/billing history. Optional environment variables INVESTMENT_V1_PORT, INVESTMENT_V1_DB; server always binds literal loopback, not 0.0.0.0. Never point it at a real or shared database, expose via tunnel, reverse proxy, public host or real user environment. Local fixture selection deliberately impersonates synthetic users; it is not real login. Any local person on the machine can select a fixture, so only synthetic data. Use a throwaway VM for demos if others can access the host.
+
+## New working vertical slices
+- In Portfolio, use the local persistent ledger: record a synthetic cash contribution, buy, transfer, sell and reopen. Server recalculates cash, holdings, FIFO basis, realized/unrealized and value using versioned synthetic prices; no brokerage action. See [functional slice](../docs/recovery-functional-slice.md).
+- In Research, use the authenticated server panel to select the original vs corrected observation cutoff, weights and screening threshold. The server returns NAV premium, known/unknown exposure, relative weights and three-state screening. No real market data; scenario does not mutate ledger.
+- Existing mock checkout in V1 is unchanged; the [separate payment reference](../platform/payment/README.md) implements synthetic hosted-provider verification, replay detection, grants, expiry and reconciliation via tests, not V1 browser or real PSP.
+- [Master traceability](../docs/master-product-traceability.json) keeps all 33 IDs and 113 specified cases; no full operational feature acceptance claim.
 
 ## How to verify
 1. Login as investor 1. In Operations & Security, change a profile goal and optional consent, save. Verify version and history.
@@ -41,3 +47,6 @@ Set PLAYWRIGHT_MODULE and CHROMIUM_PATH if required in your test environment. Br
 
 ## Source and responsibilities
 [Data](data/README.md) · [Identity](identity/README.md) · [QA](qa/) · [previous Production Data & Identity candidate](../platform/README.md) · [release acceptance register](../docs/v1-release-register.md).
+
+## New independent load evidence
+Run `node v1/qa/recovery-load.mjs 1000 /tmp/recovery-cold.json cold` and `node v1/qa/recovery-load.mjs 1000 /tmp/recovery-paced.json paced`. A failure is an actual gate failure. See `v1/evidence/recovery-load-cold.json` and `v1/evidence/recovery-load-paced.json`; both 1,000-user runs reconciled 11,200 requests but failed latency. Production acceptance remains blocked. Never expose this runtime publicly.

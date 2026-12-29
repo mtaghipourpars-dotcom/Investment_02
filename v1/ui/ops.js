@@ -31,3 +31,57 @@ function opsPage(){
  return page('عملیات، حساب و امنیت','پروفایل نسخه‌ای، سوابق، پرداخت و شواهد عملیاتی یکپارچه',tabs+(ops.busy?note('در حال ارتباط با سرویس…'):'')+(ops.error&&ops.status==='ready'?note('عملیات ناموفق: '+esc(ops.error)+'؛ در صورت تعارض ابتدا بازیابی کنید.',true):'')+body,btn('بازیابی از سرور','opsRefresh()','outline'))
 }
 
+
+// Durable portfolio ledger: independent from the historical V4 visual illustration.
+let ledger={data:null,source:'initial',busy:false,error:'',before:null};
+function ledgerReset(){ledger={data:null,source:'initial',busy:false,error:'',before:null}}
+const ledgerLabels={deposit:'واریز فرضی',withdraw:'برداشت فرضی',transfer:'انتقال داخلی',buy:'ثبت خرید فرضی',sell:'ثبت فروش فرضی'};
+function ledgerRial(n){return n===null?'نامعلوم':f(n)+' ریال ('+f(n/10)+' تومان)'}
+function ledgerRender(){if(s.page==='portfolio')render()}
+async function ledgerRefresh(before=null){
+ const state=ledger;if(state.busy||!localActor)return;
+ state.busy=true;state.error='';ledgerRender();
+ try{
+  const path='portfolio/ledger?sourceVersion='+encodeURIComponent(state.source)+(before?'&before='+before:'');
+  state.data=await opsApi(path);state.before=before;
+ }catch(e){state.data=null;state.error=e.message}
+ finally{state.busy=false;if(ledger===state)ledgerRender()}
+}
+function ledgerSource(v){if(ledger.busy)return;ledger.source=v;ledger.data=null;ledgerRefresh()}
+function ledgerKind(v){
+ const trade=['buy','sell'].includes(v),transfer=v==='transfer';
+ $('ledgerTrade').hidden=!trade;$('ledgerCash').hidden=trade;$('ledgerTarget').hidden=!transfer;
+}
+async function ledgerSubmit(){
+ const state=ledger;if(state.busy||!state.data||!localActor)return;
+ const kind=$('ledgerKind').value;
+ const value=id=>{const x=$(id).value;return /^[0-9]+$/.test(x)?Number(x):NaN};
+ const body={requestId:opsId(),expectedVersion:state.data.version,kind,account:$('ledgerAccount').value};
+ if(['buy','sell'].includes(kind))Object.assign(body,{symbol:$('ledgerSymbol').value,quantity:value('ledgerQuantity'),unitPriceIRR:value('ledgerPrice'),feeIRR:value('ledgerFee')});
+ else{body.amountIRR=value('ledgerAmount');if(kind==='transfer')body.targetAccount=$('ledgerTo').value}
+ if(Object.values(body).some(v=>typeof v==='number'&&!Number.isSafeInteger(v))){state.error='مقادیر عدد صحیح معتبر لازم است.';ledgerRender();return}
+ state.busy=true;state.error='';ledgerRender();
+ try{
+  await opsApi('portfolio/ledger',body);
+  state.data=await opsApi('portfolio/ledger?sourceVersion='+encodeURIComponent(state.source));state.before=null;
+  if(ledger===state)toast('رویداد ساختگی در دفتر ذخیره شد؛ معامله یا انتقال واقعی نیست.')
+ }catch(e){state.data=null;state.error=e.message}
+ finally{state.busy=false;if(ledger===state)ledgerRender()}
+}
+function ledgerPanel(){
+ const d=ledger.data,t=d?.total,p=t?.positions;
+ let content=note('دفتر مستقل پایدار؛ فقط اعداد و نمادهای آزمایشی. قیمت ثابت منبع مصنوعی، نه بازار زنده. واریز و خرید صرفاً ثبت دفتر است؛ هیچ پول یا سفارشی ارسال نمی‌شود.',true);
+ if(ledger.error)content+=note('عملیات انجام نشد: '+esc(ledger.error)+'؛ ابتدا بازیابی کنید.',true);
+ if(!d)return card('دفتر عملیاتی دارایی',content+btn(ledger.busy?'در حال بازیابی…':'بارگیری دفتر','ledgerRefresh()'),'C1 · C3 · C4 · D1 · D2');
+ const source='<label>نسخه قیمت نمونه<select onchange="ledgerSource(this.value)">'+[['initial','اولیه'],['corrected','اصلاحیه'],['stale','داده کهنه؛ عدم ارزیابی']].map(([v,n])=>'<option value="'+v+'" '+(ledger.source===v?'selected':'')+'>'+n+'</option>').join('')+'</select></label>';
+ const box=grid(kpi('مانده نقد',ledgerRial(t.cashIRR),'دو حساب نمونه')+kpi('خالص ارزش',ledgerRial(t.navIRR),'منبع آزمایشی')+kpi('سود از شروع دفتر',ledgerRial(t.profitIRR),'ارزش خالص منهای جریان خارجی')+kpi('تمرکز بزرگ‌ترین نماد',t.largestPositionBP===null?'نامعلوم':pct(t.largestPositionBP/100),'سهم ارزش از کل دارایی، شامل نقد'),'cols4');
+ const form='<div class="formgrid"><label>حساب<select id="ledgerAccount"><option>A</option><option>B</option></select></label><label>نوع رویداد<select id="ledgerKind" onchange="ledgerKind(this.value)">'+Object.entries(ledgerLabels).map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('')+'</select></label><div id="ledgerCash"><label>مبلغ ریال<input id="ledgerAmount" type="number" step="1" min="1" value="1000000"></label></div><div id="ledgerTarget" hidden><label>حساب مقصد<select id="ledgerTo"><option>B</option><option>A</option></select></label></div><div id="ledgerTrade" hidden><label>نماد<select id="ledgerSymbol"><option>EQ-DEMO</option><option>GOLD-DEMO</option><option>FIXED-DEMO</option></select></label><label>تعداد<input id="ledgerQuantity" type="number" min="1" step="1" value="10"></label><label>قیمت معامله ریال<input id="ledgerPrice" type="number" min="1" step="1" value="10000"></label><label>کارمزد ریال<input id="ledgerFee" type="number" min="0" step="1" value="1000"></label></div></div>';
+ content+=source+note('نسخه دفتر: '+f(d.version)+' / ۵۰۰ · وضعیت قیمت: '+esc(d.source.quality)+' · زمان ثابت: '+opsDate(d.source.asOf))+box+
+ table(['حساب','نقد','ارزش کل','جریان خارجی','خالص انتقال داخلی','سود/زیان'],d.accounts.map(a=>[a.id,ledgerRial(a.cashIRR),ledgerRial(a.navIRR),ledgerRial(a.netExternalIRR),ledgerRial(a.netTransfersIRR),ledgerRial(a.profitIRR)]))+
+ table(['دارایی','تعداد','بهای FIFO باقیمانده','قیمت نمونه','ارزش','وزن','سود تحقق‌نیافته'],p.map(x=>[esc(x.name),f(x.quantity),ledgerRial(x.costIRR),ledgerRial(x.quoteIRR),ledgerRial(x.valueIRR),x.weightBP===null?'نامعلوم':pct(x.weightBP/100),ledgerRial(x.unrealizedIRR)]))+
+ note('سود تحقق‌یافته کل: '+ledgerRial(t.realizedIRR)+' · سود تحقق‌نیافته کل: '+ledgerRial(t.unrealizedIRR)+' · بازده زمان‌وزن / پول‌وزن و داده واقعی در این گام پیاده نشده‌اند.')+
+ (ledger.busy?note('در حال ارتباط با سرور…'):form+btn('ذخیره رویداد ساختگی','ledgerSubmit()')+' '+btn('بازیابی دفتر','ledgerRefresh()','outline'))+
+ table(['ردیف','نوع','حساب','جزئیات','زمان تهران','رهگیری'],d.events.map(e=>[f(e.seq),ledgerLabels[e.kind],esc(e.account),e.symbol?esc(e.symbol)+' × '+f(e.quantity)+' / '+ledgerRial(e.unitPriceIRR)+' / کارمزد '+ledgerRial(e.feeIRR):ledgerRial(e.amountIRR)+(e.targetAccount?' ← '+esc(e.targetAccount):''),opsDate(e.createdAt),esc(e.correlation)]))+
+ (ledger.before?btn('جدیدترین رویدادها','ledgerRefresh()','outline'):'')+(d.nextBefore?btn('رویدادهای قدیمی‌تر','ledgerRefresh('+d.nextBefore+')','outline'):'');
+ return card('دفتر عملیاتی دارایی',content,'C1 · C3 · C4 · D1 · D2');
+}

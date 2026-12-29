@@ -3,6 +3,8 @@ import { DatabaseSync } from 'node:sqlite';
 import { readFileSync, chmodSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { HttpError, UUID, parseProfile, toProfile } from '../../platform/app/profile.mjs';
+import {parseLedgerEvent,summarizeLedger,MAX_EVENTS} from './portfolio-domain.mjs';
+const portfolioSchema=readFileSync(new URL('./portfolio-schema.sql',import.meta.url),'utf8');
 const schema = readFileSync(new URL('./schema.sql',import.meta.url),'utf8');
 const OFFER='IR-2026-12-28-candidate-01';
 const APPLICATION_ID=0x4956324c; // Investment_02 V1 local reference, not a production database
@@ -32,7 +34,7 @@ export function createLocalData(path,{clock=()=>Math.floor(Date.now()/1000)}={})
   const preAppId=db.prepare('PRAGMA application_id').get().application_id;
   if(preVersion===0&&preAppId===0){
    if(db.prepare("SELECT count(*) n FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%'").get().n!==0)throw Error('NONEMPTY_DATABASE_UNSUPPORTED');
-  }else if(preVersion!==1||preAppId!==APPLICATION_ID)throw Error('SCHEMA_VERSION_UNSUPPORTED');
+  }else if(![1,2].includes(preVersion)||preAppId!==APPLICATION_ID)throw Error('SCHEMA_VERSION_UNSUPPORTED');
   chmodSync(path,0o600); // local host owner only. Not a substitute for disk encryption.
   db.exec('PRAGMA foreign_keys=ON;PRAGMA recursive_triggers=ON;');
   const mode=db.prepare('PRAGMA journal_mode=WAL').get();
@@ -45,7 +47,8 @@ export function createLocalData(path,{clock=()=>Math.floor(Date.now()/1000)}={})
    if(version===0&&appId===0){
     if(db.prepare("SELECT count(*) n FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%'").get().n!==0)throw Error('NONEMPTY_DATABASE_UNSUPPORTED');
     db.exec(schema); db.exec('PRAGMA application_id='+APPLICATION_ID+'; PRAGMA user_version=1;');
-   }else if(version!==1||appId!==APPLICATION_ID)throw Error('SCHEMA_VERSION_UNSUPPORTED');
+   }else if(![1,2].includes(version)||appId!==APPLICATION_ID)throw Error('SCHEMA_VERSION_UNSUPPORTED');
+   if(version<2){db.exec(portfolioSchema);db.exec('PRAGMA user_version=2;')}
    db.exec('COMMIT;');
   }catch(e){db.exec('ROLLBACK;');throw e}
  }catch(e){db.close();throw e}
@@ -142,6 +145,34 @@ export function createLocalData(path,{clock=()=>Math.floor(Date.now()/1000)}={})
  }
  return Object.freeze({
   resolveIdentity,provisionSyntheticSession,revokeSyntheticSession,provisionSession:provisionSyntheticSession,revokeSession:revokeSyntheticSession,
+  getLedger(ctx,{sourceVersion='initial',before=null,limit=20}={}){
+   safePage({before,limit});
+   return scoped(ctx,false,(t,p)=>{
+    const rows=all('SELECT * FROM portfolio_event WHERE tenant_id=? AND principal_id=? ORDER BY seq',t,p);
+    const summary=summarizeLedger(rows.map(r=>parseLedgerEvent(JSON.parse(r.payload))),sourceVersion);
+    const pageRows=rows.filter(r=>before===null||r.seq<before).reverse().slice(0,limit+1);
+    const publicRows=pageRows.slice(0,limit).map(r=>({seq:r.seq,...JSON.parse(r.payload),createdAt:r.created_at,correlation:r.correlation}));
+    return {...summary,events:publicRows,nextBefore:pageRows.length>limit?publicRows.at(-1).seq:null};
+   });
+  },
+  appendLedger(ctx,body,cid){
+   validateCorrelation(cid);body=parseLedgerEvent(body);
+   return scoped(ctx,true,(t,p)=>{
+    const payload=JSON.stringify(body),rows=all('SELECT * FROM portfolio_event WHERE tenant_id=? AND principal_id=? ORDER BY seq',t,p);
+    const prior=rows.find(r=>r.request_id===body.requestId);
+    if(prior){
+     if(prior.payload!==payload)conflict();
+     return {seq:prior.seq,...JSON.parse(prior.payload),createdAt:prior.created_at,correlation:prior.correlation};
+    }
+    if(body.expectedVersion!==rows.length)conflict();
+    if(rows.length>=MAX_EVENTS)throw new HttpError(409,'LEDGER_CAPACITY');
+    // Replay the whole capped owner journal and validate before inserting. No mutable cached holdings.
+    summarizeLedger([...rows.map(r=>parseLedgerEvent(JSON.parse(r.payload))),body]);
+    const ts=iso(),seq=rows.length+1;
+    run('INSERT INTO portfolio_event(tenant_id,principal_id,seq,request_id,payload,created_at,correlation) VALUES(?,?,?,?,?,?,?)',t,p,seq,body.requestId,payload,ts,cid);
+    return {seq,...body,createdAt:ts,correlation:cid};
+   });
+  },
   getProfile(ctx){return scoped(ctx,false,(t,p)=>profile(current(t,p)))},
   listProfiles(ctx,opts){return page(ctx,opts,'profile_version','version',profile)},
   appendProfile(ctx,body,cid){

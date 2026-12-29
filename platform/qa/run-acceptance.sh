@@ -12,13 +12,14 @@ shopt -s nullglob
 identity_tests=("$ROOT"/identity/*.test.mjs "$ROOT"/identity/*.test.js)
 app_tests=("$ROOT"/app/*.test.mjs)
 qa_tests=("$ROOT"/qa/*.test.mjs)
+payment_tests=("$ROOT"/payment/*.test.mjs)
 if ((${#identity_tests[@]} == 0)); then echo 'FAIL: no identity tests found'; exit 1; fi
 if ((${#app_tests[@]} == 0)); then echo 'FAIL: no app tests found'; exit 1; fi
-node --test "${identity_tests[@]}" "${app_tests[@]}" "${qa_tests[@]}"
+node --test "${identity_tests[@]}" "${app_tests[@]}" "${qa_tests[@]}" "${payment_tests[@]}"
 
 if [[ "$MODE" == local ]]; then
   echo 'LOCAL_SCOPE_PASS (not full platform or PostgreSQL acceptance)'
-  echo 'POSTGRES_GATE=NOT_RUN; LIVE_IDP=NOT_RUN; LOAD_GATE=NOT_RUN; RESTORE_GATE=NOT_RUN'
+  echo 'POSTGRES_GATE=NOT_RUN; LIVE_IDP=NOT_RUN; LIVE_PSP=NOT_RUN; LOAD_GATE=NOT_RUN; RESTORE_GATE=NOT_RUN'
   exit 0
 fi
 if ! command -v psql >/dev/null; then echo 'POSTGRES_GATE=BLOCKED (psql unavailable)'; exit 2; fi

@@ -6,13 +6,14 @@ import {dirname,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {Readable} from 'node:stream';
 import {randomUUID} from 'node:crypto';
+import {researchRequest} from './research/http.mjs';
 import {createLocalData} from './data/local-data.mjs';
 import {createDevIdentity} from './identity/dev-identity.mjs';
 import {createHandler} from '../platform/app/handler.mjs';
 import {OPTIONS,UUID,parseProfile,HttpError} from '../platform/app/profile.mjs';
 
 const root=dirname(fileURLToPath(import.meta.url));
-const assets=new Map([['/','index.html'],['/index.html','index.html'],['/app.js','app.js'],['/catalog.js','catalog.js'],['/commercial.js','commercial.js'],['/ops.js','ops.js'],['/session.js','session.js'],['/style.css','style.css']]);
+const assets=new Map([['/','index.html'],['/index.html','index.html'],['/app.js','app.js'],['/catalog.js','catalog.js'],['/commercial.js','commercial.js'],['/ops.js','ops.js'],['/research-panel.js','research-panel.js'],['/session.js','session.js'],['/style.css','style.css']]);
 const secureHeaders={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Content-Security-Policy':"default-src 'self'; script-src 'self'; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'"};
 function response(status,body,cid=randomUUID()) {return new Response(JSON.stringify(body),{status,headers:{...secureHeaders,'Content-Type':'application/json; charset=utf-8','X-Request-Id':cid}})}
 function errorResponse(e,cid){
@@ -77,15 +78,25 @@ export async function startV1({dbPath,port=0,enableLoadFixtures=false,maxInFligh
    if(!path.startsWith('/api/ops/'))return response(404,{ok:false,code:'NOT_FOUND'},cid);
    const p=path.slice('/api/ops/'.length),write=method==='POST';if(!['GET','POST'].includes(method))return response(404,{ok:false,code:'NOT_FOUND'},cid);
    const verify=/^order\/([0-9a-f-]{36})\/verify$/i.exec(p);
-   const allowed=write?{profile:'profile:write',decision:'decision:write',activity:'profile:read',order:'billing:write'}:{me:'profile:read',history:'profile:read',portfolio:'portfolio:read'};
+   const allowed=write?{profile:'profile:write',decision:'decision:write',activity:'profile:read',order:'billing:write','portfolio/ledger':'portfolio:write','research/scenario':'portfolio:read'}:{me:'profile:read',history:'profile:read',portfolio:'portfolio:read','portfolio/ledger':'portfolio:read','research/funds':'portfolio:read'};
    const permission=write&&verify?'billing:write':Object.hasOwn(allowed,p)?allowed[p]:null;if(!permission)return response(404,{ok:false,code:'NOT_FOUND'},cid);
    const actor=await identity.authenticateRequest(request,{action:permission});checkExpectedActor(request,actor);
    if(!write){
     if(p==='me')return response(200,{ok:true,mode:'LOCAL_SYNTHETIC_DURABLE',identity:'local-fixture',profile:await data.getProfile(actor),options:OPTIONS},cid);
     if(p==='history')return response(200,{ok:true,...await history(data,actor,url)},cid);
+    if(p==='research/funds')return response(200,{ok:true,...researchRequest('GET',url)},cid);
+    if(p==='portfolio/ledger'){
+     const query={};for(const k of url.searchParams.keys()){
+      ensure(['sourceVersion','before','limit'].includes(k)&&url.searchParams.getAll(k).length===1,'INVALID_PAGE');
+      const v=url.searchParams.get(k);if(k==='sourceVersion')query[k]=v;else{ensure(/^[1-9][0-9]*$/.test(v)&&Number.isSafeInteger(Number(v)),'INVALID_PAGE');query[k]=Number(v)}
+     }
+     return response(200,{ok:true,...await data.getLedger(actor,query)},cid);
+    }
     if(p==='portfolio')return response(200,{ok:true,classification:'SYNTHETIC',scope:'own-demo',valueIRR:12500000000,accounts:[{id:'A',valueIRR:7500000000},{id:'B',valueIRR:5000000000}]},cid);
    }
    const b=await bodyJson(request);
+   if(p==='research/scenario')return response(200,{ok:true,...researchRequest('POST',url,b)},cid);
+   if(p==='portfolio/ledger'){ensure(!url.search,'INVALID_REQUEST');return response(200,{ok:true,event:await data.appendLedger(actor,b,cid)},cid)}
    if(p==='profile'){return response(200,{ok:true,profile:await data.appendProfile(actor,parseProfile(b),cid)},cid)}
    if(p==='decision'){ensure(exact(b,['requestId','choice','sourceVersion'])&&rid(b.requestId)&&['review','no-action'].includes(b.choice)&&['initial','corrected'].includes(b.sourceVersion),'INVALID_DECISION');return response(200,{ok:true,decision:await data.appendDecision(actor,b,cid)},cid)}
    if(p==='activity'){ensure(exact(b,['requestId','page'])&&rid(b.requestId)&&pages.includes(b.page),'INVALID_ACTIVITY');return response(200,{ok:true,...await data.recordActivity(actor,b,cid)},cid)}

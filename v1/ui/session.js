@@ -4,13 +4,13 @@ let localBusy=false,localActor=null;
 function localBroadcast(){try{localStorage.setItem('investment-v1-session-change',crypto.randomUUID())}catch{}}
 window.addEventListener('storage',e=>{if(e.key==='investment-v1-session-change')localLock('نشست در برگه دیگری تغییر کرده است. برای جلوگیری از ثبت اشتباه، صفحه را دوباره بارگیری کنید.')});
 function localLock(message){
- localActor=null;document.body.classList.add('local-locked');$('local-gate').hidden=false;$('local-status').textContent=message;
+ localActor=null;ledgerReset();document.body.classList.add('local-locked');$('local-gate').hidden=false;$('local-status').textContent=message;
  // erase volatile account state and API-rendered data before another session is selected.
  ops={tab:'profile',status:'idle',profile:null,options:null,history:null,cursors:[{}],pageIndex:0,error:'',busy:false};s=initial();
  if($('modal').open)$('modal').close();render();
 }
 function localUnlock(actor){
- localActor={principalId:actor.principalId,tenantId:actor.tenantId};$('local-account').textContent='حساب ساختگی · '+({owner:'مالک',member:'عضو',viewer:'مشاهده‌گر'}[actor.role]??'کاربر');
+ ledgerReset();localActor={principalId:actor.principalId,tenantId:actor.tenantId};$('local-account').textContent='حساب ساختگی · '+({owner:'مالک',member:'عضو',viewer:'مشاهده‌گر'}[actor.role]??'کاربر');
  document.body.classList.remove('local-locked');$('local-gate').hidden=true;s=initial();render();opsRefresh();
 }
 async function localFetch(path,body){

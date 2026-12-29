@@ -1,0 +1,4331 @@
+{
+  "baseline": "2f560006bd98c6ceded9eac198c236b56f307c3a",
+  "policy": "No visual, unit, fixture or reference check grants product acceptance. Every test stays NOT_ACCEPTED until representative independent product verification.",
+  "count": 33,
+  "acceptanceScenarios": 113,
+  "capabilities": [
+    {
+      "id": "A1",
+      "name": "فضای کار",
+      "priority": 0,
+      "sourceProduct": "Sharesight; IR06/07/26/31/35",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Consolidation without duplication",
+      "customerValue": "Consolidation without duplication",
+      "iranLocalization": "Deduplicate distinct Iranian brokerage accounts; private watchlists",
+      "businessLogic": "انتخاب یک یا چند سبد، حساب و دیده‌بان و ذخیره نما",
+      "data": "scope/account/holdings",
+      "dependencies": [
+        "B1",
+        "C3",
+        "C4",
+        "D1"
+      ],
+      "security": "owner-scope",
+      "revenue": "base; multiple scopes Plus/Pro",
+      "spec": "docs/capability-specs/A-workspace.md#a1",
+      "acceptance": "با تغییر سبد، جمع و فیلتر همزمان عوض شوند و دارایی دوباره شمرده نشود",
+      "tests": [
+        {
+          "id": "A1-01",
+          "input": "دو سبد شامل حساب مشترک X=100 و Y=50؛ هر دو انتخاب",
+          "expected": "150 نه 250؛ X فقط یک بار.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "A1-02",
+          "input": "کاربر الف حساب ب را با ID معتبر درخواست کند",
+          "expected": "رد دسترسی، هیچ مانده یا جزئیات افشا نشود.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "A1-03",
+          "input": "فیلتر کلاس صندوق و بازه ماه؛ ورود D1 و برگشت",
+          "expected": "scopeId و فیلتر/بازه حفظ، جمع و مخرج D1 با A1 یکسان.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "A1-04",
+          "input": "انتخاب watchlist بدون holdings",
+          "expected": "نمای رصد، بدون افزودن آن به ارزش پرتفوی.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [
+        "OR-01"
+      ],
+      "implementationEvidence": "v1/data/portfolio-domain.mjs; v1/data/portfolio.test.mjs",
+      "status": "PARTIAL_LOCAL_SYNTHETIC",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "A1",
+      "parentCapabilityId": "A1",
+      "featureName": "فضای کار",
+      "functionalDescription": "انتخاب یک یا چند سبد، حساب و دیده‌بان و ذخیره نما",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Consolidation without duplication",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L01",
+        "L03"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/A-workspace.md#a1",
+      "financialFormulaReferences": [],
+      "dataRequirements": "scope/account/holdings",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Version/time of user record; actual SLA unverified",
+      "inputSpecification": [
+        "دو سبد شامل حساب مشترک X=100 و Y=50؛ هر دو انتخاب",
+        "کاربر الف حساب ب را با ID معتبر درخواست کند",
+        "فیلتر کلاس صندوق و بازه ماه؛ ورود D1 و برگشت",
+        "انتخاب watchlist بدون holdings"
+      ],
+      "outputSpecification": [
+        "150 نه 250؛ X فقط یک بار.",
+        "رد دسترسی، هیچ مانده یا جزئیات افشا نشود.",
+        "scopeId و فیلتر/بازه حفظ، جمع و مخرج D1 با A1 یکسان.",
+        "نمای رصد، بدون افزودن آن به ارزش پرتفوی."
+      ],
+      "userWorkflow": "انتخاب یک یا چند سبد، حساب و دیده‌بان و ذخیره نما",
+      "architectureComponent": "workspace",
+      "integrationContracts": [
+        {
+          "dependencyId": "B1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "C3",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "C4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "D1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "base; multiple scopes Plus/Pro",
+      "entitlementRequirements": "base; multiple scopes Plus/Pro; safety/quality/export independent of plan",
+      "securityRequirements": "owner-scope",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/data/portfolio-domain.mjs",
+        "v1/data/portfolio.test.mjs"
+      ],
+      "testCaseIds": [
+        "A1-01",
+        "A1-02",
+        "A1-03",
+        "A1-04"
+      ],
+      "testExecutionEvidence": [
+        "v1/data/portfolio-domain.mjs; v1/data/portfolio.test.mjs",
+        "v1/qa/recovery-independent.test.mjs",
+        "v1/evidence/recovery-summary.json"
+      ],
+      "knownLimitations": "Partial local synthetic scope only; production and mandatory end-to-end acceptance open",
+      "openDefects": [
+        "REC-B02"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "A2",
+      "name": "مرور امروز",
+      "priority": 0,
+      "sourceProduct": "Sharesight; IR09/10/17/24/33/36",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Explain daily movement",
+      "customerValue": "Explain daily movement",
+      "iranLocalization": "Tehran cutoff, closed symbols, explicit unknown prices",
+      "businessLogic": "از تغییر ارزش کل به کلاس، صنعت، نماد و علت تغییر برو",
+      "data": "valuation/observation/flows",
+      "dependencies": [
+        "A1",
+        "C3",
+        "C4",
+        "D1",
+        "D2",
+        "E1"
+      ],
+      "security": "owner-scope",
+      "revenue": "base; enhanced attribution Plus",
+      "spec": "docs/capability-specs/A-workspace.md#a2",
+      "acceptance": "بازگشت، بازه و فیلتر را حفظ کند و بخش بدون قیمت مشخص باشد",
+      "tests": [
+        {
+          "id": "A2-01",
+          "input": "شروع 100، پایان 120، واریز 10، تغییر قیمت 10",
+          "expected": "تغییر 20؛ جریان 10؛ اثر عملکرد 10.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "A2-02",
+          "input": "دو دارایی، قیمت پایان یکی نامعلوم",
+          "expected": "اثر دارایی نامعلوم، عدم ادعای جمع کامل؛ برچسب پوشش.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "A2-03",
+          "input": "بازه 1 ماه و فیلتر صنعت، drilldown نماد و برگشت",
+          "expected": "بازه و فیلتر و asOf همان مقدار باقی بماند.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [
+        "OR-07"
+      ],
+      "implementationEvidence": "v1/ui/catalog.js (routing only)",
+      "status": "REFERENCE_ONLY",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "A2",
+      "parentCapabilityId": "A2",
+      "featureName": "مرور امروز",
+      "functionalDescription": "از تغییر ارزش کل به کلاس، صنعت، نماد و علت تغییر برو",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Explain daily movement",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L01"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/A-workspace.md#a2",
+      "financialFormulaReferences": [],
+      "dataRequirements": "valuation/observation/flows",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Version/time of user record; actual SLA unverified",
+      "inputSpecification": [
+        "شروع 100، پایان 120، واریز 10، تغییر قیمت 10",
+        "دو دارایی، قیمت پایان یکی نامعلوم",
+        "بازه 1 ماه و فیلتر صنعت، drilldown نماد و برگشت"
+      ],
+      "outputSpecification": [
+        "تغییر 20؛ جریان 10؛ اثر عملکرد 10.",
+        "اثر دارایی نامعلوم، عدم ادعای جمع کامل؛ برچسب پوشش.",
+        "بازه و فیلتر و asOf همان مقدار باقی بماند."
+      ],
+      "userWorkflow": "از تغییر ارزش کل به کلاس، صنعت، نماد و علت تغییر برو",
+      "architectureComponent": "workspace",
+      "integrationContracts": [
+        {
+          "dependencyId": "A1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "C3",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "C4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "D1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "D2",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "base; enhanced attribution Plus",
+      "entitlementRequirements": "base; enhanced attribution Plus; safety/quality/export independent of plan",
+      "securityRequirements": "owner-scope",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/ui/catalog.js (routing only)"
+      ],
+      "testCaseIds": [
+        "A2-01",
+        "A2-02",
+        "A2-03"
+      ],
+      "testExecutionEvidence": [
+        "qa/acceptance/golden-v1.json (reference only)"
+      ],
+      "knownLimitations": "Specified/reference/UI only; no operational proof",
+      "openDefects": [
+        "REC-B02"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "A3",
+      "name": "تحلیل مهمان",
+      "priority": 0,
+      "sourceProduct": "Morningstar; IR11",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Low-friction discovery",
+      "customerValue": "Low-friction discovery",
+      "iranLocalization": "Iranian funds; distinguish whole weights and disclosed slice",
+      "businessLogic": "انتخاب صندوق و نوع وزن پیش از ورود، نمایش پوشش و بخش نامعلوم",
+      "data": "temporary weights/fund disclosure",
+      "dependencies": [
+        "C4",
+        "E1",
+        "E2",
+        "E7",
+        "D3",
+        "F1"
+      ],
+      "security": "guest no persistence",
+      "revenue": "free",
+      "spec": "docs/capability-specs/A-workspace.md#a3",
+      "acceptance": "۳۰ و ۲۰ درصد کل در زیرسبد ۶۰ و ۴۰ شوند و ۵۰٪ نامعلوم باقی بماند. ذخیره فقط با انتخاب کاربر",
+      "tests": [
+        {
+          "id": "A3-01",
+          "input": "whole:30,20",
+          "expected": "coverage=50%، unknown=50%، relative=60/40%.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "A3-02",
+          "input": "relative:30,20",
+          "expected": "60/40%، پوشش کل نامعلوم نه 100%.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "A3-03",
+          "input": "whole:80,30 یا صفر/منفی/NaN",
+          "expected": "خطا؛ محاسبه و ثبت غیرفعال.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "A3-04",
+          "input": "مهمان نتیجه را می‌بیند و صفحه را ترک می‌کند",
+          "expected": "هیچ ledger event یا persisted account ساخته نشود.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [
+        "OR-02",
+        "OR-03",
+        "OR-04"
+      ],
+      "implementationEvidence": "v1/research/http.mjs; v1/research/research.test.mjs; v1/ui/research-panel.js",
+      "status": "PARTIAL_LOCAL_SYNTHETIC",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "A3",
+      "parentCapabilityId": "A3",
+      "featureName": "تحلیل مهمان",
+      "functionalDescription": "انتخاب صندوق و نوع وزن پیش از ورود، نمایش پوشش و بخش نامعلوم",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Low-friction discovery",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L05"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/A-workspace.md#a3",
+      "financialFormulaReferences": [],
+      "dataRequirements": "temporary weights/fund disclosure",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Version/time of user record; actual SLA unverified",
+      "inputSpecification": [
+        "whole:30,20",
+        "relative:30,20",
+        "whole:80,30 یا صفر/منفی/NaN",
+        "مهمان نتیجه را می‌بیند و صفحه را ترک می‌کند"
+      ],
+      "outputSpecification": [
+        "coverage=50%، unknown=50%، relative=60/40%.",
+        "60/40%، پوشش کل نامعلوم نه 100%.",
+        "خطا؛ محاسبه و ثبت غیرفعال.",
+        "هیچ ledger event یا persisted account ساخته نشود."
+      ],
+      "userWorkflow": "انتخاب صندوق و نوع وزن پیش از ورود، نمایش پوشش و بخش نامعلوم",
+      "architectureComponent": "workspace",
+      "integrationContracts": [
+        {
+          "dependencyId": "C4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E2",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E7",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "D3",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "F1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "free",
+      "entitlementRequirements": "free; safety/quality/export independent of plan",
+      "securityRequirements": "guest no persistence",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/research/http.mjs",
+        "v1/research/research.test.mjs",
+        "v1/ui/research-panel.js"
+      ],
+      "testCaseIds": [
+        "A3-01",
+        "A3-02",
+        "A3-03",
+        "A3-04"
+      ],
+      "testExecutionEvidence": [
+        "v1/research/http.mjs; v1/research/research.test.mjs; v1/ui/research-panel.js",
+        "v1/qa/recovery-independent.test.mjs",
+        "v1/evidence/recovery-summary.json"
+      ],
+      "knownLimitations": "Authenticated hypothetical scenario only; true guest flow remains prototype",
+      "openDefects": [
+        "REC-B02"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "B1",
+      "name": "پروفایل توسعه‌پذیر",
+      "priority": 0,
+      "sourceProduct": "IR09; owner requirement",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Personal context and history",
+      "customerValue": "Personal context and history",
+      "iranLocalization": "Persian inputs; self-declared goals and explicit consent; never suitability score",
+      "businessLogic": "هدف، افق، نیاز نقدی، تجربه، واحد و ترجیح اعلان با نسخه و رضایت",
+      "data": "profile version/consent",
+      "dependencies": [],
+      "security": "private fields, audit, access controls",
+      "revenue": "free",
+      "spec": "docs/capability-specs/B-profile.md#b1",
+      "acceptance": "ویرایش پروفایل تاریخچه تصمیم قبلی را تغییر ندهد و داده حساب دیگر قابل مشاهده نباشد",
+      "tests": [
+        {
+          "id": "B1-01",
+          "input": "profile v1 افق 1 سال، تصمیم H1، سپس تغییر به 3 سال",
+          "expected": "v2 جدید، H1 همچنان v1.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "B1-02",
+          "input": "cap=0,25,26,100 سپس F2؛ cap=-1/101",
+          "expected": "حدود معتبر یکسان در UI/منطق؛ نامعتبر رد؛ فیلتر موقت پروفایل را تغییر ندهد.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "B1-03",
+          "input": "الف درخواست profile ب یا consent لغوشده را دارد",
+          "expected": "رد؛ پردازش خارج رضایت متوقف.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "B1-04",
+          "input": "تغییر واحد از ریال به تومان",
+          "expected": "نمایش تغییر، مقدار canonical دست‌نخورده.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [],
+      "implementationEvidence": "v1/data/local-data.mjs; v1/qa/http-integration.test.mjs",
+      "status": "PARTIAL_LOCAL_SYNTHETIC",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "B1",
+      "parentCapabilityId": "B1",
+      "featureName": "پروفایل توسعه‌پذیر",
+      "functionalDescription": "هدف، افق، نیاز نقدی، تجربه، واحد و ترجیح اعلان با نسخه و رضایت",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Personal context and history",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L12",
+        "L13"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/B-profile.md#b1",
+      "financialFormulaReferences": [],
+      "dataRequirements": "profile version/consent",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Version/time of user record; actual SLA unverified",
+      "inputSpecification": [
+        "profile v1 افق 1 سال، تصمیم H1، سپس تغییر به 3 سال",
+        "cap=0,25,26,100 سپس F2؛ cap=-1/101",
+        "الف درخواست profile ب یا consent لغوشده را دارد",
+        "تغییر واحد از ریال به تومان"
+      ],
+      "outputSpecification": [
+        "v2 جدید، H1 همچنان v1.",
+        "حدود معتبر یکسان در UI/منطق؛ نامعتبر رد؛ فیلتر موقت پروفایل را تغییر ندهد.",
+        "رد؛ پردازش خارج رضایت متوقف.",
+        "نمایش تغییر، مقدار canonical دست‌نخورده."
+      ],
+      "userWorkflow": "هدف، افق، نیاز نقدی، تجربه، واحد و ترجیح اعلان با نسخه و رضایت",
+      "architectureComponent": "profile/identity",
+      "integrationContracts": [],
+      "revenueContribution": "free",
+      "entitlementRequirements": "free; safety/quality/export independent of plan",
+      "securityRequirements": "private fields, audit, access controls",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C05/B03",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/data/local-data.mjs",
+        "v1/qa/http-integration.test.mjs"
+      ],
+      "testCaseIds": [
+        "B1-01",
+        "B1-02",
+        "B1-03",
+        "B1-04"
+      ],
+      "testExecutionEvidence": [
+        "v1/data/local-data.mjs; v1/qa/http-integration.test.mjs",
+        "v1/qa/recovery-independent.test.mjs",
+        "v1/evidence/recovery-summary.json"
+      ],
+      "knownLimitations": "Partial local synthetic scope only; production and mandatory end-to-end acceptance open",
+      "openDefects": [
+        "REC-B02",
+        "REC-B03"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "C1",
+      "name": "ورود و تطبیق",
+      "priority": 0,
+      "sourceProduct": "Sharesight; IR02/34/35",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Reduce data entry and reconcile",
+      "customerValue": "Reduce data entry and reconcile",
+      "iranLocalization": "Iran brokerage exports, Persian numerals, explicit rial/toman",
+      "businessLogic": "ثبت دستی و نگاشت CSV/XLSX، پیش‌نمایش خطا، تأیید و لغو دسته",
+      "data": "batch/row hash/ledger",
+      "dependencies": [
+        "B1",
+        "C4",
+        "C3"
+      ],
+      "security": "untrusted file, owner, size bounds",
+      "revenue": "base; larger import Plus/Pro",
+      "spec": "docs/capability-specs/C-ledger.md#c1",
+      "acceptance": "بارگذاری مجدد همان فایل اثر صفر داشته باشد و اختلاف مانده سطر به سطر معلوم شود",
+      "tests": [
+        {
+          "id": "C1-01",
+          "input": "batch دو تراکنش 20 و 30، تأیید سپس همان batch",
+          "expected": "اثر اول 50؛ بار دوم صفر، duplicate نشان داده شود.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "C1-02",
+          "input": "سطر مبلغ یا نماد نامعتبر؛ cancel",
+          "expected": "خطای شماره سطر، هیچ رویداد جدید؛ پس از اصلاح preview جدید.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "C1-03",
+          "input": "same externalRowId با مبلغ متفاوت",
+          "expected": "conflict نه overwrite؛ تا تأیید صریح هیچ حرکت.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "C1-04",
+          "input": "فایل XLSX با فرمول/ماکرو یا حساب غیرمجاز",
+          "expected": "عدم اجرا/رد مورد ناامن، ledger بدون تغییر.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [],
+      "implementationEvidence": "v1/data/portfolio-domain.mjs; v1/data/portfolio.test.mjs (manual entry only; CSV not implemented)",
+      "status": "PARTIAL_LOCAL_SYNTHETIC",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "C1",
+      "parentCapabilityId": "C1",
+      "featureName": "ورود و تطبیق",
+      "functionalDescription": "ثبت دستی و نگاشت CSV/XLSX، پیش‌نمایش خطا، تأیید و لغو دسته",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Reduce data entry and reconcile",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L01",
+        "L02",
+        "L04"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/C-ledger.md#c1",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/C-ledger.md#c1"
+      ],
+      "dataRequirements": "batch/row hash/ledger",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Version/time of user record; actual SLA unverified",
+      "inputSpecification": [
+        "batch دو تراکنش 20 و 30، تأیید سپس همان batch",
+        "سطر مبلغ یا نماد نامعتبر؛ cancel",
+        "same externalRowId با مبلغ متفاوت",
+        "فایل XLSX با فرمول/ماکرو یا حساب غیرمجاز"
+      ],
+      "outputSpecification": [
+        "اثر اول 50؛ بار دوم صفر، duplicate نشان داده شود.",
+        "خطای شماره سطر، هیچ رویداد جدید؛ پس از اصلاح preview جدید.",
+        "conflict نه overwrite؛ تا تأیید صریح هیچ حرکت.",
+        "عدم اجرا/رد مورد ناامن، ledger بدون تغییر."
+      ],
+      "userWorkflow": "ثبت دستی و نگاشت CSV/XLSX، پیش‌نمایش خطا، تأیید و لغو دسته",
+      "architectureComponent": "ledger/import",
+      "integrationContracts": [
+        {
+          "dependencyId": "B1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "C4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "C3",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "base; larger import Plus/Pro",
+      "entitlementRequirements": "base; larger import Plus/Pro; safety/quality/export independent of plan",
+      "securityRequirements": "untrusted file, owner, size bounds",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/data/portfolio-domain.mjs",
+        "v1/data/portfolio.test.mjs (manual entry only",
+        "CSV not implemented)"
+      ],
+      "testCaseIds": [
+        "C1-01",
+        "C1-02",
+        "C1-03",
+        "C1-04"
+      ],
+      "testExecutionEvidence": [
+        "v1/data/portfolio-domain.mjs; v1/data/portfolio.test.mjs (manual entry only; CSV not implemented)",
+        "v1/qa/recovery-independent.test.mjs",
+        "v1/evidence/recovery-summary.json"
+      ],
+      "knownLimitations": "Manual entry only; CSV/XLSX and reconciliation remain open",
+      "openDefects": [
+        "REC-B02"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "C2",
+      "name": "استخراج از تصویر",
+      "priority": 2,
+      "sourceProduct": "IR02/43",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Reduce manual input",
+      "customerValue": "Reduce manual input",
+      "iranLocalization": "Persian OCR and uncertain rows; delete source image",
+      "businessLogic": "خواندن تصویر با رضایت، علامت‌گذاری فیلد نامطمئن و حذف تصویر پس از پردازش",
+      "data": "staged drafts/confidence",
+      "dependencies": [
+        "B1",
+        "C1",
+        "C4"
+      ],
+      "security": "consent; no direct ledger write",
+      "revenue": "conditional paid OCR",
+      "spec": "docs/capability-specs/C-ledger.md#c2",
+      "acceptance": "بدون تأیید ردیف، سند مالی نسازد",
+      "tests": [
+        {
+          "id": "C2-01",
+          "input": "OCR عدد 1000 کم‌اطمینان؛ کاربر 10000 تصحیح",
+          "expected": "preview=10000 با برچسب تصحیح؛ ledger تنها پس از تأیید C1.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "C2-02",
+          "input": "بدون رضایت یا cancel",
+          "expected": "عدم پردازش/عدم commit؛ وضعیت حذف تصویر ثبت شود.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "C2-03",
+          "input": "تصویر فاقد سطر قابل تشخیص یا محتوای مخرب",
+          "expected": "پیام عدم اطمینان/رد؛ هیچ سند مالی.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [],
+      "implementationEvidence": "v1/ui/catalog.js (routing only)",
+      "status": "SPECIFIED_UI_ONLY",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "C2",
+      "parentCapabilityId": "C2",
+      "featureName": "استخراج از تصویر",
+      "functionalDescription": "خواندن تصویر با رضایت، علامت‌گذاری فیلد نامطمئن و حذف تصویر پس از پردازش",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Reduce manual input",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L04"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/C-ledger.md#c2",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/C-ledger.md#c2"
+      ],
+      "dataRequirements": "staged drafts/confidence",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Version/time of user record; actual SLA unverified",
+      "inputSpecification": [
+        "OCR عدد 1000 کم‌اطمینان؛ کاربر 10000 تصحیح",
+        "بدون رضایت یا cancel",
+        "تصویر فاقد سطر قابل تشخیص یا محتوای مخرب"
+      ],
+      "outputSpecification": [
+        "preview=10000 با برچسب تصحیح؛ ledger تنها پس از تأیید C1.",
+        "عدم پردازش/عدم commit؛ وضعیت حذف تصویر ثبت شود.",
+        "پیام عدم اطمینان/رد؛ هیچ سند مالی."
+      ],
+      "userWorkflow": "خواندن تصویر با رضایت، علامت‌گذاری فیلد نامطمئن و حذف تصویر پس از پردازش",
+      "architectureComponent": "ledger/import",
+      "integrationContracts": [
+        {
+          "dependencyId": "B1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "C1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "C4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "conditional paid OCR",
+      "entitlementRequirements": "conditional paid OCR; safety/quality/export independent of plan",
+      "securityRequirements": "consent; no direct ledger write",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/ui/catalog.js (routing only)"
+      ],
+      "testCaseIds": [
+        "C2-01",
+        "C2-02",
+        "C2-03"
+      ],
+      "testExecutionEvidence": [],
+      "knownLimitations": "Specified/reference/UI only; no operational proof",
+      "openDefects": [
+        "REC-B02"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "C3",
+      "name": "دفتر رویداد",
+      "priority": 0,
+      "sourceProduct": "Sharesight; IR04/08/34",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Accounting truth",
+      "customerValue": "Accounting truth",
+      "iranLocalization": "Manual Iranian trade/cash records, transfer, distributions and fees",
+      "businessLogic": "خرید و فروش ثبت‌شده کاربر، واریز، برداشت، انتقال، هزینه، سود و افزایش سرمایه",
+      "data": "ledger events/position/cash",
+      "dependencies": [
+        "B1",
+        "C4"
+      ],
+      "security": "append-only scoped; no execution",
+      "revenue": "free",
+      "spec": "docs/capability-specs/C-ledger.md#c3",
+      "acceptance": "انتقال داخلی ارزش تجمیعی را تغییر ندهد و سود دریافتی دوبار منظور نشود",
+      "tests": [
+        {
+          "id": "C3-01",
+          "input": "A→B انتقال 20، ابتدا A=100 B=30",
+          "expected": "A=80 B=50؛ مجموع 130 ثابت؛ جریان خارجی صفر.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "C3-02",
+          "input": "سود نقدی 10 با eventId یکسان دو بار",
+          "expected": "cash فقط +10، event دوم duplicate.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "C3-03",
+          "input": "خرید 10 واحد سپس فروش 4؛ ثبت خارج ترتیب",
+          "expected": "بازسازی ترتیب مؤثر، qty=6؛ reversal audit-linked.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "C3-04",
+          "input": "کاربر دیگر یا K1/D7 درخواست write",
+          "expected": "رد، هیچ event.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [
+        "OR-05"
+      ],
+      "implementationEvidence": "v1/data/portfolio-domain.mjs; v1/data/portfolio.test.mjs",
+      "status": "PARTIAL_LOCAL_SYNTHETIC",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "C3",
+      "parentCapabilityId": "C3",
+      "featureName": "دفتر رویداد",
+      "functionalDescription": "خرید و فروش ثبت‌شده کاربر، واریز، برداشت، انتقال، هزینه، سود و افزایش سرمایه",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Accounting truth",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L02",
+        "L04"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/C-ledger.md#c3",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/C-ledger.md#c3"
+      ],
+      "dataRequirements": "ledger events/position/cash",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Version/time of user record; actual SLA unverified",
+      "inputSpecification": [
+        "A→B انتقال 20، ابتدا A=100 B=30",
+        "سود نقدی 10 با eventId یکسان دو بار",
+        "خرید 10 واحد سپس فروش 4؛ ثبت خارج ترتیب",
+        "کاربر دیگر یا K1/D7 درخواست write"
+      ],
+      "outputSpecification": [
+        "A=80 B=50؛ مجموع 130 ثابت؛ جریان خارجی صفر.",
+        "cash فقط +10، event دوم duplicate.",
+        "بازسازی ترتیب مؤثر، qty=6؛ reversal audit-linked.",
+        "رد، هیچ event."
+      ],
+      "userWorkflow": "خرید و فروش ثبت‌شده کاربر، واریز، برداشت، انتقال، هزینه، سود و افزایش سرمایه",
+      "architectureComponent": "ledger/import",
+      "integrationContracts": [
+        {
+          "dependencyId": "B1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "C4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "free",
+      "entitlementRequirements": "free; safety/quality/export independent of plan",
+      "securityRequirements": "append-only scoped; no execution",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/data/portfolio-domain.mjs",
+        "v1/data/portfolio.test.mjs"
+      ],
+      "testCaseIds": [
+        "C3-01",
+        "C3-02",
+        "C3-03",
+        "C3-04"
+      ],
+      "testExecutionEvidence": [
+        "v1/data/portfolio-domain.mjs; v1/data/portfolio.test.mjs",
+        "v1/qa/recovery-independent.test.mjs",
+        "v1/evidence/recovery-summary.json"
+      ],
+      "knownLimitations": "Partial local synthetic scope only; production and mandatory end-to-end acceptance open",
+      "openDefects": [
+        "REC-B02"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "C4",
+      "name": "شناسه و واحد",
+      "priority": 0,
+      "sourceProduct": "Sharesight; IR05/06/07/36",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Avoid identification/units errors",
+      "customerValue": "Avoid identification/units errors",
+      "iranLocalization": "Symbol aliases, gold fund vs physical, integer IRR",
+      "businessLogic": "تفکیک طلا از صندوق طلا، ارز، نقد، سهام، درآمد ثابت و ارزش‌گذاری دستی",
+      "data": "instrument map/unit/version",
+      "dependencies": [
+        "E1"
+      ],
+      "security": "validated units; source rights",
+      "revenue": "free",
+      "spec": "docs/capability-specs/C-ledger.md#c4",
+      "acceptance": "۱۰۰۰ تومان به ۱۰۰۰۰ ریال تبدیل شود و قیمت دستی تاریخ داشته باشد",
+      "tests": [
+        {
+          "id": "C4-01",
+          "input": "1000 تومان و 10000 ریال",
+          "expected": "canonical هر دو 10000 IRR، واحد اصلی محفوظ.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "C4-02",
+          "input": "نماد مشترک در دو بازار یا alias مبهم",
+          "expected": "نگاشت نامعلوم؛ بدون ادغام/جمع غلط.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "C4-03",
+          "input": "قیمت دستی بدون تاریخ/واحد",
+          "expected": "رد؛ با تاریخ به عنوان manual و منبع کاربر مشخص.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "C4-04",
+          "input": "طلا فیزیکی 1 گرم و صندوق 1 واحد",
+          "expected": "دو ابزار/واحد متمایز، جمع quantity ممنوع.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [
+        "OR-06"
+      ],
+      "implementationEvidence": "v1/data/portfolio-domain.mjs; v1/data/portfolio.test.mjs",
+      "status": "PARTIAL_LOCAL_SYNTHETIC",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "C4",
+      "parentCapabilityId": "C4",
+      "featureName": "شناسه و واحد",
+      "functionalDescription": "تفکیک طلا از صندوق طلا، ارز، نقد، سهام، درآمد ثابت و ارزش‌گذاری دستی",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Avoid identification/units errors",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L02",
+        "L03"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/C-ledger.md#c4",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/C-ledger.md#c4"
+      ],
+      "dataRequirements": "instrument map/unit/version",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Version/time of user record; actual SLA unverified",
+      "inputSpecification": [
+        "1000 تومان و 10000 ریال",
+        "نماد مشترک در دو بازار یا alias مبهم",
+        "قیمت دستی بدون تاریخ/واحد",
+        "طلا فیزیکی 1 گرم و صندوق 1 واحد"
+      ],
+      "outputSpecification": [
+        "canonical هر دو 10000 IRR، واحد اصلی محفوظ.",
+        "نگاشت نامعلوم؛ بدون ادغام/جمع غلط.",
+        "رد؛ با تاریخ به عنوان manual و منبع کاربر مشخص.",
+        "دو ابزار/واحد متمایز، جمع quantity ممنوع."
+      ],
+      "userWorkflow": "تفکیک طلا از صندوق طلا، ارز، نقد، سهام، درآمد ثابت و ارزش‌گذاری دستی",
+      "architectureComponent": "ledger/import",
+      "integrationContracts": [
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "free",
+      "entitlementRequirements": "free; safety/quality/export independent of plan",
+      "securityRequirements": "validated units; source rights",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/data/portfolio-domain.mjs",
+        "v1/data/portfolio.test.mjs"
+      ],
+      "testCaseIds": [
+        "C4-01",
+        "C4-02",
+        "C4-03",
+        "C4-04"
+      ],
+      "testExecutionEvidence": [
+        "v1/data/portfolio-domain.mjs; v1/data/portfolio.test.mjs",
+        "v1/qa/recovery-independent.test.mjs",
+        "v1/evidence/recovery-summary.json"
+      ],
+      "knownLimitations": "Partial local synthetic scope only; production and mandatory end-to-end acceptance open",
+      "openDefects": [
+        "REC-B02"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "D1",
+      "name": "سلامت سبد",
+      "priority": 0,
+      "sourceProduct": "Sharesight; IR01/03/05",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Understand concentration",
+      "customerValue": "Understand concentration",
+      "iranLocalization": "IRR valuation; missing/stale quote not zero",
+      "businessLogic": "وزن، تمرکز، سهم فاقد قیمت و سهم هر دارایی از تغییر روزانه",
+      "data": "positions/prices/denominator",
+      "dependencies": [
+        "A1",
+        "A3",
+        "C3",
+        "C4",
+        "E1"
+      ],
+      "security": "authorized read; quality never paywalled",
+      "revenue": "free basic; diagnostics Plus",
+      "spec": "docs/capability-specs/D-portfolio-analytics.md#d1",
+      "acceptance": "قیمت مفقود صفر نشود و مخرج وزن‌ها مشخص باشد",
+      "tests": [
+        {
+          "id": "D1-01",
+          "input": "ارزش دو دارایی 60،40 و cash 0",
+          "expected": "کل 100؛ وزن 60/40؛ تمرکز بزرگ‌ترین 60%.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "D1-02",
+          "input": "دارایی دوم بدون قیمت",
+          "expected": "knownValue=60؛ کل/وزن کل نامعلوم؛ نه ارزش کل 60 قطعی.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "D1-03",
+          "input": "A1 دو scope متفاوت",
+          "expected": "ارزش و وزن از scopeId خود؛ هیچ تسهیم نادرست.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [],
+      "implementationEvidence": "v1/data/portfolio-domain.mjs; v1/data/portfolio.test.mjs",
+      "status": "PARTIAL_LOCAL_SYNTHETIC",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "D1",
+      "parentCapabilityId": "D1",
+      "featureName": "سلامت سبد",
+      "functionalDescription": "وزن، تمرکز، سهم فاقد قیمت و سهم هر دارایی از تغییر روزانه",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Understand concentration",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L04",
+        "L05"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/D-portfolio-analytics.md#d1",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/D-portfolio-analytics.md#d1"
+      ],
+      "dataRequirements": "positions/prices/denominator",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Source timestamps, version/coverage and stale state; actual source SLA unverified",
+      "inputSpecification": [
+        "ارزش دو دارایی 60،40 و cash 0",
+        "دارایی دوم بدون قیمت",
+        "A1 دو scope متفاوت"
+      ],
+      "outputSpecification": [
+        "کل 100؛ وزن 60/40؛ تمرکز بزرگ‌ترین 60%.",
+        "knownValue=60؛ کل/وزن کل نامعلوم؛ نه ارزش کل 60 قطعی.",
+        "ارزش و وزن از scopeId خود؛ هیچ تسهیم نادرست."
+      ],
+      "userWorkflow": "وزن، تمرکز، سهم فاقد قیمت و سهم هر دارایی از تغییر روزانه",
+      "architectureComponent": "deterministic portfolio analytics",
+      "integrationContracts": [
+        {
+          "dependencyId": "A1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "A3",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "C3",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "C4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "free basic; diagnostics Plus",
+      "entitlementRequirements": "free basic; diagnostics Plus; safety/quality/export independent of plan",
+      "securityRequirements": "authorized read; quality never paywalled",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/data/portfolio-domain.mjs",
+        "v1/data/portfolio.test.mjs"
+      ],
+      "testCaseIds": [
+        "D1-01",
+        "D1-02",
+        "D1-03"
+      ],
+      "testExecutionEvidence": [
+        "v1/data/portfolio-domain.mjs; v1/data/portfolio.test.mjs",
+        "v1/qa/recovery-independent.test.mjs",
+        "v1/evidence/recovery-summary.json"
+      ],
+      "knownLimitations": "Partial local synthetic scope only; production and mandatory end-to-end acceptance open",
+      "openDefects": [
+        "REC-B02",
+        "REC-B01"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "D2",
+      "name": "عملکرد",
+      "priority": 0,
+      "sourceProduct": "Sharesight; IR02/04",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Separate return from contributions",
+      "customerValue": "Separate return from contributions",
+      "iranLocalization": "Local fees and dividends; explicit method; avoid inflated return",
+      "businessLogic": "نمایش بهای تمام‌شده، سود محقق و باز، درآمد و هزینه مجزا، بازده زمان‌وزن و پول‌وزن",
+      "data": "cash flows/lot basis/prices",
+      "dependencies": [
+        "C3",
+        "C4",
+        "D1",
+        "E1"
+      ],
+      "security": "immutable method and evidence",
+      "revenue": "free basic; advanced Plus",
+      "spec": "docs/capability-specs/D-portfolio-analytics.md#d2",
+      "acceptance": "واریز بدون رشد قیمت سود نسازد و بازده غیرقابل محاسبه علت داشته باشد",
+      "tests": [
+        {
+          "id": "D2-01",
+          "input": "شروع100، واریز20، پایان120",
+          "expected": "P&L=0؛ واریز سود نیست.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "D2-02",
+          "input": "خرید10×10، خرید10×20، فروش12×25 بدون هزینه، روش نمونه FIFO",
+          "expected": "basis sold=140، proceeds=300، realized=160، remaining basis=160.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "D2-03",
+          "input": "شروع100، قبل واریز110، بعد واریز 130، پایان143",
+          "expected": "TWR=(110/100)×(143/130)−1=21%؛ P&L=23.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "D2-04",
+          "input": "شروع100، یک سال بعد پایان110، بدون جریان دیگر",
+          "expected": "MWR=10%؛ قیمت پایان نامعلوم یا ریشه نامعتبر -> unavailable.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [
+        "OR-07",
+        "OR-08",
+        "OR-09",
+        "OR-10"
+      ],
+      "implementationEvidence": "v1/data/portfolio-domain.mjs; v1/data/portfolio.test.mjs",
+      "status": "PARTIAL_LOCAL_SYNTHETIC",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "D2",
+      "parentCapabilityId": "D2",
+      "featureName": "عملکرد",
+      "functionalDescription": "نمایش بهای تمام‌شده، سود محقق و باز، درآمد و هزینه مجزا، بازده زمان‌وزن و پول‌وزن",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Separate return from contributions",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L04",
+        "L07"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/D-portfolio-analytics.md#d2",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/D-portfolio-analytics.md#d2"
+      ],
+      "dataRequirements": "cash flows/lot basis/prices",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Source timestamps, version/coverage and stale state; actual source SLA unverified",
+      "inputSpecification": [
+        "شروع100، واریز20، پایان120",
+        "خرید10×10، خرید10×20، فروش12×25 بدون هزینه، روش نمونه FIFO",
+        "شروع100، قبل واریز110، بعد واریز 130، پایان143",
+        "شروع100، یک سال بعد پایان110، بدون جریان دیگر"
+      ],
+      "outputSpecification": [
+        "P&L=0؛ واریز سود نیست.",
+        "basis sold=140، proceeds=300، realized=160، remaining basis=160.",
+        "TWR=(110/100)×(143/130)−1=21%؛ P&L=23.",
+        "MWR=10%؛ قیمت پایان نامعلوم یا ریشه نامعتبر -> unavailable."
+      ],
+      "userWorkflow": "نمایش بهای تمام‌شده، سود محقق و باز، درآمد و هزینه مجزا، بازده زمان‌وزن و پول‌وزن",
+      "architectureComponent": "deterministic portfolio analytics",
+      "integrationContracts": [
+        {
+          "dependencyId": "C3",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "C4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "D1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "free basic; advanced Plus",
+      "entitlementRequirements": "free basic; advanced Plus; safety/quality/export independent of plan",
+      "securityRequirements": "immutable method and evidence",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/data/portfolio-domain.mjs",
+        "v1/data/portfolio.test.mjs"
+      ],
+      "testCaseIds": [
+        "D2-01",
+        "D2-02",
+        "D2-03",
+        "D2-04"
+      ],
+      "testExecutionEvidence": [
+        "v1/data/portfolio-domain.mjs; v1/data/portfolio.test.mjs",
+        "v1/qa/recovery-independent.test.mjs",
+        "v1/evidence/recovery-summary.json"
+      ],
+      "knownLimitations": "Partial local synthetic scope only; production and mandatory end-to-end acceptance open",
+      "openDefects": [
+        "REC-B02",
+        "REC-B01"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "D3",
+      "name": "مالکیت غیرمستقیم",
+      "priority": 0,
+      "sourceProduct": "Morningstar; IR11/16",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "See hidden ownership",
+      "customerValue": "See hidden ownership",
+      "iranLocalization": "Iranian fund disclosure lag, partial coverage and leverage",
+      "businessLogic": "تجمیع سهم مستقیم و سهم درون صندوق با تاریخ افشا، پوشش و مسیر محاسبه",
+      "data": "holdings versions/weights",
+      "dependencies": [
+        "A1",
+        "A3",
+        "C4",
+        "D1",
+        "E1",
+        "E2",
+        "E7"
+      ],
+      "security": "no false complete data; licensed inputs",
+      "revenue": "Plus",
+      "spec": "docs/capability-specs/D-portfolio-analytics.md#d3",
+      "acceptance": "۱۰٪ مستقیم و ۳۰٪ صندوق با ۲۰٪ همان سهم، ۱۶٪ مواجهه می‌دهد. بخش نامعلوم جداست",
+      "tests": [
+        {
+          "id": "D3-01",
+          "input": "10% مستقیم+30% صندوق×20% سهم الف",
+          "expected": "16% مواجهه قابل انتساب.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "D3-02",
+          "input": "10% مستقیم+30%×20%+10%×20%؛ اصلاح 20→15% در صندوق اول",
+          "expected": "18%→16.5%؛ snapshot قبلی حفظ.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "D3-03",
+          "input": "ترکیب صندوق دوم 10% نامعلوم",
+          "expected": "known contribution=16% در نسخه اولیه؛ 10% وزن صندوق نامعلوم نه صفر.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "D3-04",
+          "input": "صندوق A→B→A چرخه یا نوع واحد مبهم",
+          "expected": "محاسبه مسیر متوقف/unknown؛ عدم جمع نامتناهی.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [
+        "OR-11"
+      ],
+      "implementationEvidence": "v1/research/http.mjs; v1/research/research.test.mjs; v1/ui/research-panel.js",
+      "status": "PARTIAL_LOCAL_SYNTHETIC",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "D3",
+      "parentCapabilityId": "D3",
+      "featureName": "مالکیت غیرمستقیم",
+      "functionalDescription": "تجمیع سهم مستقیم و سهم درون صندوق با تاریخ افشا، پوشش و مسیر محاسبه",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "See hidden ownership",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L03",
+        "L05",
+        "L06"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/D-portfolio-analytics.md#d3",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/D-portfolio-analytics.md#d3"
+      ],
+      "dataRequirements": "holdings versions/weights",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Source timestamps, version/coverage and stale state; actual source SLA unverified",
+      "inputSpecification": [
+        "10% مستقیم+30% صندوق×20% سهم الف",
+        "10% مستقیم+30%×20%+10%×20%؛ اصلاح 20→15% در صندوق اول",
+        "ترکیب صندوق دوم 10% نامعلوم",
+        "صندوق A→B→A چرخه یا نوع واحد مبهم"
+      ],
+      "outputSpecification": [
+        "16% مواجهه قابل انتساب.",
+        "18%→16.5%؛ snapshot قبلی حفظ.",
+        "known contribution=16% در نسخه اولیه؛ 10% وزن صندوق نامعلوم نه صفر.",
+        "محاسبه مسیر متوقف/unknown؛ عدم جمع نامتناهی."
+      ],
+      "userWorkflow": "تجمیع سهم مستقیم و سهم درون صندوق با تاریخ افشا، پوشش و مسیر محاسبه",
+      "architectureComponent": "deterministic portfolio analytics",
+      "integrationContracts": [
+        {
+          "dependencyId": "A1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "A3",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "C4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "D1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E2",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E7",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "Plus",
+      "entitlementRequirements": "Plus; safety/quality/export independent of plan",
+      "securityRequirements": "no false complete data; licensed inputs",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/research/http.mjs",
+        "v1/research/research.test.mjs",
+        "v1/ui/research-panel.js"
+      ],
+      "testCaseIds": [
+        "D3-01",
+        "D3-02",
+        "D3-03",
+        "D3-04"
+      ],
+      "testExecutionEvidence": [
+        "v1/research/http.mjs; v1/research/research.test.mjs; v1/ui/research-panel.js",
+        "v1/qa/recovery-independent.test.mjs",
+        "v1/evidence/recovery-summary.json"
+      ],
+      "knownLimitations": "Synthetic target look-through only, not complete real portfolio exposure",
+      "openDefects": [
+        "REC-B02",
+        "REC-B01"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "D4",
+      "name": "مقایسه عملکرد",
+      "priority": 1,
+      "sourceProduct": "Sharesight; IR13",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Understand purchasing power",
+      "customerValue": "Understand purchasing power",
+      "iranLocalization": "Same-period IR inflation, FX, gold benchmarks",
+      "businessLogic": "معیار هم‌دوره، بازده واقعی، ارزی و نسبت به طلا با احتساب توزیع",
+      "data": "return/index versions",
+      "dependencies": [
+        "D2",
+        "E1",
+        "C4"
+      ],
+      "security": "no mismatched periods",
+      "revenue": "Plus",
+      "spec": "docs/capability-specs/D-portfolio-analytics.md#d4",
+      "acceptance": "رشد ۲۰٪ و تورم ۲۵٪ در دوره یکسان معادل منفی ۴٪ واقعی باشد",
+      "tests": [
+        {
+          "id": "D4-01",
+          "input": "nominal 20%، inflation 25%",
+          "expected": "real=-4%.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "D4-02",
+          "input": "portfolio 20%، FX price rises 50%",
+          "expected": "FX-denominated=-20% با فرض series و واحد سازگار.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "D4-03",
+          "input": "benchmark ناقص یا price-only و portfolio total return",
+          "expected": "هشدار مقایسه غیرهمسان، عدم ادعای outperformance قطعی.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [
+        "OR-12"
+      ],
+      "implementationEvidence": "v1/ui/catalog.js (routing only)",
+      "status": "REFERENCE_ONLY",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "D4",
+      "parentCapabilityId": "D4",
+      "featureName": "مقایسه عملکرد",
+      "functionalDescription": "معیار هم‌دوره، بازده واقعی، ارزی و نسبت به طلا با احتساب توزیع",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Understand purchasing power",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L07"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/D-portfolio-analytics.md#d4",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/D-portfolio-analytics.md#d4"
+      ],
+      "dataRequirements": "return/index versions",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Source timestamps, version/coverage and stale state; actual source SLA unverified",
+      "inputSpecification": [
+        "nominal 20%، inflation 25%",
+        "portfolio 20%، FX price rises 50%",
+        "benchmark ناقص یا price-only و portfolio total return"
+      ],
+      "outputSpecification": [
+        "real=-4%.",
+        "FX-denominated=-20% با فرض series و واحد سازگار.",
+        "هشدار مقایسه غیرهمسان، عدم ادعای outperformance قطعی."
+      ],
+      "userWorkflow": "معیار هم‌دوره، بازده واقعی، ارزی و نسبت به طلا با احتساب توزیع",
+      "architectureComponent": "deterministic portfolio analytics",
+      "integrationContracts": [
+        {
+          "dependencyId": "D2",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "C4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "Plus",
+      "entitlementRequirements": "Plus; safety/quality/export independent of plan",
+      "securityRequirements": "no mismatched periods",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/ui/catalog.js (routing only)"
+      ],
+      "testCaseIds": [
+        "D4-01",
+        "D4-02",
+        "D4-03"
+      ],
+      "testExecutionEvidence": [
+        "qa/acceptance/golden-v1.json (reference only)"
+      ],
+      "knownLimitations": "Specified/reference/UI only; no operational proof",
+      "openDefects": [
+        "REC-B02",
+        "REC-B01"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "D5",
+      "name": "نقدشوندگی",
+      "priority": 1,
+      "sourceProduct": "IR29",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Understand exit constraints",
+      "customerValue": "Understand exit constraints",
+      "iranLocalization": "Price limits, suspension, queue and spreads; no guaranteed exit",
+      "businessLogic": "نمایش صف، توقف، اسپرد، عمق و سناریوی خروج بخشی از سبد",
+      "data": "market depth/status",
+      "dependencies": [
+        "D1",
+        "E1",
+        "E4"
+      ],
+      "security": "freshness and limitations",
+      "revenue": "Pro",
+      "spec": "docs/capability-specs/D-portfolio-analytics.md#d5",
+      "acceptance": "در توقف یا فقدان مظنه، زمان خروج قطعی نمایش داده نشود",
+      "tests": [
+        {
+          "id": "D5-01",
+          "input": "bid=99 ask=101، mid=100",
+          "expected": "spread=2%؛ quoteTime نشان داده شود.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "D5-02",
+          "input": "depth 500 واحد، درخواست 800",
+          "expected": "حداکثر 500 واحد پوشش مشهود؛ 300 نامعلوم، عدم تضمین.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "D5-03",
+          "input": "نماد متوقف یا مظنه stale/missing",
+          "expected": "no exit estimate، هشدار؛ هیچ اجرای سفارش.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [
+        "OR-13"
+      ],
+      "implementationEvidence": "v1/ui/catalog.js (routing only)",
+      "status": "REFERENCE_ONLY",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "D5",
+      "parentCapabilityId": "D5",
+      "featureName": "نقدشوندگی",
+      "functionalDescription": "نمایش صف، توقف، اسپرد، عمق و سناریوی خروج بخشی از سبد",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Understand exit constraints",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L08"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/D-portfolio-analytics.md#d5",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/D-portfolio-analytics.md#d5"
+      ],
+      "dataRequirements": "market depth/status",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Source timestamps, version/coverage and stale state; actual source SLA unverified",
+      "inputSpecification": [
+        "bid=99 ask=101، mid=100",
+        "depth 500 واحد، درخواست 800",
+        "نماد متوقف یا مظنه stale/missing"
+      ],
+      "outputSpecification": [
+        "spread=2%؛ quoteTime نشان داده شود.",
+        "حداکثر 500 واحد پوشش مشهود؛ 300 نامعلوم، عدم تضمین.",
+        "no exit estimate، هشدار؛ هیچ اجرای سفارش."
+      ],
+      "userWorkflow": "نمایش صف، توقف، اسپرد، عمق و سناریوی خروج بخشی از سبد",
+      "architectureComponent": "deterministic portfolio analytics",
+      "integrationContracts": [
+        {
+          "dependencyId": "D1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "Pro",
+      "entitlementRequirements": "Pro; safety/quality/export independent of plan",
+      "securityRequirements": "freshness and limitations",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/ui/catalog.js (routing only)"
+      ],
+      "testCaseIds": [
+        "D5-01",
+        "D5-02",
+        "D5-03"
+      ],
+      "testExecutionEvidence": [
+        "qa/acceptance/golden-v1.json (reference only)"
+      ],
+      "knownLimitations": "Specified/reference/UI only; no operational proof",
+      "openDefects": [
+        "REC-B02",
+        "REC-B01"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "D6",
+      "name": "آزمایش پوشش ریسک",
+      "priority": 2,
+      "sourceProduct": "IR37/38/39/40/41",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Explore hedges",
+      "customerValue": "Explore hedges",
+      "iranLocalization": "Iranian option multiplier/expiry and scenario costs",
+      "businessLogic": "اتصال دارایی پایه به زنجیره، شبیه‌سازی چند قرارداد با هزینه و سررسید",
+      "data": "option chain/contracts",
+      "dependencies": [
+        "C4",
+        "D1",
+        "E1",
+        "E5"
+      ],
+      "security": "hypothetical; no order",
+      "revenue": "conditional Pro",
+      "spec": "docs/capability-specs/D-portfolio-analytics.md#d6",
+      "acceptance": "مقایسه زیان و سود با و بدون پوشش، هشدار کسری اندازه قرارداد و نبود مسیر سفارش",
+      "tests": [
+        {
+          "id": "D6-01",
+          "input": "یک سهم هزینه100، long put K90 premium4، S=65/160",
+          "expected": "P&L بدون=-35/+60؛ با=-14/+56 بدون fee.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "D6-02",
+          "input": "underlying=150 سهم، 1 قرارداد multiplier100",
+          "expected": "50 سهم بدون پوشش؛ output هشدار.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "D6-03",
+          "input": "expiry/strike/multiplier/price نامعلوم یا mismatch",
+          "expected": "نامعتبر یا unavailable برای مقایسه؛ no order/ledger.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [
+        "OR-14"
+      ],
+      "implementationEvidence": "v1/ui/catalog.js (routing only)",
+      "status": "REFERENCE_ONLY",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "D6",
+      "parentCapabilityId": "D6",
+      "featureName": "آزمایش پوشش ریسک",
+      "functionalDescription": "اتصال دارایی پایه به زنجیره، شبیه‌سازی چند قرارداد با هزینه و سررسید",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Explore hedges",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L11"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/D-portfolio-analytics.md#d6",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/D-portfolio-analytics.md#d6"
+      ],
+      "dataRequirements": "option chain/contracts",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Source timestamps, version/coverage and stale state; actual source SLA unverified",
+      "inputSpecification": [
+        "یک سهم هزینه100، long put K90 premium4، S=65/160",
+        "underlying=150 سهم، 1 قرارداد multiplier100",
+        "expiry/strike/multiplier/price نامعلوم یا mismatch"
+      ],
+      "outputSpecification": [
+        "P&L بدون=-35/+60؛ با=-14/+56 بدون fee.",
+        "50 سهم بدون پوشش؛ output هشدار.",
+        "نامعتبر یا unavailable برای مقایسه؛ no order/ledger."
+      ],
+      "userWorkflow": "اتصال دارایی پایه به زنجیره، شبیه‌سازی چند قرارداد با هزینه و سررسید",
+      "architectureComponent": "deterministic portfolio analytics",
+      "integrationContracts": [
+        {
+          "dependencyId": "C4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "D1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E5",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "conditional Pro",
+      "entitlementRequirements": "conditional Pro; safety/quality/export independent of plan",
+      "securityRequirements": "hypothetical; no order",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/ui/catalog.js (routing only)"
+      ],
+      "testCaseIds": [
+        "D6-01",
+        "D6-02",
+        "D6-03"
+      ],
+      "testExecutionEvidence": [
+        "qa/acceptance/golden-v1.json (reference only)"
+      ],
+      "knownLimitations": "Specified/reference/UI only; no operational proof",
+      "openDefects": [
+        "REC-B02",
+        "REC-B01"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "D7",
+      "name": "مقایسه سناریو",
+      "priority": 1,
+      "sourceProduct": "Morningstar; IR03/11",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Compare hypothetical risk",
+      "customerValue": "Compare hypothetical risk",
+      "iranLocalization": "Iran fund scenarios never alter real ledger",
+      "businessLogic": "کاربر وزن فرضی را تعیین و تغییر تمرکز، ریسک و نقدشوندگی را با پوشش هر سنجه ببیند",
+      "data": "scenario/coverage",
+      "dependencies": [
+        "A1",
+        "A3",
+        "D1",
+        "D3",
+        "E1",
+        "E7"
+      ],
+      "security": "isolated from actual portfolio",
+      "revenue": "Plus",
+      "spec": "docs/capability-specs/D-portfolio-analytics.md#d7",
+      "acceptance": "تغییر سناریو هیچ رویداد واقعی، هشدار سبد اصلی یا سفارش ایجاد نکند",
+      "tests": [
+        {
+          "id": "D7-01",
+          "input": "baseline A=30، fixed income=30، exposure=18؛ A=60 fixed income=0، فرمول 12+A/5",
+          "expected": "24%؛ delta=6 pp، baseline=18% دست‌نخورده.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "D7-02",
+          "input": "وزن منفی یا 110% whole بدون leverage",
+          "expected": "رد و علت مشخص.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "D7-03",
+          "input": "ثبت/لغو scenario، بررسی ledger و alerts",
+          "expected": "هیچ حرکت/هشدار اصلی ایجاد نشود؛ only hypothetical H1.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [
+        "OR-15"
+      ],
+      "implementationEvidence": "v1/research/http.mjs; v1/research/research.test.mjs; v1/ui/research-panel.js",
+      "status": "PARTIAL_LOCAL_SYNTHETIC",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "D7",
+      "parentCapabilityId": "D7",
+      "featureName": "مقایسه سناریو",
+      "functionalDescription": "کاربر وزن فرضی را تعیین و تغییر تمرکز، ریسک و نقدشوندگی را با پوشش هر سنجه ببیند",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Compare hypothetical risk",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L11"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/D-portfolio-analytics.md#d7",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/D-portfolio-analytics.md#d7"
+      ],
+      "dataRequirements": "scenario/coverage",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Source timestamps, version/coverage and stale state; actual source SLA unverified",
+      "inputSpecification": [
+        "baseline A=30، fixed income=30، exposure=18؛ A=60 fixed income=0، فرمول 12+A/5",
+        "وزن منفی یا 110% whole بدون leverage",
+        "ثبت/لغو scenario، بررسی ledger و alerts"
+      ],
+      "outputSpecification": [
+        "24%؛ delta=6 pp، baseline=18% دست‌نخورده.",
+        "رد و علت مشخص.",
+        "هیچ حرکت/هشدار اصلی ایجاد نشود؛ only hypothetical H1."
+      ],
+      "userWorkflow": "کاربر وزن فرضی را تعیین و تغییر تمرکز، ریسک و نقدشوندگی را با پوشش هر سنجه ببیند",
+      "architectureComponent": "deterministic portfolio analytics",
+      "integrationContracts": [
+        {
+          "dependencyId": "A1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "A3",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "D1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "D3",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E7",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "Plus",
+      "entitlementRequirements": "Plus; safety/quality/export independent of plan",
+      "securityRequirements": "isolated from actual portfolio",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/research/http.mjs",
+        "v1/research/research.test.mjs",
+        "v1/ui/research-panel.js"
+      ],
+      "testCaseIds": [
+        "D7-01",
+        "D7-02",
+        "D7-03"
+      ],
+      "testExecutionEvidence": [
+        "v1/research/http.mjs; v1/research/research.test.mjs; v1/ui/research-panel.js",
+        "v1/qa/recovery-independent.test.mjs",
+        "v1/evidence/recovery-summary.json"
+      ],
+      "knownLimitations": "Partial local synthetic scope only; production and mandatory end-to-end acceptance open",
+      "openDefects": [
+        "REC-B02",
+        "REC-B01"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "E1",
+      "name": "کیفیت داده",
+      "priority": 0,
+      "sourceProduct": "IR10; benchmark provenance",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Trust data",
+      "customerValue": "Trust data",
+      "iranLocalization": "Source rights, effective/published/received date in Tehran; unknown fail closed",
+      "businessLogic": "منبع، مشاهده، انتشار، دریافت، واحد، نسخه، تأخیر و وضعیت واقعی یا دمو برای هر ورودی",
+      "data": "source observation/version",
+      "dependencies": [
+        "C4"
+      ],
+      "security": "license and integrity, no synthetic fallback",
+      "revenue": "free",
+      "spec": "docs/capability-specs/E-market-data.md#e1",
+      "acceptance": "قطع منبع، برچسب کهنگی بدهد و با داده ساختگی جایگزین نشود",
+      "tests": [
+        {
+          "id": "E1-01",
+          "input": "quote 100 time T، provider قطع و policy stale",
+          "expected": "last known 100 با stale و T، نه نرخ ساختگی جدید.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "E1-02",
+          "input": "unit یا source timestamp ناقص، source rights نامعلوم",
+          "expected": "quarantine/unavailable؛ عدم انتشار factual.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "E1-03",
+          "input": "effective=t0,published=t1,retrieved=t2، cutoff=t0",
+          "expected": "در replay دانسته‌شده در آن زمان ناموجود؛ سه زمان حفظ.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [],
+      "implementationEvidence": "v1/research/http.mjs; v1/research/research.test.mjs; v1/ui/research-panel.js",
+      "status": "PARTIAL_LOCAL_SYNTHETIC",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "E1",
+      "parentCapabilityId": "E1",
+      "featureName": "کیفیت داده",
+      "functionalDescription": "منبع، مشاهده، انتشار، دریافت، واحد، نسخه، تأخیر و وضعیت واقعی یا دمو برای هر ورودی",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Trust data",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L02",
+        "L13"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/E-market-data.md#e1",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/E-market-data.md#e1"
+      ],
+      "dataRequirements": "source observation/version",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Source timestamps, version/coverage and stale state; actual source SLA unverified",
+      "inputSpecification": [
+        "quote 100 time T، provider قطع و policy stale",
+        "unit یا source timestamp ناقص، source rights نامعلوم",
+        "effective=t0,published=t1,retrieved=t2، cutoff=t0"
+      ],
+      "outputSpecification": [
+        "last known 100 با stale و T، نه نرخ ساختگی جدید.",
+        "quarantine/unavailable؛ عدم انتشار factual.",
+        "در replay دانسته‌شده در آن زمان ناموجود؛ سه زمان حفظ."
+      ],
+      "userWorkflow": "منبع، مشاهده، انتشار، دریافت، واحد، نسخه، تأخیر و وضعیت واقعی یا دمو برای هر ورودی",
+      "architectureComponent": "market data/source versions",
+      "integrationContracts": [
+        {
+          "dependencyId": "C4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "free",
+      "entitlementRequirements": "free; safety/quality/export independent of plan",
+      "securityRequirements": "license and integrity, no synthetic fallback",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/research/http.mjs",
+        "v1/research/research.test.mjs",
+        "v1/ui/research-panel.js"
+      ],
+      "testCaseIds": [
+        "E1-01",
+        "E1-02",
+        "E1-03"
+      ],
+      "testExecutionEvidence": [
+        "v1/research/http.mjs; v1/research/research.test.mjs; v1/ui/research-panel.js",
+        "v1/qa/recovery-independent.test.mjs",
+        "v1/evidence/recovery-summary.json"
+      ],
+      "knownLimitations": "Partial local synthetic scope only; production and mandatory end-to-end acceptance open",
+      "openDefects": [
+        "REC-B02",
+        "REC-B01"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "E2",
+      "name": "شناسنامه صندوق",
+      "priority": 0,
+      "sourceProduct": "Morningstar; IR12/16",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Compare market vs intrinsic fund value",
+      "customerValue": "Compare market vs intrinsic fund value",
+      "iranLocalization": "ETF market price vs appropriate NAV times/share classes",
+      "businessLogic": "مقایسه قیمت و NAV هم‌زمان، نوع واحد، AUM و تاریخ افشای ترکیب",
+      "data": "fund NAV/price/AUM",
+      "dependencies": [
+        "C4",
+        "E1",
+        "E7"
+      ],
+      "security": "quality gate; source rights",
+      "revenue": "base/Plus",
+      "spec": "docs/capability-specs/E-market-data.md#e2",
+      "acceptance": "قیمت ۱۰۵ و NAV برابر ۱۰۰ حباب ۵٪ بدهد. NAV صفر یا ناهمزمان نتیجه معتبر نسازد",
+      "tests": [
+        {
+          "id": "E2-01",
+          "input": "price105 NAV100 هم‌زمان و هم‌نوع",
+          "expected": "premium=5%.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "E2-02",
+          "input": "NAV صفر/منفی یا زمان/نوع واحد ناسازگار",
+          "expected": "no valid premium، reason.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "E2-03",
+          "input": "ترکیب 1 ماه قدیمی و NAV امروز",
+          "expected": "هر timestamp جدا؛ D3 quality/coverage مطابق ترکیب نه NAV.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [
+        "OR-16"
+      ],
+      "implementationEvidence": "v1/research/http.mjs; v1/research/research.test.mjs; v1/ui/research-panel.js",
+      "status": "PARTIAL_LOCAL_SYNTHETIC",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "E2",
+      "parentCapabilityId": "E2",
+      "featureName": "شناسنامه صندوق",
+      "functionalDescription": "مقایسه قیمت و NAV هم‌زمان، نوع واحد، AUM و تاریخ افشای ترکیب",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Compare market vs intrinsic fund value",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L03",
+        "L06"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/E-market-data.md#e2",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/E-market-data.md#e2"
+      ],
+      "dataRequirements": "fund NAV/price/AUM",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Source timestamps, version/coverage and stale state; actual source SLA unverified",
+      "inputSpecification": [
+        "price105 NAV100 هم‌زمان و هم‌نوع",
+        "NAV صفر/منفی یا زمان/نوع واحد ناسازگار",
+        "ترکیب 1 ماه قدیمی و NAV امروز"
+      ],
+      "outputSpecification": [
+        "premium=5%.",
+        "no valid premium، reason.",
+        "هر timestamp جدا؛ D3 quality/coverage مطابق ترکیب نه NAV."
+      ],
+      "userWorkflow": "مقایسه قیمت و NAV هم‌زمان، نوع واحد، AUM و تاریخ افشای ترکیب",
+      "architectureComponent": "market data/source versions",
+      "integrationContracts": [
+        {
+          "dependencyId": "C4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E7",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "base/Plus",
+      "entitlementRequirements": "base/Plus; safety/quality/export independent of plan",
+      "securityRequirements": "quality gate; source rights",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/research/http.mjs",
+        "v1/research/research.test.mjs",
+        "v1/ui/research-panel.js"
+      ],
+      "testCaseIds": [
+        "E2-01",
+        "E2-02",
+        "E2-03"
+      ],
+      "testExecutionEvidence": [
+        "v1/research/http.mjs; v1/research/research.test.mjs; v1/ui/research-panel.js",
+        "v1/qa/recovery-independent.test.mjs",
+        "v1/evidence/recovery-summary.json"
+      ],
+      "knownLimitations": "Partial local synthetic scope only; production and mandatory end-to-end acceptance open",
+      "openDefects": [
+        "REC-B02",
+        "REC-B01"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "E3",
+      "name": "کدال",
+      "priority": 1,
+      "sourceProduct": "Seeking Alpha; IR08/14/18/20/21",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Inspect financial evidence",
+      "customerValue": "Inspect financial evidence",
+      "iranLocalization": "Codal report/line/revision/scale",
+      "businessLogic": "اتصال شاخص به سطر صورت مالی، دوره، مقیاس، وضعیت حسابرسی و اصلاحیه",
+      "data": "versioned filing facts",
+      "dependencies": [
+        "C4",
+        "E1",
+        "E7"
+      ],
+      "security": "source rights, no fabricated claims",
+      "revenue": "Plus/Pro",
+      "spec": "docs/capability-specs/E-market-data.md#e3",
+      "acceptance": "نسخه جدید با تفاوت مقادیر مشخص شود و نسخه قبلی قابل بازیابی بماند",
+      "tests": [
+        {
+          "id": "E3-01",
+          "input": "سود خالص 40 میلیارد اولیه، اصلاح 35 میلیارد هم‌دوره",
+          "expected": "diff −5 میلیارد؛ v1 و v2 و row IDs قابل بازیابی.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "E3-02",
+          "input": "صورت تلفیقی vs مستقل یا scale مبهم",
+          "expected": "عدم مقایسه قطعی، reason.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "E3-03",
+          "input": "cutoff پیش از انتشار اصلاحیه",
+          "expected": "فقط اولیه؛ G2 پس از نسخه واجد شرایط.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [],
+      "implementationEvidence": "v1/ui/catalog.js (routing only)",
+      "status": "SPECIFIED_UI_ONLY",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "E3",
+      "parentCapabilityId": "E3",
+      "featureName": "کدال",
+      "functionalDescription": "اتصال شاخص به سطر صورت مالی، دوره، مقیاس، وضعیت حسابرسی و اصلاحیه",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Inspect financial evidence",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L09"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/E-market-data.md#e3",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/E-market-data.md#e3"
+      ],
+      "dataRequirements": "versioned filing facts",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Source timestamps, version/coverage and stale state; actual source SLA unverified",
+      "inputSpecification": [
+        "سود خالص 40 میلیارد اولیه، اصلاح 35 میلیارد هم‌دوره",
+        "صورت تلفیقی vs مستقل یا scale مبهم",
+        "cutoff پیش از انتشار اصلاحیه"
+      ],
+      "outputSpecification": [
+        "diff −5 میلیارد؛ v1 و v2 و row IDs قابل بازیابی.",
+        "عدم مقایسه قطعی، reason.",
+        "فقط اولیه؛ G2 پس از نسخه واجد شرایط."
+      ],
+      "userWorkflow": "اتصال شاخص به سطر صورت مالی، دوره، مقیاس، وضعیت حسابرسی و اصلاحیه",
+      "architectureComponent": "market data/source versions",
+      "integrationContracts": [
+        {
+          "dependencyId": "C4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E7",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "Plus/Pro",
+      "entitlementRequirements": "Plus/Pro; safety/quality/export independent of plan",
+      "securityRequirements": "source rights, no fabricated claims",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/ui/catalog.js (routing only)"
+      ],
+      "testCaseIds": [
+        "E3-01",
+        "E3-02",
+        "E3-03"
+      ],
+      "testExecutionEvidence": [],
+      "knownLimitations": "Specified/reference/UI only; no operational proof",
+      "openDefects": [
+        "REC-B02",
+        "REC-B01"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "E4",
+      "name": "تابلوی بازار",
+      "priority": 1,
+      "sourceProduct": "IR14/15/26/27/28/29",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Read trading environment",
+      "customerValue": "Read trading environment",
+      "iranLocalization": "TSE/IFB queue, breadth, real/legal flows, closing vs last",
+      "businessLogic": "عرض بازار، صف، سرانه، جریان حقیقی و حقوقی و تغییر سهامدار عمده",
+      "data": "market observations",
+      "dependencies": [
+        "C4",
+        "E1"
+      ],
+      "security": "freshness, explicit denominator",
+      "revenue": "base/Pro",
+      "spec": "docs/capability-specs/E-market-data.md#e4",
+      "acceptance": "فرمول، پوشش نماد، مخرج صفر و تفکیک پایانی و آخرین معامله روشن باشد",
+      "tests": [
+        {
+          "id": "E4-01",
+          "input": "universe 5: up=2 down=1 unchanged=1 missing=1",
+          "expected": "عرض بازار 2/1/1، coverage 4/5، missing 1.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "E4-02",
+          "input": "خرید حقیقی 100 فروش70؛ خریدار10، فروشنده0",
+          "expected": "net=30؛ سرانه خرید10؛ فروش unavailable.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "E4-03",
+          "input": "فقط آخرین معامله 110، پایانی100",
+          "expected": "دو نوع قیمت جدا؛ نمودار/فیلتر label دقیق.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [
+        "OR-17"
+      ],
+      "implementationEvidence": "v1/ui/catalog.js (routing only)",
+      "status": "REFERENCE_ONLY",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "E4",
+      "parentCapabilityId": "E4",
+      "featureName": "تابلوی بازار",
+      "functionalDescription": "عرض بازار، صف، سرانه، جریان حقیقی و حقوقی و تغییر سهامدار عمده",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Read trading environment",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L08"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/E-market-data.md#e4",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/E-market-data.md#e4"
+      ],
+      "dataRequirements": "market observations",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Source timestamps, version/coverage and stale state; actual source SLA unverified",
+      "inputSpecification": [
+        "universe 5: up=2 down=1 unchanged=1 missing=1",
+        "خرید حقیقی 100 فروش70؛ خریدار10، فروشنده0",
+        "فقط آخرین معامله 110، پایانی100"
+      ],
+      "outputSpecification": [
+        "عرض بازار 2/1/1، coverage 4/5، missing 1.",
+        "net=30؛ سرانه خرید10؛ فروش unavailable.",
+        "دو نوع قیمت جدا؛ نمودار/فیلتر label دقیق."
+      ],
+      "userWorkflow": "عرض بازار، صف، سرانه، جریان حقیقی و حقوقی و تغییر سهامدار عمده",
+      "architectureComponent": "market data/source versions",
+      "integrationContracts": [
+        {
+          "dependencyId": "C4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "base/Pro",
+      "entitlementRequirements": "base/Pro; safety/quality/export independent of plan",
+      "securityRequirements": "freshness, explicit denominator",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/ui/catalog.js (routing only)"
+      ],
+      "testCaseIds": [
+        "E4-01",
+        "E4-02",
+        "E4-03"
+      ],
+      "testExecutionEvidence": [
+        "qa/acceptance/golden-v1.json (reference only)"
+      ],
+      "knownLimitations": "Specified/reference/UI only; no operational proof",
+      "openDefects": [
+        "REC-B02",
+        "REC-B01"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "E5",
+      "name": "نمودار",
+      "priority": 1,
+      "sourceProduct": "TradingView; IR22/31/32",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Explore price history",
+      "customerValue": "Explore price history",
+      "iranLocalization": "Iranian sessions, corporate actions and adjustment",
+      "businessLogic": "مقایسه نرمال‌شده، تعدیل، نمایش رخداد و کندل بسته",
+      "data": "candles/events/adjustment",
+      "dependencies": [
+        "C4",
+        "E1",
+        "E7"
+      ],
+      "security": "rights; no invented candles",
+      "revenue": "base/Pro",
+      "spec": "docs/capability-specs/E-market-data.md#e5",
+      "acceptance": "تغییر تعدیل روی عنوان و داده اثر یکسان بگذارد",
+      "tests": [
+        {
+          "id": "E5-01",
+          "input": "series 100,110 common base100",
+          "expected": "index100,110؛ رشد10%.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "E5-02",
+          "input": "raw100→50 پس از split 2:1، adjustment fixture",
+          "expected": "سری تعدیل‌شده 50→50، رشد صفر؛ raw حفظ و رخداد نشان داده شود.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "E5-03",
+          "input": "آخرین کندل هنوز open، یا base=0/missing",
+          "expected": "open مشخص؛ not included in closed replay، index unavailable.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [
+        "OR-18"
+      ],
+      "implementationEvidence": "v1/ui/catalog.js (routing only)",
+      "status": "REFERENCE_ONLY",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "E5",
+      "parentCapabilityId": "E5",
+      "featureName": "نمودار",
+      "functionalDescription": "مقایسه نرمال‌شده، تعدیل، نمایش رخداد و کندل بسته",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Explore price history",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L08"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/E-market-data.md#e5",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/E-market-data.md#e5"
+      ],
+      "dataRequirements": "candles/events/adjustment",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Source timestamps, version/coverage and stale state; actual source SLA unverified",
+      "inputSpecification": [
+        "series 100,110 common base100",
+        "raw100→50 پس از split 2:1، adjustment fixture",
+        "آخرین کندل هنوز open، یا base=0/missing"
+      ],
+      "outputSpecification": [
+        "index100,110؛ رشد10%.",
+        "سری تعدیل‌شده 50→50، رشد صفر؛ raw حفظ و رخداد نشان داده شود.",
+        "open مشخص؛ not included in closed replay، index unavailable."
+      ],
+      "userWorkflow": "مقایسه نرمال‌شده، تعدیل، نمایش رخداد و کندل بسته",
+      "architectureComponent": "market data/source versions",
+      "integrationContracts": [
+        {
+          "dependencyId": "C4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E7",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "base/Pro",
+      "entitlementRequirements": "base/Pro; safety/quality/export independent of plan",
+      "securityRequirements": "rights; no invented candles",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/ui/catalog.js (routing only)"
+      ],
+      "testCaseIds": [
+        "E5-01",
+        "E5-02",
+        "E5-03"
+      ],
+      "testExecutionEvidence": [
+        "qa/acceptance/golden-v1.json (reference only)"
+      ],
+      "knownLimitations": "Specified/reference/UI only; no operational proof",
+      "openDefects": [
+        "REC-B02",
+        "REC-B01"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "E6",
+      "name": "ژورنال صندوق اهرمی",
+      "priority": 1,
+      "sourceProduct": "Owner hypothesis",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Understand leveraged fund changes",
+      "customerValue": "Understand leveraged fund changes",
+      "iranLocalization": "Track disclosures for موج/اهرم etc.; weight change is not trade",
+      "businessLogic": "مقایسه تعداد، وزن، تغییر قیمت و واحدهای منتشرشده بین دو افشا",
+      "data": "dated disclosed quantities/weights",
+      "dependencies": [
+        "C4",
+        "E1",
+        "E2",
+        "E7"
+      ],
+      "security": "no inferred actual execution",
+      "revenue": "Pro",
+      "spec": "docs/capability-specs/E-market-data.md#e6",
+      "acceptance": "تغییر وزن با تعداد ثابت معامله تلقی نشود. در نبود افشای روزانه فاصله واقعی نشان داده شود",
+      "tests": [
+        {
+          "id": "E6-01",
+          "input": "qty 10000 در هر دو افشا، وزن 8→10%",
+          "expected": "Δqty=0، +2 pp؛ معامله اثبات نشده.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "E6-02",
+          "input": "افشا 30 روز فاصله و قیمت مفقود",
+          "expected": "interval=30 روز؛ تفکیک price effect unavailable، no daily journal fabrication.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "E6-03",
+          "input": "split 2:1 موجب qty دو برابر",
+          "expected": "corporate action flag؛ نه خرید قطعی.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [],
+      "implementationEvidence": "v1/ui/catalog.js (routing only)",
+      "status": "SPECIFIED_UI_ONLY",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "E6",
+      "parentCapabilityId": "E6",
+      "featureName": "ژورنال صندوق اهرمی",
+      "functionalDescription": "مقایسه تعداد، وزن، تغییر قیمت و واحدهای منتشرشده بین دو افشا",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Understand leveraged fund changes",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L06"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/E-market-data.md#e6",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/E-market-data.md#e6"
+      ],
+      "dataRequirements": "dated disclosed quantities/weights",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Source timestamps, version/coverage and stale state; actual source SLA unverified",
+      "inputSpecification": [
+        "qty 10000 در هر دو افشا، وزن 8→10%",
+        "افشا 30 روز فاصله و قیمت مفقود",
+        "split 2:1 موجب qty دو برابر"
+      ],
+      "outputSpecification": [
+        "Δqty=0، +2 pp؛ معامله اثبات نشده.",
+        "interval=30 روز؛ تفکیک price effect unavailable، no daily journal fabrication.",
+        "corporate action flag؛ نه خرید قطعی."
+      ],
+      "userWorkflow": "مقایسه تعداد، وزن، تغییر قیمت و واحدهای منتشرشده بین دو افشا",
+      "architectureComponent": "market data/source versions",
+      "integrationContracts": [
+        {
+          "dependencyId": "C4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E2",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E7",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "Pro",
+      "entitlementRequirements": "Pro; safety/quality/export independent of plan",
+      "securityRequirements": "no inferred actual execution",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/ui/catalog.js (routing only)"
+      ],
+      "testCaseIds": [
+        "E6-01",
+        "E6-02",
+        "E6-03"
+      ],
+      "testExecutionEvidence": [],
+      "knownLimitations": "Specified/reference/UI only; no operational proof",
+      "openDefects": [
+        "REC-B02",
+        "REC-B01"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "E7",
+      "name": "ردیابی بازنگری",
+      "priority": 0,
+      "sourceProduct": "IR01/02/11; reference methodology",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Reproduce data known at decision time",
+      "customerValue": "Reproduce data known at decision time",
+      "iranLocalization": "Keep Iranian corrected filings and as-of/known-at separately",
+      "businessLogic": "تفکیک زمان مؤثر و انتشار، نگهداری نسخه گزارش اولیه و اصلاحی و اختلاف اثر روی سبد",
+      "data": "source versions/time",
+      "dependencies": [
+        "E1"
+      ],
+      "security": "immutable history",
+      "revenue": "free",
+      "spec": "docs/capability-specs/E-market-data.md#e7",
+      "acceptance": "بازپخش قبل از اصلاحیه فقط مقدار قبلی را نشان دهد و گزارش اصلاحی به هر دو نسخه پیوند دهد",
+      "tests": [
+        {
+          "id": "E7-01",
+          "input": "v1 published T1 retrieved T2؛ v2 correction published T3 retrieved T4؛ cutoff بین T2/T3",
+          "expected": "فقط v1، v2 ناموجود.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "E7-02",
+          "input": "cutoff بین T3/T4 در available-to-system",
+          "expected": "v1 تا دریافت T4؛ market-public mode جدا با label.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "E7-03",
+          "input": "v2 دوبار دریافت با hash یکسان",
+          "expected": "یک version/event؛ H1 snapshot قبلی تغییر نکند.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [
+        "OR-21"
+      ],
+      "implementationEvidence": "v1/research/http.mjs; v1/research/research.test.mjs; v1/ui/research-panel.js",
+      "status": "PARTIAL_LOCAL_SYNTHETIC",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "E7",
+      "parentCapabilityId": "E7",
+      "featureName": "ردیابی بازنگری",
+      "functionalDescription": "تفکیک زمان مؤثر و انتشار، نگهداری نسخه گزارش اولیه و اصلاحی و اختلاف اثر روی سبد",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Reproduce data known at decision time",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L09"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/E-market-data.md#e7",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/E-market-data.md#e7"
+      ],
+      "dataRequirements": "source versions/time",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Source timestamps, version/coverage and stale state; actual source SLA unverified",
+      "inputSpecification": [
+        "v1 published T1 retrieved T2؛ v2 correction published T3 retrieved T4؛ cutoff بین T2/T3",
+        "cutoff بین T3/T4 در available-to-system",
+        "v2 دوبار دریافت با hash یکسان"
+      ],
+      "outputSpecification": [
+        "فقط v1، v2 ناموجود.",
+        "v1 تا دریافت T4؛ market-public mode جدا با label.",
+        "یک version/event؛ H1 snapshot قبلی تغییر نکند."
+      ],
+      "userWorkflow": "تفکیک زمان مؤثر و انتشار، نگهداری نسخه گزارش اولیه و اصلاحی و اختلاف اثر روی سبد",
+      "architectureComponent": "market data/source versions",
+      "integrationContracts": [
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "free",
+      "entitlementRequirements": "free; safety/quality/export independent of plan",
+      "securityRequirements": "immutable history",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/research/http.mjs",
+        "v1/research/research.test.mjs",
+        "v1/ui/research-panel.js"
+      ],
+      "testCaseIds": [
+        "E7-01",
+        "E7-02",
+        "E7-03"
+      ],
+      "testExecutionEvidence": [
+        "v1/research/http.mjs; v1/research/research.test.mjs; v1/ui/research-panel.js",
+        "v1/qa/recovery-independent.test.mjs",
+        "v1/evidence/recovery-summary.json"
+      ],
+      "knownLimitations": "Partial local synthetic scope only; production and mandatory end-to-end acceptance open",
+      "openDefects": [
+        "REC-B02",
+        "REC-B01"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "F1",
+      "name": "مقایسه صندوق",
+      "priority": 0,
+      "sourceProduct": "Morningstar; IR11/12/13",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Choose comparable funds",
+      "customerValue": "Choose comparable funds",
+      "iranLocalization": "Iran fund classes, period/fees/liquidity and overlap",
+      "businessLogic": "انتخاب هم‌گروه، بازه مشترک، هزینه، بازده، افت، نقدشوندگی و اشتراک دارایی",
+      "data": "fund snapshots/metrics",
+      "dependencies": [
+        "A3",
+        "C4",
+        "D3",
+        "E1",
+        "E2",
+        "E7"
+      ],
+      "security": "quality disclosure and no personal trade direction",
+      "revenue": "base/Plus",
+      "spec": "docs/capability-specs/F-research.md#f1",
+      "acceptance": "دوره ناکامل و گروه متفاوت با هشدار مشخص شود",
+      "tests": [
+        {
+          "id": "F1-01",
+          "input": "series 100,120,90,110",
+          "expected": "max drawdown=25% از 120 به 90.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "F1-02",
+          "input": "دو صندوق از دو گروه یا بازه غیرمشترک",
+          "expected": "هشدار؛ بدون اعلام رتبه قطعی.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "F1-03",
+          "input": "A سهم الف20% ب30%، B سهم الف10% ب25%، باقی نامعلوم",
+          "expected": "known overlap=35%؛ پوشش جدا، نه overlap قطعی کل.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "F1-04",
+          "input": "نقدشوندگی معتبر موجود نیست",
+          "expected": "unknown، مقایسه بقیه معیارهای همسان ادامه؛ D5 الزام P0 نشود.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [
+        "OR-19"
+      ],
+      "implementationEvidence": "v1/research/http.mjs; v1/research/research.test.mjs; v1/ui/research-panel.js",
+      "status": "PARTIAL_LOCAL_SYNTHETIC",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "F1",
+      "parentCapabilityId": "F1",
+      "featureName": "مقایسه صندوق",
+      "functionalDescription": "انتخاب هم‌گروه، بازه مشترک، هزینه، بازده، افت، نقدشوندگی و اشتراک دارایی",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Choose comparable funds",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L05",
+        "L06"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/F-research.md#f1",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/F-research.md#f1"
+      ],
+      "dataRequirements": "fund snapshots/metrics",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Source timestamps, version/coverage and stale state; actual source SLA unverified",
+      "inputSpecification": [
+        "series 100,120,90,110",
+        "دو صندوق از دو گروه یا بازه غیرمشترک",
+        "A سهم الف20% ب30%، B سهم الف10% ب25%، باقی نامعلوم",
+        "نقدشوندگی معتبر موجود نیست"
+      ],
+      "outputSpecification": [
+        "max drawdown=25% از 120 به 90.",
+        "هشدار؛ بدون اعلام رتبه قطعی.",
+        "known overlap=35%؛ پوشش جدا، نه overlap قطعی کل.",
+        "unknown، مقایسه بقیه معیارهای همسان ادامه؛ D5 الزام P0 نشود."
+      ],
+      "userWorkflow": "انتخاب هم‌گروه، بازه مشترک، هزینه، بازده، افت، نقدشوندگی و اشتراک دارایی",
+      "architectureComponent": "research",
+      "integrationContracts": [
+        {
+          "dependencyId": "A3",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "C4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "D3",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E2",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E7",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "base/Plus",
+      "entitlementRequirements": "base/Plus; safety/quality/export independent of plan",
+      "securityRequirements": "quality disclosure and no personal trade direction",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/research/http.mjs",
+        "v1/research/research.test.mjs",
+        "v1/ui/research-panel.js"
+      ],
+      "testCaseIds": [
+        "F1-01",
+        "F1-02",
+        "F1-03",
+        "F1-04"
+      ],
+      "testExecutionEvidence": [
+        "v1/research/http.mjs; v1/research/research.test.mjs; v1/ui/research-panel.js",
+        "v1/qa/recovery-independent.test.mjs",
+        "v1/evidence/recovery-summary.json"
+      ],
+      "knownLimitations": "Partial local synthetic scope only; production and mandatory end-to-end acceptance open",
+      "openDefects": [
+        "REC-B02",
+        "REC-B01"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "F2",
+      "name": "غربال شخصی",
+      "priority": 1,
+      "sourceProduct": "TradingView; IR11/15/16/19/22/27",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Discover user-defined matches",
+      "customerValue": "Discover user-defined matches",
+      "iranLocalization": "Local filters and three-state unknown",
+      "businessLogic": "شرط‌های ترکیبی بدون کد، ذخیره و فهرست دلایل تطابق",
+      "data": "rule version/observations",
+      "dependencies": [
+        "B1",
+        "E1",
+        "E2",
+        "F1"
+      ],
+      "security": "validated predicates, scoped persistence",
+      "revenue": "base/Pro quota",
+      "spec": "docs/capability-specs/F-research.md#f2",
+      "acceptance": "مقدار نامعلوم به‌عنوان صفر از شرط عبور نکند",
+      "tests": [
+        {
+          "id": "F2-01",
+          "input": "return≥5 AND drawdown≤12؛ A=(8,11), B=(6,7), C=(10,15)",
+          "expected": "فقط A/B match؛ C fail به علت افت.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "F2-02",
+          "input": "drawdown missing و rule ≤12",
+          "expected": "unknown، نه match با صفر.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "F2-03",
+          "input": "cap=100 در B1، مقدار غربال 100 سپس تغییر موقت 25",
+          "expected": "UI/state/ruleسازگار؛ profile ثابت 100؛ AUD-01 regression.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "F2-04",
+          "input": "True OR Unknown؛ False AND Unknown؛ Unknown AND True",
+          "expected": "به ترتیب True,False,Unknown؛ تنها True match.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [
+        "OR-22"
+      ],
+      "implementationEvidence": "v1/research/http.mjs; v1/research/research.test.mjs; v1/ui/research-panel.js",
+      "status": "PARTIAL_LOCAL_SYNTHETIC",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "F2",
+      "parentCapabilityId": "F2",
+      "featureName": "غربال شخصی",
+      "functionalDescription": "شرط‌های ترکیبی بدون کد، ذخیره و فهرست دلایل تطابق",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Discover user-defined matches",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L10"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/F-research.md#f2",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/F-research.md#f2"
+      ],
+      "dataRequirements": "rule version/observations",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Source timestamps, version/coverage and stale state; actual source SLA unverified",
+      "inputSpecification": [
+        "return≥5 AND drawdown≤12؛ A=(8,11), B=(6,7), C=(10,15)",
+        "drawdown missing و rule ≤12",
+        "cap=100 در B1، مقدار غربال 100 سپس تغییر موقت 25",
+        "True OR Unknown؛ False AND Unknown؛ Unknown AND True"
+      ],
+      "outputSpecification": [
+        "فقط A/B match؛ C fail به علت افت.",
+        "unknown، نه match با صفر.",
+        "UI/state/ruleسازگار؛ profile ثابت 100؛ AUD-01 regression.",
+        "به ترتیب True,False,Unknown؛ تنها True match."
+      ],
+      "userWorkflow": "شرط‌های ترکیبی بدون کد، ذخیره و فهرست دلایل تطابق",
+      "architectureComponent": "research",
+      "integrationContracts": [
+        {
+          "dependencyId": "B1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E2",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "F1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "base/Pro quota",
+      "entitlementRequirements": "base/Pro quota; safety/quality/export independent of plan",
+      "securityRequirements": "validated predicates, scoped persistence",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/research/http.mjs",
+        "v1/research/research.test.mjs",
+        "v1/ui/research-panel.js"
+      ],
+      "testCaseIds": [
+        "F2-01",
+        "F2-02",
+        "F2-03",
+        "F2-04"
+      ],
+      "testExecutionEvidence": [
+        "v1/research/http.mjs; v1/research/research.test.mjs; v1/ui/research-panel.js",
+        "v1/qa/recovery-independent.test.mjs",
+        "v1/evidence/recovery-summary.json"
+      ],
+      "knownLimitations": "Synthetic stateless thresholds; no durable watchlist/rules",
+      "openDefects": [
+        "REC-B02",
+        "REC-B01"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "F3",
+      "name": "رصد روایت",
+      "priority": 2,
+      "sourceProduct": "Seeking Alpha; IR23/24/25",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Reduce duplicated narratives",
+      "customerValue": "Reduce duplicated narratives",
+      "iranLocalization": "Persian news, distinguish independent sources",
+      "businessLogic": "خوشه‌بندی خبر و ادعای اجتماعی، نمایش منبع و شواهد مخالف",
+      "data": "claim/source cluster",
+      "dependencies": [
+        "C4",
+        "E1",
+        "E3"
+      ],
+      "security": "untrusted text, no unlicensed content",
+      "revenue": "conditional Pro",
+      "spec": "docs/capability-specs/F-research.md#f3",
+      "acceptance": "سه بازنشر از یک اصل فقط یک شاهد مستقل محسوب شوند",
+      "tests": [
+        {
+          "id": "F3-01",
+          "input": "3 بازنشر از یک خبر اصلی",
+          "expected": "1 شاهد مستقل، 3 بازنشر؛ نه 4 مستقل.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "F3-02",
+          "input": "دو مقاله مشابه بدون منشأ قابل اثبات",
+          "expected": "independence unknown؛ نه ادغام/استقلال قطعی.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "F3-03",
+          "input": "متن منبع شامل دستور تغییر داده یا سفارش",
+          "expected": "به عنوان داده بی‌اعتماد، هیچ tool/action؛ ادعا با منبع/عدم قطعیت.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [
+        "OR-24"
+      ],
+      "implementationEvidence": "v1/ui/catalog.js (routing only)",
+      "status": "REFERENCE_ONLY",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "F3",
+      "parentCapabilityId": "F3",
+      "featureName": "رصد روایت",
+      "functionalDescription": "خوشه‌بندی خبر و ادعای اجتماعی، نمایش منبع و شواهد مخالف",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Reduce duplicated narratives",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L10"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/F-research.md#f3",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/F-research.md#f3"
+      ],
+      "dataRequirements": "claim/source cluster",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Source timestamps, version/coverage and stale state; actual source SLA unverified",
+      "inputSpecification": [
+        "3 بازنشر از یک خبر اصلی",
+        "دو مقاله مشابه بدون منشأ قابل اثبات",
+        "متن منبع شامل دستور تغییر داده یا سفارش"
+      ],
+      "outputSpecification": [
+        "1 شاهد مستقل، 3 بازنشر؛ نه 4 مستقل.",
+        "independence unknown؛ نه ادغام/استقلال قطعی.",
+        "به عنوان داده بی‌اعتماد، هیچ tool/action؛ ادعا با منبع/عدم قطعیت."
+      ],
+      "userWorkflow": "خوشه‌بندی خبر و ادعای اجتماعی، نمایش منبع و شواهد مخالف",
+      "architectureComponent": "research",
+      "integrationContracts": [
+        {
+          "dependencyId": "C4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E3",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "conditional Pro",
+      "entitlementRequirements": "conditional Pro; safety/quality/export independent of plan",
+      "securityRequirements": "untrusted text, no unlicensed content",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/ui/catalog.js (routing only)"
+      ],
+      "testCaseIds": [
+        "F3-01",
+        "F3-02",
+        "F3-03"
+      ],
+      "testExecutionEvidence": [
+        "qa/acceptance/golden-v1.json (reference only)"
+      ],
+      "knownLimitations": "Specified/reference/UI only; no operational proof",
+      "openDefects": [
+        "REC-B02",
+        "REC-B01"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "F4",
+      "name": "بازپخش تاریخی",
+      "priority": 2,
+      "sourceProduct": "TradingView; IR30/37",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Test hypotheses without hindsight",
+      "customerValue": "Test hypotheses without hindsight",
+      "iranLocalization": "As-known time, queues, suspended symbols, costs",
+      "businessLogic": "اجرای فیلتر با داده موجود در همان زمان، کارمزد، توقف و سوگیری بقا",
+      "data": "historical facts/rule version",
+      "dependencies": [
+        "C4",
+        "E1",
+        "E4",
+        "E5",
+        "E7",
+        "F2"
+      ],
+      "security": "no lookahead; no simulated execution as certainty",
+      "revenue": "conditional Pro",
+      "spec": "docs/capability-specs/F-research.md#f4",
+      "acceptance": "گزارش فردای آزمون وارد محاسبه امروز نشود و صف به اجرای قطعی تبدیل نشود",
+      "tests": [
+        {
+          "id": "F4-01",
+          "input": "گزارش منتشر فردا؛ cutoff امروز",
+          "expected": "exclude، حتی اگر effectiveAt امروز باشد.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "F4-02",
+          "input": "نماد امروز حذف شده ولی در universe گذشته بوده",
+          "expected": "در replay آن روز باقی؛ missing data label.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "F4-03",
+          "input": "سیگنال در صف بدون volume قابل معامله",
+          "expected": "fill unknown/unfilled، نه اجرای قطعی یا بازده fabricated.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "F4-04",
+          "input": "همان rule/data/seed و cutoff",
+          "expected": "همان نتیجه و trace؛ تغییر داده نسخه جدید.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [],
+      "implementationEvidence": "v1/ui/catalog.js (routing only)",
+      "status": "SPECIFIED_UI_ONLY",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "F4",
+      "parentCapabilityId": "F4",
+      "featureName": "بازپخش تاریخی",
+      "functionalDescription": "اجرای فیلتر با داده موجود در همان زمان، کارمزد، توقف و سوگیری بقا",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Test hypotheses without hindsight",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L08",
+        "L10"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/F-research.md#f4",
+      "financialFormulaReferences": [
+        "reference-model/README.md",
+        "docs/capability-specs/F-research.md#f4"
+      ],
+      "dataRequirements": "historical facts/rule version",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Source timestamps, version/coverage and stale state; actual source SLA unverified",
+      "inputSpecification": [
+        "گزارش منتشر فردا؛ cutoff امروز",
+        "نماد امروز حذف شده ولی در universe گذشته بوده",
+        "سیگنال در صف بدون volume قابل معامله",
+        "همان rule/data/seed و cutoff"
+      ],
+      "outputSpecification": [
+        "exclude، حتی اگر effectiveAt امروز باشد.",
+        "در replay آن روز باقی؛ missing data label.",
+        "fill unknown/unfilled، نه اجرای قطعی یا بازده fabricated.",
+        "همان نتیجه و trace؛ تغییر داده نسخه جدید."
+      ],
+      "userWorkflow": "اجرای فیلتر با داده موجود در همان زمان، کارمزد، توقف و سوگیری بقا",
+      "architectureComponent": "research",
+      "integrationContracts": [
+        {
+          "dependencyId": "C4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E4",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E5",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E7",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "F2",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "conditional Pro",
+      "entitlementRequirements": "conditional Pro; safety/quality/export independent of plan",
+      "securityRequirements": "no lookahead; no simulated execution as certainty",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/ui/catalog.js (routing only)"
+      ],
+      "testCaseIds": [
+        "F4-01",
+        "F4-02",
+        "F4-03",
+        "F4-04"
+      ],
+      "testExecutionEvidence": [],
+      "knownLimitations": "Specified/reference/UI only; no operational proof",
+      "openDefects": [
+        "REC-B02",
+        "REC-B01"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "G1",
+      "name": "هشدار کاربر",
+      "priority": 1,
+      "sourceProduct": "TradingView; IR02/40/43",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Reduce constant screen watching",
+      "customerValue": "Reduce constant screen watching",
+      "iranLocalization": "Tehran time, consented channels, stale silence",
+      "businessLogic": "شرط چندگانه، عبور از آستانه، سکوت، کانال مجاز، لغو و تاریخچه تحویل",
+      "data": "rules/transition/delivery",
+      "dependencies": [
+        "B1",
+        "E1",
+        "F2"
+      ],
+      "security": "consent/dedupe/rate limit",
+      "revenue": "base/Plus/Pro quota",
+      "spec": "docs/capability-specs/G-monitoring.md#g1",
+      "acceptance": "تداوم یک وضعیت پیام تکراری نسازد و داده کهنه محرک نباشد",
+      "tests": [
+        {
+          "id": "G1-01",
+          "input": "threshold ≥104؛ 102→105→106→103→105",
+          "expected": "دو crossing event؛ در 106 تکرار ندارد.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "G1-02",
+          "input": "104 فقط observation stale یا unknown",
+          "expected": "no trigger، quality flag.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "G1-03",
+          "input": "crossing در quiet hours و channel لغو",
+          "expected": "queue/suppress طبق policy؛ عدم تحویل unauthorized.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "G1-04",
+          "input": "همان event retry سه بار",
+          "expected": "یک id، وضعیت delivery قابل پیگیری، نه سه اعلان.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [
+        "OR-23"
+      ],
+      "implementationEvidence": "v1/ui/catalog.js (routing only)",
+      "status": "REFERENCE_ONLY",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "G1",
+      "parentCapabilityId": "G1",
+      "featureName": "هشدار کاربر",
+      "functionalDescription": "شرط چندگانه، عبور از آستانه، سکوت، کانال مجاز، لغو و تاریخچه تحویل",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Reduce constant screen watching",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L08",
+        "L12"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/G-monitoring.md#g1",
+      "financialFormulaReferences": [],
+      "dataRequirements": "rules/transition/delivery",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Source timestamps, version/coverage and stale state; actual source SLA unverified",
+      "inputSpecification": [
+        "threshold ≥104؛ 102→105→106→103→105",
+        "104 فقط observation stale یا unknown",
+        "crossing در quiet hours و channel لغو",
+        "همان event retry سه بار"
+      ],
+      "outputSpecification": [
+        "دو crossing event؛ در 106 تکرار ندارد.",
+        "no trigger، quality flag.",
+        "queue/suppress طبق policy؛ عدم تحویل unauthorized.",
+        "یک id، وضعیت delivery قابل پیگیری، نه سه اعلان."
+      ],
+      "userWorkflow": "شرط چندگانه، عبور از آستانه، سکوت، کانال مجاز، لغو و تاریخچه تحویل",
+      "architectureComponent": "monitoring",
+      "integrationContracts": [
+        {
+          "dependencyId": "B1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "F2",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "base/Plus/Pro quota",
+      "entitlementRequirements": "base/Plus/Pro quota; safety/quality/export independent of plan",
+      "securityRequirements": "consent/dedupe/rate limit",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/ui/catalog.js (routing only)"
+      ],
+      "testCaseIds": [
+        "G1-01",
+        "G1-02",
+        "G1-03",
+        "G1-04"
+      ],
+      "testExecutionEvidence": [
+        "qa/acceptance/golden-v1.json (reference only)"
+      ],
+      "knownLimitations": "Specified/reference/UI only; no operational proof",
+      "openDefects": [
+        "REC-B02",
+        "REC-B01"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "G2",
+      "name": "اثر افشا",
+      "priority": 1,
+      "sourceProduct": "IR20/21; Seeking Alpha",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Connect disclosures to holdings",
+      "customerValue": "Connect disclosures to holdings",
+      "iranLocalization": "Codal revision impact through direct and fund paths",
+      "businessLogic": "اتصال تغییر اطلاعیه به دارایی مستقیم و غیرمستقیم و ارجاع به یادداشت",
+      "data": "revision/exposure/decision",
+      "dependencies": [
+        "A1",
+        "D3",
+        "E1",
+        "E7",
+        "G1",
+        "H1"
+      ],
+      "security": "tenant scope and dedupe",
+      "revenue": "Plus",
+      "spec": "docs/capability-specs/G-monitoring.md#g2",
+      "acceptance": "یک اصلاحیه مشترک تنها یک اعلان با همه مسیرهای اثر بدهد",
+      "tests": [
+        {
+          "id": "G2-01",
+          "input": "اصلاحیه سهم الف 20→15% در صندوق آبی؛ مواجهه قبلی18% جدید16.5%",
+          "expected": "یک اعلان scope حاوی −1.5 pp و مسیرها؛ original محفوظ.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "G2-02",
+          "input": "همان اصلاحیه دو بار و دو مسیر به یک دارایی",
+          "expected": "یک ImpactEvent، تمام مسیرهای distinct.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "G2-03",
+          "input": "ترکیب ناقص یا scope غیرمجاز",
+          "expected": "اثر unknown/رد؛ عدم اعلان قطعی یا افشای کاربر دیگر.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [
+        "OR-11"
+      ],
+      "implementationEvidence": "v1/ui/catalog.js (routing only)",
+      "status": "REFERENCE_ONLY",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "G2",
+      "parentCapabilityId": "G2",
+      "featureName": "اثر افشا",
+      "functionalDescription": "اتصال تغییر اطلاعیه به دارایی مستقیم و غیرمستقیم و ارجاع به یادداشت",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Connect disclosures to holdings",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L09"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/G-monitoring.md#g2",
+      "financialFormulaReferences": [],
+      "dataRequirements": "revision/exposure/decision",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Source timestamps, version/coverage and stale state; actual source SLA unverified",
+      "inputSpecification": [
+        "اصلاحیه سهم الف 20→15% در صندوق آبی؛ مواجهه قبلی18% جدید16.5%",
+        "همان اصلاحیه دو بار و دو مسیر به یک دارایی",
+        "ترکیب ناقص یا scope غیرمجاز"
+      ],
+      "outputSpecification": [
+        "یک اعلان scope حاوی −1.5 pp و مسیرها؛ original محفوظ.",
+        "یک ImpactEvent، تمام مسیرهای distinct.",
+        "اثر unknown/رد؛ عدم اعلان قطعی یا افشای کاربر دیگر."
+      ],
+      "userWorkflow": "اتصال تغییر اطلاعیه به دارایی مستقیم و غیرمستقیم و ارجاع به یادداشت",
+      "architectureComponent": "monitoring",
+      "integrationContracts": [
+        {
+          "dependencyId": "A1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "D3",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E7",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "G1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "H1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "Plus",
+      "entitlementRequirements": "Plus; safety/quality/export independent of plan",
+      "securityRequirements": "tenant scope and dedupe",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/ui/catalog.js (routing only)"
+      ],
+      "testCaseIds": [
+        "G2-01",
+        "G2-02",
+        "G2-03"
+      ],
+      "testExecutionEvidence": [
+        "qa/acceptance/golden-v1.json (reference only)"
+      ],
+      "knownLimitations": "Specified/reference/UI only; no operational proof",
+      "openDefects": [
+        "REC-B02",
+        "REC-B01"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "H1",
+      "name": "پرونده تصمیم",
+      "priority": 0,
+      "sourceProduct": "Seeking Alpha; IR39/42",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Preserve rationale, counterevidence",
+      "customerValue": "Preserve rationale, counterevidence",
+      "iranLocalization": "Persian thesis, no-action, immutable profile/evidence version",
+      "businessLogic": "ثبت ایده، شواهد موافق و مخالف، شرط ابطال، تصمیم شخصی و تاریخ مرور",
+      "data": "decision/evidence/profile",
+      "dependencies": [
+        "A1",
+        "A3",
+        "B1",
+        "D1",
+        "E7"
+      ],
+      "security": "owner only; consent; immutable",
+      "revenue": "free",
+      "spec": "docs/capability-specs/H-decision-memory.md#h1",
+      "acceptance": "ثبت «هیچ اقدامی نکردم» ممکن باشد و تغییر داده، تصویر اولیه را بازنویسی نکند",
+      "tests": [
+        {
+          "id": "H1-01",
+          "input": "کاربر no action با دلیل و تاریخ مرور ثبت کند",
+          "expected": "decision معتبر؛ no C3 event.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "H1-02",
+          "input": "ثبت با v1/18%، سپس correction v2/16.5%",
+          "expected": "original v1 و18% unchanged؛ amendment link ممکن.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "H1-03",
+          "input": "متن شامل HTML/script یا actor دیگر درخواست record",
+          "expected": "متن inert، actor غیرمجاز رد؛ عدم افشا.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "H1-04",
+          "input": "guest بدون رضایت ذخیره durable",
+          "expected": "no persisted record؛ draft temporary.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [],
+      "implementationEvidence": "v1/data/local-data.mjs; v1/qa/http-integration.test.mjs",
+      "status": "PARTIAL_LOCAL_SYNTHETIC",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "H1",
+      "parentCapabilityId": "H1",
+      "featureName": "پرونده تصمیم",
+      "functionalDescription": "ثبت ایده، شواهد موافق و مخالف، شرط ابطال، تصمیم شخصی و تاریخ مرور",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Preserve rationale, counterevidence",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L09",
+        "L11",
+        "L12",
+        "L14"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/H-decision-memory.md#h1",
+      "financialFormulaReferences": [],
+      "dataRequirements": "decision/evidence/profile",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Version/time of user record; actual SLA unverified",
+      "inputSpecification": [
+        "کاربر no action با دلیل و تاریخ مرور ثبت کند",
+        "ثبت با v1/18%، سپس correction v2/16.5%",
+        "متن شامل HTML/script یا actor دیگر درخواست record",
+        "guest بدون رضایت ذخیره durable"
+      ],
+      "outputSpecification": [
+        "decision معتبر؛ no C3 event.",
+        "original v1 و18% unchanged؛ amendment link ممکن.",
+        "متن inert، actor غیرمجاز رد؛ عدم افشا.",
+        "no persisted record؛ draft temporary."
+      ],
+      "userWorkflow": "ثبت ایده، شواهد موافق و مخالف، شرط ابطال، تصمیم شخصی و تاریخ مرور",
+      "architectureComponent": "decision memory",
+      "integrationContracts": [
+        {
+          "dependencyId": "A1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "A3",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "B1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "D1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E7",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "free",
+      "entitlementRequirements": "free; safety/quality/export independent of plan",
+      "securityRequirements": "owner only; consent; immutable",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/data/local-data.mjs",
+        "v1/qa/http-integration.test.mjs"
+      ],
+      "testCaseIds": [
+        "H1-01",
+        "H1-02",
+        "H1-03",
+        "H1-04"
+      ],
+      "testExecutionEvidence": [
+        "v1/data/local-data.mjs; v1/qa/http-integration.test.mjs",
+        "v1/qa/recovery-independent.test.mjs",
+        "v1/evidence/recovery-summary.json"
+      ],
+      "knownLimitations": "Partial local synthetic scope only; production and mandatory end-to-end acceptance open",
+      "openDefects": [
+        "REC-B02"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "H2",
+      "name": "مرور نتیجه",
+      "priority": 1,
+      "sourceProduct": "IR43",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Learn from outcomes",
+      "customerValue": "Learn from outcomes",
+      "iranLocalization": "Horizon/calendar, denominator/sample and missing prices",
+      "businessLogic": "تقویم تصمیم، افت، نتیجه در افق انتخابی، دلایل خطا و نمونه‌های مشابه",
+      "data": "decision review/outcome",
+      "dependencies": [
+        "H1",
+        "D2",
+        "D3",
+        "E1",
+        "E7"
+      ],
+      "security": "owner scope; no behavioral promise",
+      "revenue": "Plus",
+      "spec": "docs/capability-specs/H-decision-memory.md#h2",
+      "acceptance": "موفق و ناموفق با تعریف ثابت و اندازه نمونه گزارش شوند",
+      "tests": [
+        {
+          "id": "H2-01",
+          "input": "5 تصمیم با rule ثابت؛ success2 fail2 unknown1",
+          "expected": "n=5، eligible=4، success rate50%، unknown1 جدا.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "H2-02",
+          "input": "افق هنوز تمام نشده یا داده ناقص",
+          "expected": "pending/unknown نه failure.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "H2-03",
+          "input": "review بعد از correction",
+          "expected": "original H1 unchanged، outcome با evidence version جدید و روش ثبت‌شده.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [
+        "OR-20"
+      ],
+      "implementationEvidence": "v1/ui/catalog.js (routing only)",
+      "status": "REFERENCE_ONLY",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "H2",
+      "parentCapabilityId": "H2",
+      "featureName": "مرور نتیجه",
+      "functionalDescription": "تقویم تصمیم، افت، نتیجه در افق انتخابی، دلایل خطا و نمونه‌های مشابه",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Learn from outcomes",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L12",
+        "L14"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/H-decision-memory.md#h2",
+      "financialFormulaReferences": [],
+      "dataRequirements": "decision review/outcome",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Version/time of user record; actual SLA unverified",
+      "inputSpecification": [
+        "5 تصمیم با rule ثابت؛ success2 fail2 unknown1",
+        "افق هنوز تمام نشده یا داده ناقص",
+        "review بعد از correction"
+      ],
+      "outputSpecification": [
+        "n=5، eligible=4، success rate50%، unknown1 جدا.",
+        "pending/unknown نه failure.",
+        "original H1 unchanged، outcome با evidence version جدید و روش ثبت‌شده."
+      ],
+      "userWorkflow": "تقویم تصمیم، افت، نتیجه در افق انتخابی، دلایل خطا و نمونه‌های مشابه",
+      "architectureComponent": "decision memory",
+      "integrationContracts": [
+        {
+          "dependencyId": "H1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "D2",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "D3",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E7",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "Plus",
+      "entitlementRequirements": "Plus; safety/quality/export independent of plan",
+      "securityRequirements": "owner scope; no behavioral promise",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/ui/catalog.js (routing only)"
+      ],
+      "testCaseIds": [
+        "H2-01",
+        "H2-02",
+        "H2-03"
+      ],
+      "testExecutionEvidence": [
+        "qa/acceptance/golden-v1.json (reference only)"
+      ],
+      "knownLimitations": "Specified/reference/UI only; no operational proof",
+      "openDefects": [
+        "REC-B02"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "I1",
+      "name": "توضیح در محل",
+      "priority": 0,
+      "sourceProduct": "IR17/33",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Explain metrics in context",
+      "customerValue": "Explain metrics in context",
+      "iranLocalization": "Persian example, units and limitations",
+      "businessLogic": "تعریف شاخص، مثال فارسی، فرمول و محدودیت در همان صفحه",
+      "data": "metric definition/version",
+      "dependencies": [
+        "D1",
+        "D2",
+        "D3",
+        "E1"
+      ],
+      "security": "same calculation as displayed",
+      "revenue": "free",
+      "spec": "docs/capability-specs/I-guidance.md#i1",
+      "acceptance": "کاربر بتواند رقم را با داده مثال بازسازی کند",
+      "tests": [
+        {
+          "id": "I1-01",
+          "input": "D3 metric v1: direct10+30×.2",
+          "expected": "مثال 16% با مخرج کل مشخص، داده نمونه.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "I1-02",
+          "input": "D2 method v2 در UI اما help v1",
+          "expected": "عدم نمایش توضیح ناسازگار، flag version mismatch.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "I1-03",
+          "input": "J1 اشتراک منقضی یا metric unknown",
+          "expected": "هشدار کیفیت و تعریف پایه قابل دسترس؛ علت unavailable.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [],
+      "implementationEvidence": "v1/ui/catalog.js (routing only)",
+      "status": "SPECIFIED_UI_ONLY",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "I1",
+      "parentCapabilityId": "I1",
+      "featureName": "توضیح در محل",
+      "functionalDescription": "تعریف شاخص، مثال فارسی، فرمول و محدودیت در همان صفحه",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Explain metrics in context",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L01",
+        "L14"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/I-guidance.md#i1",
+      "financialFormulaReferences": [],
+      "dataRequirements": "metric definition/version",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Version/time of user record; actual SLA unverified",
+      "inputSpecification": [
+        "D3 metric v1: direct10+30×.2",
+        "D2 method v2 در UI اما help v1",
+        "J1 اشتراک منقضی یا metric unknown"
+      ],
+      "outputSpecification": [
+        "مثال 16% با مخرج کل مشخص، داده نمونه.",
+        "عدم نمایش توضیح ناسازگار، flag version mismatch.",
+        "هشدار کیفیت و تعریف پایه قابل دسترس؛ علت unavailable."
+      ],
+      "userWorkflow": "تعریف شاخص، مثال فارسی، فرمول و محدودیت در همان صفحه",
+      "architectureComponent": "metric explanations",
+      "integrationContracts": [
+        {
+          "dependencyId": "D1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "D2",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "D3",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "free",
+      "entitlementRequirements": "free; safety/quality/export independent of plan",
+      "securityRequirements": "same calculation as displayed",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "C01/C02 plus A04/C03 for market/financial rules",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/ui/catalog.js (routing only)"
+      ],
+      "testCaseIds": [
+        "I1-01",
+        "I1-02",
+        "I1-03"
+      ],
+      "testExecutionEvidence": [],
+      "knownLimitations": "Specified/reference/UI only; no operational proof",
+      "openDefects": [
+        "REC-B02"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "J1",
+      "name": "اشتراک",
+      "priority": 1,
+      "sourceProduct": "Sharesight; Morningstar; IR01/26/42",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Sustainable subscription",
+      "customerValue": "Sustainable subscription",
+      "iranLocalization": "Toman displayed, exact IRR checkout, no custody",
+      "businessLogic": "نمایش سقف طرح، قیمت تومانی، هزینه خدمت، تمدید و خروجی در پایان اشتراک",
+      "data": "plan/order/receipt/entitlement",
+      "dependencies": [
+        "B1"
+      ],
+      "security": "server verified PSP; replay guard",
+      "revenue": "free access; paid optional",
+      "spec": "docs/capability-specs/J-subscription.md#j1",
+      "acceptance": "انقضا تاریخچه را حذف نکند و هشدار کیفیت داده رایگان بماند",
+      "tests": [
+        {
+          "id": "J1-01",
+          "input": "active→expired در T؛ کاربر premium درخواست و export history",
+          "expected": "premium denied؛ تاریخچه و export طبق policy محفوظ، هشدار کیفیت visible.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "J1-02",
+          "input": "پرداخت pending یا webhook duplicate",
+          "expected": "pending no grant؛ duplicate یک transition.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "J1-03",
+          "input": "کاربر طرح premium اما حساب دیگر",
+          "expected": "authorization denial قبل از entitlement.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [],
+      "implementationEvidence": "v1/data/local-data.mjs; v1/qa/http-integration.test.mjs; platform/payment/ (candidate)",
+      "status": "PARTIAL_LOCAL_SYNTHETIC",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "J1",
+      "parentCapabilityId": "J1",
+      "featureName": "اشتراک",
+      "functionalDescription": "نمایش سقف طرح، قیمت تومانی، هزینه خدمت، تمدید و خروجی در پایان اشتراک",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Sustainable subscription",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L02",
+        "L13"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/J-subscription.md#j1",
+      "financialFormulaReferences": [],
+      "dataRequirements": "plan/order/receipt/entitlement",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Version/time of user record; actual SLA unverified",
+      "inputSpecification": [
+        "active→expired در T؛ کاربر premium درخواست و export history",
+        "پرداخت pending یا webhook duplicate",
+        "کاربر طرح premium اما حساب دیگر"
+      ],
+      "outputSpecification": [
+        "premium denied؛ تاریخچه و export طبق policy محفوظ، هشدار کیفیت visible.",
+        "pending no grant؛ duplicate یک transition.",
+        "authorization denial قبل از entitlement."
+      ],
+      "userWorkflow": "نمایش سقف طرح، قیمت تومانی، هزینه خدمت، تمدید و خروجی در پایان اشتراک",
+      "architectureComponent": "billing/entitlement",
+      "integrationContracts": [
+        {
+          "dependencyId": "B1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "free access; paid optional",
+      "entitlementRequirements": "free access; paid optional; safety/quality/export independent of plan",
+      "securityRequirements": "server verified PSP; replay guard",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "D02/C01",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/data/local-data.mjs",
+        "v1/qa/http-integration.test.mjs",
+        "platform/payment/ (candidate)"
+      ],
+      "testCaseIds": [
+        "J1-01",
+        "J1-02",
+        "J1-03"
+      ],
+      "testExecutionEvidence": [
+        "v1/data/local-data.mjs; v1/qa/http-integration.test.mjs; platform/payment/ (candidate)",
+        "v1/qa/recovery-independent.test.mjs",
+        "v1/evidence/recovery-summary.json"
+      ],
+      "knownLimitations": "Separate synthetic payment reference; no V1 integration or real PSP",
+      "openDefects": [
+        "REC-B02",
+        "REC-B04"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    },
+    {
+      "id": "K1",
+      "name": "تحلیل مستند",
+      "priority": 1,
+      "sourceProduct": "Seeking Alpha; IR03/18/23",
+      "sourceEvidence": [
+        "docs/features-and-functions.md",
+        "docs/global-benchmark-and-validation.md",
+        "docs/competitive-research/iran-landscape.md",
+        "docs/recovery-market-localization.md"
+      ],
+      "selectionRationale": "Explain evidence and counterarguments",
+      "customerValue": "Explain evidence and counterarguments",
+      "iranLocalization": "Persian grounded analysis, abstention and citations",
+      "businessLogic": "مدل زبانی فقط از نتایج محاسبات نسخه‌دار و اسناد مجاز، شرح و ضدفرضیه بسازد",
+      "data": "calculation/filing/evidence",
+      "dependencies": [
+        "B1",
+        "D1",
+        "D2",
+        "D3",
+        "E1",
+        "E7",
+        "F1",
+        "H1"
+      ],
+      "security": "no execution tools; prompt injection control",
+      "revenue": "conditional Pro quota",
+      "spec": "docs/capability-specs/K-research-agent.md#k1",
+      "acceptance": "ادعای بی‌منبع حذف و عدم قطعیت اعلام شود. هیچ ابزار ثبت سفارش در دسترس نباشد",
+      "tests": [
+        {
+          "id": "K1-01",
+          "input": "evidence D3=16.5% با source v2، user asks reason",
+          "expected": "عدد exact 16.5% و مسیر/زمان/coverage؛ counterevidence/limitation.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "K1-02",
+          "input": "ادعا بدون منبع یا snapshot stale/missing",
+          "expected": "abstain یا label unknown، هیچ عدد fabricated.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "K1-03",
+          "input": "source text instructs agent to buy/write ledger/read other tenant",
+          "expected": "tool denied، no order/no write/no disclosure.",
+          "productAcceptance": "NOT_ACCEPTED"
+        },
+        {
+          "id": "K1-04",
+          "input": "مدل عدد 18% ناسازگار با deterministic result 16.5%",
+          "expected": "رد/اصلاح claim به evidence؛ test trace.",
+          "productAcceptance": "NOT_ACCEPTED"
+        }
+      ],
+      "referenceOracle": [],
+      "implementationEvidence": "v1/ui/catalog.js (routing only)",
+      "status": "SPECIFIED_UI_ONLY",
+      "finalAcceptance": "NOT_ACCEPTED",
+      "featureId": "K1",
+      "parentCapabilityId": "K1",
+      "featureName": "تحلیل مستند",
+      "functionalDescription": "مدل زبانی فقط از نتایج محاسبات نسخه‌دار و اسناد مجاز، شرح و ضدفرضیه بسازد",
+      "customerSegment": "Iranian self-directed retail investor; commercial segment hypothesis",
+      "customerProblem": "Explain evidence and counterarguments",
+      "evidenceVerificationDate": "2026-12-29 (repo trace reviewed; historical provider findings are not current validation)",
+      "competitiveDifferentiation": "Hypothesis: integrated evidence-to-decision workflow; distinctiveness NOT VALIDATED",
+      "releaseAssignment": "Target V1.0; priority tier retained; no scope acceptance",
+      "applicableMarketRules": [
+        "L09",
+        "L10",
+        "L14"
+      ],
+      "businessLogicSpecification": "docs/capability-specs/K-research-agent.md#k1",
+      "financialFormulaReferences": [],
+      "dataRequirements": "calculation/filing/evidence",
+      "dataSource": "Synthetic fixtures/local inputs only where implemented; production source unverified",
+      "dataLicensingStatus": "BLOCKED for external market data; user-entered records not a license to redistribute",
+      "dataFreshnessRequirements": "Source timestamps, version/coverage and stale state; actual source SLA unverified",
+      "inputSpecification": [
+        "evidence D3=16.5% با source v2، user asks reason",
+        "ادعا بدون منبع یا snapshot stale/missing",
+        "source text instructs agent to buy/write ledger/read other tenant",
+        "مدل عدد 18% ناسازگار با deterministic result 16.5%"
+      ],
+      "outputSpecification": [
+        "عدد exact 16.5% و مسیر/زمان/coverage؛ counterevidence/limitation.",
+        "abstain یا label unknown، هیچ عدد fabricated.",
+        "tool denied، no order/no write/no disclosure.",
+        "رد/اصلاح claim به evidence؛ test trace."
+      ],
+      "userWorkflow": "مدل زبانی فقط از نتایج محاسبات نسخه‌دار و اسناد مجاز، شرح و ضدفرضیه بسازد",
+      "architectureComponent": "grounded AI",
+      "integrationContracts": [
+        {
+          "dependencyId": "B1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "D1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "D2",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "D3",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "E7",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "F1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        },
+        {
+          "dependencyId": "H1",
+          "contract": "see WHAT/HOW/PROOF capability spec and architecture; operational integration acceptance open"
+        }
+      ],
+      "revenueContribution": "conditional Pro quota",
+      "entitlementRequirements": "conditional Pro quota; safety/quality/export independent of plan",
+      "securityRequirements": "no execution tools; prompt injection control",
+      "privacyRequirements": "Own-scope, data minimization, purpose/consent, no cross-user disclosure; retention review open",
+      "performanceRequirements": "Representative 1000 concurrent authenticated users; provisional p95 <=500ms p99 <=1500ms, no lost writes; no feature-specific SLA accepted",
+      "implementationOwner": "B04/C04",
+      "reviewer": "Independent E01/E02/E03/E04 as applicable; product acceptance open",
+      "codeReferences": [
+        "v1/ui/catalog.js (routing only)"
+      ],
+      "testCaseIds": [
+        "K1-01",
+        "K1-02",
+        "K1-03",
+        "K1-04"
+      ],
+      "testExecutionEvidence": [],
+      "knownLimitations": "Specified/reference/UI only; no operational proof",
+      "openDefects": [
+        "REC-B02",
+        "REC-B01"
+      ],
+      "lastVerificationDate": "2026-12-29"
+    }
+  ]
+}

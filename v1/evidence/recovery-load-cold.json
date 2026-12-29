@@ -1,0 +1,145 @@
+{
+  "scope": "RECOVERY_LOCAL_SYNTHETIC_HTTP_SQLITE_ONLY",
+  "revision": "recovery-expanded-journey-v1",
+  "requestedUsers": 1000,
+  "utc": "2026-12-29T15:11:12.621Z",
+  "node": "v24.24.0",
+  "mode": "staggered login then synchronized active user journey burst; same-process client/server; no think time; not deployment capacity",
+  "login": {
+    "attempted": 1000,
+    "succeeded": 1000,
+    "failed": 0,
+    "ms": 4358.85
+  },
+  "workload": {
+    "authenticatedUniquePrincipals": 1000,
+    "uniqueTenants": 1000,
+    "peakActiveJourneys": 1000,
+    "peakOutstandingHTTP": 1000,
+    "completed": 1000,
+    "journeyErrors": 0,
+    "expectedCalls": 11200,
+    "measuredCalls": 11200,
+    "durationMs": 23655.05,
+    "requestsPerSec": 473.47,
+    "statusCounts": {
+      "200": 11200
+    },
+    "httpErrors": 0,
+    "failureKinds": {}
+  },
+  "metrics": {
+    "p50Ms": 41.57,
+    "p95Ms": 10817.03,
+    "p99Ms": 20771.27,
+    "maxMs": 23032.06,
+    "peakCombinedProcessRssBytes": 347316224,
+    "perRoute": {
+      "GET /v1/me": {
+        "count": 1000,
+        "p95Ms": 22100.34,
+        "p99Ms": 22863.03
+      },
+      "GET /v1/profile": {
+        "count": 1000,
+        "p95Ms": 92.94,
+        "p99Ms": 143.54
+      },
+      "POST /v1/profile": {
+        "count": 1000,
+        "p95Ms": 88.37,
+        "p99Ms": 134.57
+      },
+      "POST /api/ops/decision": {
+        "count": 1000,
+        "p95Ms": 88.71,
+        "p99Ms": 134.72
+      },
+      "GET /api/ops/portfolio": {
+        "count": 1000,
+        "p95Ms": 88.28,
+        "p99Ms": 135.42
+      },
+      "POST /api/ops/portfolio/ledger deposit": {
+        "count": 1000,
+        "p95Ms": 89.34,
+        "p99Ms": 135.45
+      },
+      "POST /api/ops/portfolio/ledger buy": {
+        "count": 1000,
+        "p95Ms": 88.7,
+        "p99Ms": 136.89
+      },
+      "GET /api/ops/portfolio/ledger": {
+        "count": 1000,
+        "p95Ms": 96.72,
+        "p99Ms": 134.54
+      },
+      "GET /api/ops/research/funds": {
+        "count": 1000,
+        "p95Ms": 88.09,
+        "p99Ms": 137.49
+      },
+      "POST /api/ops/research/scenario": {
+        "count": 1000,
+        "p95Ms": 90.35,
+        "p99Ms": 130.63
+      },
+      "GET /v1/profile/history": {
+        "count": 1000,
+        "p95Ms": 88.44,
+        "p99Ms": 137.56
+      },
+      "POST /api/ops/order": {
+        "count": 100,
+        "p95Ms": 96.54,
+        "p99Ms": 131.44
+      },
+      "POST /api/ops/order/:id/verify": {
+        "count": 100,
+        "p95Ms": 126.46,
+        "p99Ms": 162.64
+      }
+    }
+  },
+  "integrity": {
+    "actual": {
+      "ledgerEvents": 2000,
+      "ledgerOwners": 1000,
+      "ledgerOwnerMatches": 1000,
+      "profiles": 1000,
+      "consents": 2000,
+      "decisions": 1000,
+      "audit": 4200,
+      "orders": 100,
+      "billingEvents": 200,
+      "verifiedOrders": 100,
+      "distinctProfileOwners": 1000,
+      "foreignKeyViolations": 0,
+      "sqliteIntegrity": "ok"
+    },
+    "expected": {
+      "ledgerEvents": 2000,
+      "ledgerOwners": 1000,
+      "ledgerOwnerMatches": 1000,
+      "profiles": 1000,
+      "consents": 2000,
+      "decisions": 1000,
+      "audit": 4200,
+      "orders": 100,
+      "billingEvents": 200,
+      "verifiedOrders": 100,
+      "distinctProfileOwners": 1000,
+      "foreignKeyViolations": 0,
+      "sqliteIntegrity": "ok"
+    },
+    "pass": true
+  },
+  "productionAcceptance": "BLOCKED",
+  "localProvisionalGate": "FAIL_OR_REDUCED_SCOPE",
+  "limitations": [
+    "No external IdP, WAN, TLS edge, production PostgreSQL, distributed topology, sustained think-time/soak, market ingestion, background agents, recovery or production resource-headroom evidence.",
+    "Peak RSS includes both generator and server; not separate infrastructure headroom.",
+    "Integrity reconciles durable synthetic counts and per-journey readbacks; no real charge or financial transaction. Standalone platform/payment reference is not part of this V1 load; only legacy mock orders included."
+  ]
+}

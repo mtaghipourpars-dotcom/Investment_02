@@ -1,9 +1,14 @@
 {
   "name": "investment-02-v1-local-reference",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0-recovery.1",
   "private": true,
-  "description": "Local-only synthetic acceptance candidate; never publicly deploy.",
+  "description": "Local synthetic functional development build; never publicly deploy.",
   "type": "module",
-  "engines": {"node": ">=24"},
-  "scripts": {"start": "node server.mjs", "test": "node qa/run-release.mjs"}
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node qa/run-release.mjs"
+  }
 }

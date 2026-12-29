@@ -1,0 +1,28 @@
+{
+  "scope": "INDEPENDENT_SYNTHETIC_LOCAL_HTTP_SQLITE_ONLY",
+  "testedOn": "2026-12-29",
+  "node": "v24.24.0",
+  "command": "node --test --test-reporter=tap v1/qa/recovery-independent.test.mjs",
+  "exitCode": 0,
+  "counts": {
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "rawTAP": "TAP version 13\n# Subtest: Recovery independent integrated local HTTP financial/authorization acceptance (scoped synthetic)\n    # Subtest: new routes authenticated and same-origin; portal asset available\n    ok 1 - new routes authenticated and same-origin; portal asset available\n      ---\n      duration_ms: 199.14485\n      type: 'test'\n      ...\n    # Subtest: independent exact-rial accounting, FIFO partial disposal, transfer invariance, no market execution\n    ok 2 - independent exact-rial accounting, FIFO partial disposal, transfer invariance, no market execution\n      ---\n      duration_ms: 145.197602\n      type: 'test'\n      ...\n    # Subtest: malformed, oversell, insufficient cash, tampered owner and pagination do not alter holdings\n    ok 3 - malformed, oversell, insufficient cash, tampered owner and pagination do not alter holdings\n      ---\n      duration_ms: 198.980456\n      type: 'test'\n      ...\n    # Subtest: other tenant and same-tenant member isolation; stale actor and forged identity rejected\n    ok 4 - other tenant and same-tenant member isolation; stale actor and forged identity rejected\n      ---\n      duration_ms: 102.448254\n      type: 'test'\n      ...\n    # Subtest: concurrent stale expected version serializes exactly one ledger event\n    ok 5 - concurrent stale expected version serializes exactly one ledger event\n      ---\n      duration_ms: 41.927415\n      type: 'test'\n      ...\n    # Subtest: point-in-time fund revision, missingness and non-persistent hypothetical scope\n    ok 6 - point-in-time fund revision, missingness and non-persistent hypothetical scope\n      ---\n      duration_ms: 222.13921\n      type: 'test'\n      ...\n    # Subtest: restart durable immutable journal; independent direct DB verification\n    ok 7 - restart durable immutable journal; independent direct DB verification\n      ---\n      duration_ms: 343.590595\n      type: 'test'\n      ...\n    1..7\nok 1 - Recovery independent integrated local HTTP financial/authorization acceptance (scoped synthetic)\n  ---\n  duration_ms: 1426.7956\n  type: 'test'\n  ...\n# Subtest: Independent payment HTTP: forged browser callback has no grant; expiry and owner scope\nok 2 - Independent payment HTTP: forged browser callback has no grant; expiry and owner scope\n  ---\n  duration_ms: 358.410404\n  type: 'test'\n  ...\n1..2\n# tests 9\n# suites 0\n# pass 9\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2180.399743\n",
+  "filesSHA256": {
+    "v1/qa/recovery-independent.test.mjs": "ea1d1abd75d3c4671cd2a84fa68edbae0ff0e684f320e608cca715b6f77e3be4",
+    "v1/qa/recovery-load.mjs": "9b2011b01ca6713a9a9a5438574e4108763a85ba136ec3ba53d1dc3e5ef882d4",
+    "v1/evidence/recovery-load-cold.json": "aa93a617d1dd143f2a22d7769a7d983ec87ffae6412626d7a6d72d989244988d",
+    "v1/evidence/recovery-load-paced.json": "e9dafc717332f158cc226760b96a520209ee257e42bb5b07d9ed711e5932f69f"
+  },
+  "concurrentLocalLoad": {
+    "cold": "FAIL_LATENCY_INTEGRITY_PASSED",
+    "paced": "FAIL_LATENCY_INTEGRITY_PASSED"
+  },
+  "productionAcceptance": "BLOCKED",
+  "limitations": "See v1/qa/recovery-acceptance.md; local test only, not comprehensive functional acceptance or production readiness."
+}
