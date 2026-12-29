@@ -2,14 +2,15 @@
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync, chmodSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
-import { HttpError, UUID, parseProfile, toProfile } from '../../platform/app/profile.mjs';
+import { HttpError, UUID, parseProfile, toProfile, DEFAULT_PROFILE } from '../../platform/app/profile.mjs';
 import {parseLedgerEvent,summarizeLedger,MAX_EVENTS} from './portfolio-domain.mjs';
 const portfolioSchema=readFileSync(new URL('./portfolio-schema.sql',import.meta.url),'utf8');
+const dossierSchema=readFileSync(new URL('./dossier-schema.sql',import.meta.url),'utf8');
 const schema = readFileSync(new URL('./schema.sql',import.meta.url),'utf8');
 const OFFER='IR-2026-12-28-candidate-01';
 const APPLICATION_ID=0x4956324c; // Investment_02 V1 local reference, not a production database
 const PLANS=Object.freeze({plus:Object.freeze({month:3900000,year:39000000}),pro:Object.freeze({month:8900000,year:89000000}),report:Object.freeze({once:1490000})});
-const PAGES=new Set(['home','portfolio','market','research','risk','alerts','journal','profile','commercial','catalog','proof','operations']);
+const PAGES=new Set(['home','portfolio','market','research','risk','alerts','journal','profile','commercial','catalog','proof','operations','dossier','evidence']);
 const roles=new Set(['owner','member','viewer']);
 const exact=(obj,keys)=>obj&&typeof obj==='object'&&!Array.isArray(obj)&&Object.keys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k));
 const uuid=v=>typeof v==='string'&&UUID.test(v);
@@ -34,7 +35,7 @@ export function createLocalData(path,{clock=()=>Math.floor(Date.now()/1000)}={})
   const preAppId=db.prepare('PRAGMA application_id').get().application_id;
   if(preVersion===0&&preAppId===0){
    if(db.prepare("SELECT count(*) n FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%'").get().n!==0)throw Error('NONEMPTY_DATABASE_UNSUPPORTED');
-  }else if(![1,2].includes(preVersion)||preAppId!==APPLICATION_ID)throw Error('SCHEMA_VERSION_UNSUPPORTED');
+  }else if(![1,2,3].includes(preVersion)||preAppId!==APPLICATION_ID)throw Error('SCHEMA_VERSION_UNSUPPORTED');
   chmodSync(path,0o600); // local host owner only. Not a substitute for disk encryption.
   db.exec('PRAGMA foreign_keys=ON;PRAGMA recursive_triggers=ON;');
   const mode=db.prepare('PRAGMA journal_mode=WAL').get();
@@ -47,8 +48,9 @@ export function createLocalData(path,{clock=()=>Math.floor(Date.now()/1000)}={})
    if(version===0&&appId===0){
     if(db.prepare("SELECT count(*) n FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%'").get().n!==0)throw Error('NONEMPTY_DATABASE_UNSUPPORTED');
     db.exec(schema); db.exec('PRAGMA application_id='+APPLICATION_ID+'; PRAGMA user_version=1;');
-   }else if(![1,2].includes(version)||appId!==APPLICATION_ID)throw Error('SCHEMA_VERSION_UNSUPPORTED');
+   }else if(![1,2,3].includes(version)||appId!==APPLICATION_ID)throw Error('SCHEMA_VERSION_UNSUPPORTED');
    if(version<2){db.exec(portfolioSchema);db.exec('PRAGMA user_version=2;')}
+   if(version<3){db.exec(dossierSchema);db.exec('PRAGMA user_version=3;')}
    db.exec('COMMIT;');
   }catch(e){db.exec('ROLLBACK;');throw e}
  }catch(e){db.close();throw e}
@@ -143,8 +145,48 @@ export function createLocalData(path,{clock=()=>Math.floor(Date.now()/1000)}={})
    return true;
   });
  }
+ const planFields=['targetIRR','monthlyContributionIRR','reserveIRR','maxDrawdownBP','horizonMonths'];
+ const emptyPlan=()=>({version:0,profileVersion:0,values:Object.fromEntries(planFields.map(k=>[k,null])),createdAt:null});
+ const planView=r=>r?{version:r.version,profileVersion:r.profile_version,values:JSON.parse(r.payload),createdAt:r.created_at,correlation:r.correlation}:emptyPlan();
+ const planCurrent=(t,p)=>one('SELECT * FROM investment_plan_version WHERE tenant_id=? AND principal_id=? ORDER BY version DESC LIMIT 1',t,p);
+ const changeSet=(prior,current)=>Object.keys(current).filter(k=>current[k]!==prior[k]).map(k=>({field:k,before:prior[k]??null,after:current[k]}));
+ const dossierTables={profiles:['profile_version','version'],plans:['investment_plan_version','version'],ledger:['portfolio_event','seq'],consents:['consent_event','seq'],decisions:['decision_snapshot','seq'],audit:['audit_event','seq'],billing:['billing_event','seq'],orders:['mock_order','seq'],sessions:['identity_session','rowid'],sessionEvents:['identity_lifecycle_event','seq']};
+ function dossierProjection(kind,r,t,p){
+  const at=r.created_at??r.ts??null;
+  if(kind==='profiles'){const data=profile(r),prior=one('SELECT * FROM profile_version WHERE tenant_id=? AND principal_id=? AND version=?',t,p,r.version-1);return {sequence:r.version,at,kind:'profile.version',data,changes:changeSet(prior?profile(prior).values:DEFAULT_PROFILE,data.values)}}
+  if(kind==='plans'){const data=planView(r),prior=one('SELECT * FROM investment_plan_version WHERE tenant_id=? AND principal_id=? AND version=?',t,p,r.version-1);return {sequence:r.version,at,kind:'investment.plan.version',data,changes:changeSet(planView(prior).values,data.values)}}
+  if(kind==='ledger')return {sequence:r.seq,at,kind:'ledger.event',data:JSON.parse(r.payload),correlation:r.correlation};
+  if(kind==='consents')return {sequence:r.seq,at,kind:'consent.event',data:{profileVersion:r.profile_version,purpose:r.purpose,granted:!!r.granted,noticeVersion:r.notice_version}};
+  if(kind==='decisions')return {sequence:r.seq,at,kind:'legacy.synthetic.decision',data:decisionPublic(r)};
+  if(kind==='audit')return {sequence:r.seq,at,kind:r.action,data:{outcome:r.outcome,target:r.target},correlation:r.correlation};
+  if(kind==='orders')return {sequence:r.seq,at,kind:'mock.order',data:orderPublic(r)};
+  if(kind==='billing')return {sequence:r.seq,at,kind:'mock.billing',data:{orderId:r.order_id,event:r.event_type}};
+  if(kind==='sessionEvents')return {sequence:r.seq,at:new Date(r.occurred_epoch*1000).toISOString(),kind:'session.'+r.event_type,data:{origin:r.origin,expiresAt:new Date(r.expires_epoch*1000).toISOString()}};
+  if(kind==='sessions')return {sequence:r.rowid,at:new Date(r.issued_at*1000).toISOString(),kind:'session.lifecycle',data:{issuedAt:new Date(r.issued_at*1000).toISOString(),expiresAt:new Date(r.expires_at*1000).toISOString(),status:r.status,revokedAt:r.revoked_before?new Date(r.revoked_before*1000).toISOString():null}};
+  throw Error('INVALID_DOSSIER');
+ }
  return Object.freeze({
   resolveIdentity,provisionSyntheticSession,revokeSyntheticSession,provisionSession:provisionSyntheticSession,revokeSession:revokeSyntheticSession,
+  getInvestmentPlan(ctx){return scoped(ctx,false,(t,p)=>planView(planCurrent(t,p)))},
+  appendInvestmentPlan(ctx,body,cid){
+   validateCorrelation(cid);
+   if(!exact(body,['expectedVersion','requestId','values'])||!Number.isSafeInteger(body.expectedVersion)||body.expectedVersion<0||!uuid(body.requestId)||!exact(body.values,planFields))invalid('INVALID_INVESTMENT_PLAN');
+   const values=Object.fromEntries(planFields.map(k=>[k,body.values[k]]));
+   for(const [k,v] of Object.entries(values)){const max=k==='maxDrawdownBP'?10000:k==='horizonMonths'?600:1e15;if(v!==null&&(!Number.isSafeInteger(v)||v<0||v>max))invalid('INVALID_INVESTMENT_PLAN')}
+   const payload=JSON.stringify(values),requestId=body.requestId.toLowerCase();
+   return scoped(ctx,true,(t,p)=>{
+    const prior=one('SELECT * FROM investment_plan_version WHERE tenant_id=? AND principal_id=? AND request_id=?',t,p,requestId);
+    if(prior){if(prior.version!==body.expectedVersion+1||prior.payload!==payload)conflict();return planView(prior)}
+    const version=(planCurrent(t,p)?.version??0)+1;if(version!==body.expectedVersion+1)conflict();
+    const pv=current(t,p)?.version??0;run('INSERT INTO investment_plan_version VALUES(?,?,?,?,?,?,?,?)',t,p,version,requestId,pv,payload,iso(),cid);return planView(planCurrent(t,p));
+   });
+  },
+  dossierSummary(ctx){return scoped(ctx,false,(t,p)=>({classification:'LOCAL_SYNTHETIC_PERSONAL',profile:profile(current(t,p)),plan:planView(planCurrent(t,p)),counts:Object.fromEntries(Object.entries(dossierTables).map(([k,[table]])=>[k,one('SELECT count(*) n FROM '+table+' WHERE tenant_id=? AND principal_id=?',t,p).n]))}))},
+  dossierPage(ctx,kind,opts){
+   if(!Object.hasOwn(dossierTables,kind))invalid('INVALID_DOSSIER_KIND');
+   const {before,limit}=safePage(opts),[table,key]=dossierTables[kind];
+   return scoped(ctx,false,(t,p)=>{const rows=kind==='sessions'?all('WITH owned AS (SELECT row_number() OVER (ORDER BY rowid) rowid,* FROM identity_session WHERE tenant_id=? AND principal_id=?) SELECT * FROM owned WHERE (? IS NULL OR rowid<?) ORDER BY rowid DESC LIMIT ?',t,p,before,before,limit+1):all('SELECT * FROM '+table+' WHERE tenant_id=? AND principal_id=? AND (? IS NULL OR '+key+'<?) ORDER BY '+key+' DESC LIMIT ?',t,p,before,before,limit+1);const items=rows.slice(0,limit);return {kind,items:items.map(r=>dossierProjection(kind,r,t,p)),nextBefore:rows.length>limit?items.at(-1)[key]:null}})
+  },
   getLedger(ctx,{sourceVersion='initial',before=null,limit=20}={}){
    safePage({before,limit});
    return scoped(ctx,false,(t,p)=>{

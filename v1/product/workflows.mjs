@@ -144,7 +144,12 @@ export function createWorkflowStore(path,{authorize,snapshot,clock=()=>new Date(
    db.exec('COMMIT;');return state;
   }catch(e){db.exec('ROLLBACK;');throw e}
  }
- return Object.freeze({get,apply,close(){if(!closed){closed=true;db.close()}}});
+ function history(ctx,{before=null,limit=20}={}){
+  const [t,p]=scope(ctx,false);check((before===null||bounded(before,1,MAX_EVENTS+1))&&bounded(limit,1,50),'INVALID_PAGE');
+  const rows=list.all(t,p).filter(r=>before===null||r.seq<before).reverse().slice(0,limit+1),items=rows.slice(0,limit).map(r=>({sequence:r.seq,at:r.created_at,kind:JSON.parse(r.payload).type,data:JSON.parse(r.payload),evidence:r.evidence===null?null:JSON.parse(r.evidence)}));
+  return {kind:'workflows',items,nextBefore:rows.length>limit?items.at(-1).sequence:null};
+ }
+ return Object.freeze({get,apply,history,close(){if(!closed){closed=true;db.close()}}});
 }
 // Evaluate only on demand from a trusted current snapshot. UNKNOWN is never treated as NO_MATCH.
 export function evaluateWorkflowAlerts(state,rows,sourceVersion){

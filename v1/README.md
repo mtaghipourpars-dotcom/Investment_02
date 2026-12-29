@@ -1,3 +1,9 @@
+# Investment_02 1.2.0-data.1 — Public Evidence & Personal Investment Dossier
+
+**Current entry:** new public-data center at /; enter the personal dossier to view recorded changes, create a versioned sample investment plan and page through each event family. The prior decision studio is reachable via its navigation; all portfolio data and trades are still synthetic. The data center contains retrieved annual World Bank values, not market prices. Operator refresh: from repository root run `node --use-env-proxy v1/data/market/refresh.mjs` with the same INVESTMENT_V1_DB value. This makes four allowlisted HTTPS reads, no user information sent, no live market feed. Offline runs use verified included data bytes. See [architecture, source evidence, limitations](../docs/data-and-investment-dossier.md).
+
+---
+
 # Investment_02 1.1.0-studio.1 — Investment Decision Studio
 
 **Current entry:** the new Persian RTL studio at /, legacy workspace at /legacy. After login select "ثبت دارایی نمونه" from the decision center to populate the empty fixture ledger (only when empty). Use market, research, risk, watchlist, journal and profile in a unified session. All actions are local synthetic only. See [current release architecture and evidence](../docs/product-studio-release.md) and [33-capability/customer journey bridge](../docs/product-experience-acceptance.md). The following recovery notes describe the retained baseline; legacy navigation instructions apply to /legacy.

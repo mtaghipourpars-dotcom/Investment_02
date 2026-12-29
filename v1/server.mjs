@@ -9,6 +9,7 @@ import {randomUUID} from 'node:crypto';
 import {buildDecision,parseDecisionRequest} from './product/decision.mjs';
 import {createWorkflowStore,evaluateWorkflowAlerts} from './product/workflows.mjs';
 import {researchRequest} from './research/http.mjs';
+import {createEvidenceStore,seedEvidence} from './data/market/evidence.mjs';
 import {createLocalData} from './data/local-data.mjs';
 import {createDevIdentity} from './identity/dev-identity.mjs';
 import {createHandler} from '../platform/app/handler.mjs';
@@ -33,7 +34,7 @@ async function bodyJson(r){
 const exact=(b,k)=>b&&typeof b==='object'&&!Array.isArray(b)&&Object.keys(b).length===k.length&&k.every(x=>Object.hasOwn(b,x));
 const ensure=(condition,code='INVALID_REQUEST')=>{if(!condition)throw new HttpError(400,code)};
 const rid=id=>typeof id==='string'&&UUID.test(id);
-const pages=['home','portfolio','market','research','risk','alerts','journal','profile','commercial','catalog','proof','operations'];
+const pages=['home','portfolio','market','research','risk','alerts','journal','profile','commercial','catalog','proof','operations','dossier','evidence'];
 // Client expectation is an accidental cross-tab write guard, never authority.
 function checkExpectedActor(request,actor){const p=request.headers.get('x-expected-principal'),t=request.headers.get('x-expected-tenant');if(p!==null||t!==null){if(p!==actor.principalId||t!==actor.tenantId)throw new HttpError(409,'SESSION_CHANGED')}}
 const groups=[['profiles','listProfiles'],['decisions','listDecisions'],['orders','listMockOrders'],['events','listAudit'],['consents','listConsent']];
@@ -55,6 +56,7 @@ export async function startV1({dbPath,port=0,enableLoadFixtures=false,maxInFligh
  if(typeof dbPath!=='string'||dbPath===':memory:'||!Number.isInteger(port)||port<0||port>65535||!Number.isInteger(maxInFlight)||maxInFlight<1||maxInFlight>2000)throw Error('INVALID_LOCAL_CONFIG');
  const dbFile=resolve(dbPath);await mkdir(dirname(dbFile),{recursive:true,mode:0o700});
  const data=createLocalData(dbFile);
+ let market;try{market=createEvidenceStore(dbFile+'.market.sqlite');seedEvidence(market)}catch(e){market?.close();data.close();throw e}
  function productDecision(actor,request={}){
   request=parseDecisionRequest(request);
   const ledger=data.getLedger(actor,{sourceVersion:request.sourceVersion});
@@ -64,7 +66,7 @@ export async function startV1({dbPath,port=0,enableLoadFixtures=false,maxInFligh
   const d=productDecision(actor,{sourceVersion,targetId:symbol});const row=d.market.rows.find(r=>r.id===symbol);if(!row)throw new HttpError(400,'INVALID_SYMBOL');
   return {classification:'SYNTHETIC',symbol,sourceVersion,asOf:d.source.asOf,status:d.source.status,returnBps:row.returnBP??null,drawdownBps:row.drawdownBP??null,navPremiumBps:row.premiumBP??null,priceIRR:row.priceIRR??null};
  }});
- function decisionWithAlerts(actor,request={}){const d=productDecision(actor,request);return {...d,alertEvaluations:evaluateWorkflowAlerts(workflow.get(actor),d.market.rows,d.source.version)}}
+ function decisionWithAlerts(actor,request={}){const d=productDecision(actor,request);return {...d,publicEvidence:{route:'/api/ops/market/evidence',classification:'ANNUAL_CONTEXT_ONLY',liveMarketQuotes:'UNAVAILABLE',notUsedInSyntheticCalculations:true},alertEvaluations:evaluateWorkflowAlerts(workflow.get(actor),d.market.rows,d.source.version)}}
  let origin,identity,inflight=0;
  const files=new Map();for(const [url,name] of assets) files.set(url,await readFile(resolve(root,'ui',name)));
  async function handle(request){
@@ -90,12 +92,21 @@ export async function startV1({dbPath,port=0,enableLoadFixtures=false,maxInFligh
    if(!path.startsWith('/api/ops/'))return response(404,{ok:false,code:'NOT_FOUND'},cid);
    const p=path.slice('/api/ops/'.length),write=method==='POST';if(!['GET','POST'].includes(method))return response(404,{ok:false,code:'NOT_FOUND'},cid);
    const verify=/^order\/([0-9a-f-]{36})\/verify$/i.exec(p);
-   const allowed=write?{profile:'profile:write',decision:'decision:write',activity:'profile:read',order:'billing:write','portfolio/ledger':'portfolio:write','research/scenario':'portfolio:read','product/decision':'portfolio:read','product/workflows':'portfolio:write'}:{me:'profile:read',history:'profile:read',portfolio:'portfolio:read','portfolio/ledger':'portfolio:read','research/funds':'portfolio:read','product/decision':'portfolio:read','product/workflows':'portfolio:read'};
+   const allowed=write?{profile:'profile:write',decision:'decision:write',activity:'profile:read',order:'billing:write','portfolio/ledger':'portfolio:write','research/scenario':'portfolio:read','product/decision':'portfolio:read','product/workflows':'portfolio:write','dossier/plan':'profile:write','market/real-return':'portfolio:read'}:{me:'profile:read',history:'profile:read',portfolio:'portfolio:read','portfolio/ledger':'portfolio:read','research/funds':'portfolio:read','product/decision':'portfolio:read','product/workflows':'portfolio:read','dossier':'profile:read','dossier/history':'profile:read','market/evidence':'portfolio:read'};
    const permission=write&&verify?'billing:write':Object.hasOwn(allowed,p)?allowed[p]:null;if(!permission)return response(404,{ok:false,code:'NOT_FOUND'},cid);
    const actor=await identity.authenticateRequest(request,{action:permission});checkExpectedActor(request,actor);
    if(!write){
     if(p==='me')return response(200,{ok:true,mode:'LOCAL_SYNTHETIC_DURABLE',identity:'local-fixture',profile:await data.getProfile(actor),options:OPTIONS},cid);
     if(p==='history')return response(200,{ok:true,...await history(data,actor,url)},cid);
+    if(p==='dossier'){ensure(!url.search);const d=data.dossierSummary(actor);return response(200,{ok:true,...d,counts:{...d.counts,workflows:workflow.get(actor).version},snapshotConsistency:'local synchronous read across separate stores'},cid)}
+    if(p==='dossier/history'){
+     const q=url.searchParams;ensure([...q.keys()].every(k=>['kind','before','limit'].includes(k)&&q.getAll(k).length===1),'INVALID_PAGE');
+     const kind=q.get('kind');ensure(kind,'INVALID_DOSSIER_KIND');
+     const number=(key,defaultValue)=>{if(!q.has(key))return defaultValue;const x=q.get(key);ensure(/^[1-9][0-9]*$/.test(x)&&Number.isSafeInteger(Number(x)),'INVALID_PAGE');return Number(x)};
+     const opts={before:number('before',null),limit:number('limit',20)};
+     return response(200,{ok:true,...(kind==='workflows'?workflow.history(actor,opts):data.dossierPage(actor,kind,opts))},cid)
+    }
+    if(p==='market/evidence'){const q=url.searchParams;ensure([...q.keys()].every(k=>k==='asOf'&&q.getAll(k).length===1),'INVALID_PAGE');return response(200,{ok:true,...market.overview(q.get('asOf')??undefined)},cid)}
     if(p==='product/decision'){ensure(!url.search);return response(200,{ok:true,...decisionWithAlerts(actor)},cid)}
     if(p==='product/workflows'){ensure(!url.search);return response(200,{ok:true,...workflow.get(actor)},cid)}
     if(p==='research/funds')return response(200,{ok:true,...researchRequest('GET',url)},cid);
@@ -109,6 +120,8 @@ export async function startV1({dbPath,port=0,enableLoadFixtures=false,maxInFligh
     if(p==='portfolio')return response(200,{ok:true,classification:'SYNTHETIC',scope:'own-demo',valueIRR:12500000000,accounts:[{id:'A',valueIRR:7500000000},{id:'B',valueIRR:5000000000}]},cid);
    }
    const b=await bodyJson(request);
+   if(p==='dossier/plan'){ensure(!url.search);return response(200,{ok:true,plan:data.appendInvestmentPlan(actor,b,cid)},cid)}
+   if(p==='market/real-return'){ensure(!url.search&&exact(b,['year','nominalReturnBP']));return response(200,{ok:true,...market.purchasingPower(b)},cid)}
    if(p==='product/decision'){ensure(!url.search);return response(200,{ok:true,...decisionWithAlerts(actor,b)},cid)}
    if(p==='product/workflows'){ensure(!url.search);return response(200,{ok:true,...workflow.apply(actor,b)},cid)}
    if(p==='research/scenario')return response(200,{ok:true,...researchRequest('POST',url,b)},cid);
@@ -142,9 +155,9 @@ export async function startV1({dbPath,port=0,enableLoadFixtures=false,maxInFligh
   finally{inflight--}
  });
  try{await new Promise((ok,fail)=>{server.once('error',fail);server.listen({port,host:'127.0.0.1',backlog:2048},ok)});origin='http://127.0.0.1:'+server.address().port;identity=createDevIdentity({data,publicOrigin:origin,enableLoadFixtures})}
- catch(e){server.closeAllConnections();server.close();workflow.close();data.close();throw e}
+ catch(e){server.closeAllConnections();server.close();workflow.close();market.close();data.close();throw e}
  let closed=false;
- return {origin,async close(){if(closed)return;closed=true;server.closeAllConnections();await new Promise(ok=>server.close(ok));try{await identity.close()}finally{workflow.close();data.close()}}};
+ return {origin,async close(){if(closed)return;closed=true;server.closeAllConnections();await new Promise(ok=>server.close(ok));try{await identity.close()}finally{workflow.close();market.close();data.close()}}};
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
  const port=Number(process.env.INVESTMENT_V1_PORT||8787),dbPath=process.env.INVESTMENT_V1_DB||resolve(root,'.local','investment-v1.sqlite');

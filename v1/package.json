@@ -1,6 +1,6 @@
 {
   "name": "investment-02-v1-local-reference",
-  "version": "1.1.0-studio.1",
+  "version": "1.2.0-data.1",
   "private": true,
   "description": "Local synthetic functional development build; never publicly deploy.",
   "type": "module",
@@ -9,6 +9,7 @@
   },
   "scripts": {
     "start": "node server.mjs",
-    "test": "node qa/run-release.mjs"
+    "test": "node qa/run-release.mjs",
+    "data:refresh": "node --use-env-proxy data/market/refresh.mjs"
   }
 }

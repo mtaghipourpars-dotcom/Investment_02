@@ -70,7 +70,7 @@ test('Product studio: independent end-to-end synthetic customer journey and isol
   assert.equal(ok(await get(b,workflow)).version,0);assert.equal(ok(await get(ob,workflow)).version,0);
   assert.deepEqual(ok(await get(a,workflow)),finalState);
  });
- await t.test('actual served studio JavaScript renders all ten sections against real authenticated HTTP payloads (minimal DOM shim, not browser)',async()=>{
+ await t.test('actual served studio JavaScript renders all twelve sections against real authenticated HTTP payloads (minimal DOM shim, not browser)',async()=>{
   const nodes=new Map();const element=()=>({hidden:false,innerHTML:'',textContent:'',classList:{add(){},remove(){},toggle(){}},addEventListener(){},replaceChildren(){this.innerHTML=''},querySelectorAll(){return []}});
   const document={getElementById(id){if(!nodes.has(id))nodes.set(id,element());return nodes.get(id)},querySelector(){return element()},addEventListener(){}};
   const context=vm.createContext({document,Intl,Date,JSON,console,URL,crypto:{randomUUID},setTimeout,clearTimeout,localStorage:{setItem(){}},location:{reload(){}},fetch:(path,opt={})=>fetch(origin+path,{...opt,headers:{...opt.headers,Cookie:a,...(opt.method==='POST'?{Origin:origin}:{})}})});
@@ -78,7 +78,7 @@ test('Product studio: independent end-to-end synthetic customer journey and isol
   vm.runInContext((await get(a,'/catalog.js')).data,context);
   await vm.runInContext((await get(a,'/studio.js')).data,context);
   assert.equal(document.getElementById('gate').hidden,true);assert.equal(document.getElementById('workspace').hidden,false);
-  const sections=[['home','از شواهد بازار تا تصمیم شخصی'],['portfolio','پرتفوی و دفتر دارایی'],['market','نبض بازار'],['research','آزمایشگاه فرصت'],['risk','ریسک و سناریو'],['monitor','دیده‌بان و پایش'],['journal','دفتر تصمیم'],['profile','پروفایل سرمایه‌گذار'],['commercial','اشتراک و خدمات'],['proof','پوشش محصول']];
+  const sections=[['evidence','مرکز داده معتبر'],['dossier','پرونده سرمایه‌گذاری من'],['home','از شواهد بازار تا تصمیم شخصی'],['portfolio','پرتفوی و دفتر دارایی'],['market','نبض بازار'],['research','آزمایشگاه فرصت'],['risk','ریسک و سناریو'],['monitor','دیده‌بان و پایش'],['journal','دفتر تصمیم'],['profile','پروفایل سرمایه‌گذار'],['commercial','اشتراک و خدمات'],['proof','پوشش محصول']];
   for(const [section,title] of sections){vm.runInContext(`go(${JSON.stringify(section)})`,context);assert.ok(document.getElementById('content').innerHTML.includes(title),`failed render: ${section}`);}
   assert.equal((document.getElementById('content').innerHTML.match(/<tr>/g)||[]).length,34,'capability catalog displays all 33 IDs + header');
  });

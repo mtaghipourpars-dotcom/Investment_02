@@ -72,7 +72,7 @@ test('schema v1 migration preserves old profile and scope, journal survives rest
   assert.equal(d.getLedger({...viewer,issuedAt}).version,0);
   assert.throws(()=>d.appendLedger({...viewer,issuedAt},request(0,'deposit','A',{amountIRR:100}),randomUUID()),check(403));
   d.close();d=null;db=new DatabaseSync(dbPath);
-  assert.equal(db.prepare('PRAGMA user_version').get().user_version,2);
+  assert.equal(db.prepare('PRAGMA user_version').get().user_version,3);
   assert.equal(db.prepare('SELECT count(*) n FROM portfolio_event').get().n,1);
   assert.throws(()=>db.exec('DELETE FROM portfolio_event'),/immutable portfolio_event/);
   assert.throws(()=>db.exec("UPDATE portfolio_event SET payload='{}'"),/immutable portfolio_event/);
