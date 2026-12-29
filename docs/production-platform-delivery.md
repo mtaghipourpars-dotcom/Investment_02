@@ -35,3 +35,6 @@ Owner: product vision, non-negotiable 1000-user and security gates, pricing/lega
 - JWT access-token profile: https://www.rfc-editor.org/rfc/rfc9068.html
 - OIDC Core and login contract: https://openid.net/specs/openid-connect-core-1_0.html
 - Prior NFR and previous security design remain authoritative product constraints; new code is a candidate and evidence-limited.
+
+## V1 first runnable candidate — 2026-12-29
+[V1.0.0-rc.1 local runbook](../v1/README.md) and [release register](v1-release-register.md) extend the prior platform slice using real file-backed SQLite, local-only synthetic identity, integrated 33-route workspace, durable profile/consent/decision/audit/mock billing. 93 Node tests + 30 scoped UI/commercial assertions pass; four 1000-user local loads yield full integrity and zero errors, paced provisional latency pass, burst latency FAIL. Actual PostgreSQL/IdP/provider/browser runtime/full production acceptance remain open. V4 hosted demo unchanged.

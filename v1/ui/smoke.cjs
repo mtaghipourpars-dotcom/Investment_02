@@ -1,0 +1,23 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const els=new Map(),el=id=>{if(!els.has(id))els.set(id,{innerHTML:'',textContent:'',open:false,className:'',classList:{add(){},remove(){}},showModal(){this.open=true},close(){this.open=false}});return els.get(id)};
+const ctx=vm.createContext({window:{addEventListener(){}},document:{getElementById:el,body:{classList:{remove(){}}},querySelectorAll(){return[]}},requestAnimationFrame(){},setTimeout(){},clearTimeout(){},Intl,console});ctx.window.scrollTo=()=>{};
+vm.runInContext(fs.readFileSync(__dirname+'/catalog.js','utf8')+'\nconst {CAPABILITIES,REFERENCE}=window;',ctx);
+vm.runInContext(fs.readFileSync(__dirname+'/commercial.js','utf8'),ctx);
+vm.runInContext(fs.readFileSync(__dirname+'/ops.js','utf8'),ctx);
+vm.runInContext(fs.readFileSync(__dirname+'/app.js','utf8'),ctx);
+const check=(expr,msg)=>assert.ok(vm.runInContext(expr,ctx),msg);
+check('CAPABILITIES.length===33 && new Set(CAPABILITIES.map(c=>c.id)).size===33 && CAPABILITIES.reduce((n,c)=>n+c.deps.length,0)===125','canonical catalogue');
+check('CAPABILITIES.every(c=>where[c.id] && P.some(p=>p[0]===where[c.id]))','all 33 mapped to valid destinations');
+check('P.every(p=>{s.page=p[0];render();return $("view").innerHTML.includes("<h1>")})','11 views render');
+check('s=initial();total()===1250 && exposure()===18','all accounts');
+check('s.scope="A";total()===750 && Math.abs(exposure()-26.666666666666668)<1e-8','account A');
+check('s.scope="B";total()===500 && exposure()===5','account B');
+check('s.scope="all";s.revision=true;exposure()===16.5','revision');
+check('s.stale=true;exposure()===null','stale abstention');
+check('s=initial();s.rules=[{id:"F1",t:107,hit:false}];trigger();s.rules[0].hit===true','threshold crossing');
+check('trigger();s.rules.length===1 && s.rules[0].hit','duplicate suppression');
+check('s=initial();s.stale=true;s.rules=[{id:"F1",t:107,hit:false}];trigger();!s.rules[0].hit','stale prevents alert');
+check('s=initial();s.halt=true;s.rules=[{id:"F1",t:107,hit:false}];trigger();!s.rules[0].hit','halt prevents alert');
+check('s=initial();s.scenario=60;total()===1250 && exposure()===18','scenario isolates portfolio');
+console.log('PASS: 13 scoped UI model assertions; not product acceptance');
+

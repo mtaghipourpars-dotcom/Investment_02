@@ -1,0 +1,121 @@
+{
+  "scope": "LOCAL_SYNTHETIC_HTTP_SQLITE_ONLY",
+  "requestedUsers": 1000,
+  "utc": "2026-12-29T10:01:49.793Z",
+  "node": "v24.24.0",
+  "mode": "staggered login and all-user GET prewarm then synchronized active user journey burst; same-process client/server; no think time; not deployment capacity",
+  "login": {
+    "attempted": 1000,
+    "succeeded": 1000,
+    "failed": 0,
+    "ms": 1410.26
+  },
+  "workload": {
+    "authenticatedUniquePrincipals": 1000,
+    "uniqueTenants": 1000,
+    "peakActiveJourneys": 1000,
+    "peakOutstandingHTTP": 1000,
+    "completed": 1000,
+    "journeyErrors": 0,
+    "expectedCalls": 6200,
+    "measuredCalls": 6200,
+    "durationMs": 5388.8,
+    "requestsPerSec": 1150.54,
+    "statusCounts": {
+      "200": 6200
+    },
+    "httpErrors": 0,
+    "failureKinds": {}
+  },
+  "metrics": {
+    "p50Ms": 8.58,
+    "p95Ms": 3180.22,
+    "p99Ms": 4142.78,
+    "maxMs": 4335.99,
+    "peakCombinedProcessRssBytes": 357965824,
+    "perRoute": {
+      "GET /v1/me": {
+        "count": 1000,
+        "p95Ms": 851.96,
+        "p99Ms": 863.01
+      },
+      "GET /v1/profile": {
+        "count": 1000,
+        "p95Ms": 4179.81,
+        "p99Ms": 4304.55
+      },
+      "POST /v1/profile": {
+        "count": 1000,
+        "p95Ms": 15.9,
+        "p99Ms": 30.03
+      },
+      "POST /api/ops/decision": {
+        "count": 1000,
+        "p95Ms": 15.93,
+        "p99Ms": 22.3
+      },
+      "GET /api/ops/portfolio": {
+        "count": 1000,
+        "p95Ms": 15.26,
+        "p99Ms": 21.46
+      },
+      "GET /v1/profile/history": {
+        "count": 1000,
+        "p95Ms": 15.18,
+        "p99Ms": 22.33
+      },
+      "POST /api/ops/order": {
+        "count": 100,
+        "p95Ms": 11.71,
+        "p99Ms": 19.6
+      },
+      "POST /api/ops/order/:id/verify": {
+        "count": 100,
+        "p95Ms": 11.5,
+        "p99Ms": 20.21
+      }
+    }
+  },
+  "integrity": {
+    "actual": {
+      "profiles": 1000,
+      "consents": 2000,
+      "decisions": 1000,
+      "audit": 4200,
+      "orders": 100,
+      "billingEvents": 200,
+      "verifiedOrders": 100,
+      "distinctProfileOwners": 1000,
+      "foreignKeyViolations": 0,
+      "sqliteIntegrity": "ok"
+    },
+    "expected": {
+      "profiles": 1000,
+      "consents": 2000,
+      "decisions": 1000,
+      "audit": 4200,
+      "orders": 100,
+      "billingEvents": 200,
+      "verifiedOrders": 100,
+      "distinctProfileOwners": 1000,
+      "foreignKeyViolations": 0,
+      "sqliteIntegrity": "ok"
+    },
+    "pass": true
+  },
+  "productionAcceptance": "BLOCKED",
+  "warmup": {
+    "calls": 1000,
+    "failures": 0,
+    "elapsedMs": 913.91,
+    "p95Ms": 795.9,
+    "p99Ms": 832.59,
+    "includedInMeasuredJourney": false
+  },
+  "localProvisionalGate": "FAIL_OR_REDUCED_SCOPE",
+  "limitations": [
+    "No external IdP, WAN, TLS edge, production PostgreSQL, distributed topology, sustained think-time/soak, market ingestion, background agents, recovery or production resource-headroom evidence.",
+    "Peak RSS includes both generator and server; not separate infrastructure headroom.",
+    "Integrity reconciles durable synthetic counts and per-journey readbacks; no real charge or financial transaction."
+  ]
+}
