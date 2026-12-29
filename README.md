@@ -11,6 +11,7 @@ This repository is the canonical home for all product-specific decisions, requir
 The separate Company repository is for company-wide governance, cross-product decisions and collaboration rules. The previous Investment repository is a historical/technical reference and initial code-review baseline; it is not the active product source of truth unless a specific migration is approved and documented here.
 
 ## Start here
+- [Production Data & Identity Platform — Increment 1](platform/README.md) · [team, backlog and evidence gates](docs/production-platform-delivery.md) — 50 local checks pass; PostgreSQL runtime and production acceptance BLOCKED; V4 unchanged.
 - [Operational readiness increment — capacity, profile, audit, payments, security](docs/operational-readiness.md) — implementation and evidence gates; production not accepted.
 - [Monetization model and unit economics — candidate](docs/monetization-model.md) · [Interactive plans and subscription demo](https://sarang-investment02-workspace-v4.partedheron16.chatgpt.site) — synthetic, no billing.
 - [Integrated visual demo V4](https://sarang-investment02-workspace-v4.partedheron16.chatgpt.site) · [source and verification](prototype-v4/README.md) — 33 capability routes, synthetic shared session state; V3 preserved.

@@ -1,0 +1,45 @@
+# CANDIDATE ONLY — not automatically active; copy into .github/workflows only after review.
+# Pin verified action and image digests, approve runner/network policies before enabling.
+name: Production data and identity synthetic acceptance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  disposable-postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: qa_migrator
+          POSTGRES_PASSWORD: qa-fixture-not-a-production-credential
+          POSTGRES_DB: investment_qa_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U qa_migrator -d investment_qa_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install PostgreSQL client only if absent
+        run: |
+          if ! command -v psql >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends postgresql-client
+          fi
+      - name: Local contracts and real disposable database assertions
+        env:
+          QA_DISPOSABLE_CLUSTER: 'YES'
+          PGDATABASE: investment_qa_ci
+          PGHOST: '127.0.0.1'
+          PGPORT: '5432'
+          PGUSER: qa_migrator
+          PGPASSWORD: qa-fixture-not-a-production-credential
+        run: bash platform/qa/run-acceptance.sh postgres
