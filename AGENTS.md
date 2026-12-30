@@ -8,3 +8,6 @@ Use the approved six-state matrix and fixture pack (`task03/qa/six-state-fixture
 
 ## Customer-first browser slice
 New runtime consumers go through the public four-question facade, not canonical/QA internals. Keep one data/valuation policy. Browser slice uses localhost, synthetic fixtures only, no analytics or actual personal portfolio. Separate automated suites/cases from real participant evidence; 5–8 formative tests do not replace G06's 10-person gate. Market session config must be documented data per market and version, never infer an official calendar from a fixture. No Wave 2 expansion before customer/rights/data/security gates; see docs/task03-browser-slice.md.
+
+## Acceptance-only freeze
+Owner decision after browser slice: freeze all new features and Wave 2. Work only on actual browser, human target-user evidence, seven-day independent-source monitoring/history/calendar, and legal/security clearance. No real personal data. Do not relax G06/G04 or count planned/skipped tests as passes. Read docs/task03-gate-closure.md.

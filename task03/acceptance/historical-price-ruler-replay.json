@@ -1,0 +1,264 @@
+{
+  "mode": "RETROSPECTIVE_PRICE_PERCENTILE_RESEARCH_NOT_RUNTIME",
+  "policy": "same quartile function from facade; minimum 72 of prior 90 calendar days (conservative; not authoritative market calendar); no current day in threshold",
+  "attribution": [
+    "AlanChand https://alanchand.com/ CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "NerkhAra https://nerkhara.com/"
+  ],
+  "limits": "daily archive editions not original known-at, no official session calendar or proof of independent sources, no synthetic reclassification, not acceptance of runtime historical_ruler or intrinsic premium thermometer",
+  "markets": {
+    "gold": {
+      "alanchand": {
+        "sha256": "f20d837c52fd9f03e7c35f5edf737ca008d24f85acd8437f725e727d0e2a7054",
+        "rows": 5375,
+        "first": "2008-01-23",
+        "last": "2026-12-29",
+        "notes": {
+          "calculated": 484
+        }
+      },
+      "windows": {
+        "evaluation_184_days": {
+          "alanchand": {
+            "days": 184,
+            "observed_days": 184,
+            "missing_days": 0,
+            "longest_missing_run": 0,
+            "categories": {
+              "LOWER": 17,
+              "MIDDLE": 79,
+              "UPPER": 88
+            },
+            "jumps_ge_10pct": [],
+            "factor_10_candidates": []
+          },
+          "nerkhara": {
+            "days": 184,
+            "observed_days": 184,
+            "missing_days": 0,
+            "longest_missing_run": 0,
+            "categories": {
+              "LOWER": 15,
+              "MIDDLE": 76,
+              "UPPER": 93
+            },
+            "jumps_ge_10pct": [],
+            "factor_10_candidates": []
+          },
+          "comparable_days": 184,
+          "category_agreement": 173,
+          "category_disagreement": 11,
+          "unknown_either": 0
+        },
+        "nowruz_window": {
+          "alanchand": {
+            "days": 22,
+            "observed_days": 10,
+            "missing_days": 12,
+            "longest_missing_run": 9,
+            "categories": {
+              "UNKNOWN": 22
+            },
+            "jumps_ge_10pct": [],
+            "factor_10_candidates": []
+          },
+          "nerkhara": {
+            "days": 22,
+            "observed_days": 22,
+            "missing_days": 0,
+            "longest_missing_run": 0,
+            "categories": {
+              "MIDDLE": 22
+            },
+            "jumps_ge_10pct": [],
+            "factor_10_candidates": []
+          },
+          "comparable_days": 0,
+          "category_agreement": 0,
+          "category_disagreement": 0,
+          "unknown_either": 22
+        }
+      },
+      "nerkhara_receipt": {
+        "url": "https://nerkhara.com/api/v1/history/gold-18k.csv",
+        "started_at": "2026-12-30T18:54:52.000134+00:00",
+        "received_at": "2026-12-30T18:54:57.080322+00:00",
+        "http_status": 200,
+        "content_type": "text/csv; charset=utf-8",
+        "http_date": "Wed, 30 Dec 2026 18:54:56 GMT",
+        "etag": "\"6b355303-13128\"",
+        "bytes": 78120,
+        "sha256": "71d41e79d60c96265318bc4cb9b1e65e1dbebfb9929bf571a08dd11f1f5d8d3c"
+      },
+      "nerkhara_rows": 3746
+    },
+    "coin": {
+      "alanchand": {
+        "sha256": "affbb7086585c5f2d201c67c28ad806d88c3e275e307f1cc1a6648e7d9c3c0ba",
+        "rows": 5663,
+        "first": "2008-01-23",
+        "last": "2026-12-29",
+        "notes": {
+          "calculated": 59
+        }
+      },
+      "windows": {
+        "evaluation_184_days": {
+          "alanchand": {
+            "days": 184,
+            "observed_days": 184,
+            "missing_days": 0,
+            "longest_missing_run": 0,
+            "categories": {
+              "LOWER": 17,
+              "MIDDLE": 81,
+              "UPPER": 86
+            },
+            "jumps_ge_10pct": [],
+            "factor_10_candidates": []
+          },
+          "nerkhara": {
+            "days": 184,
+            "observed_days": 184,
+            "missing_days": 0,
+            "longest_missing_run": 0,
+            "categories": {
+              "LOWER": 15,
+              "MIDDLE": 81,
+              "UPPER": 88
+            },
+            "jumps_ge_10pct": [],
+            "factor_10_candidates": []
+          },
+          "comparable_days": 184,
+          "category_agreement": 174,
+          "category_disagreement": 10,
+          "unknown_either": 0
+        },
+        "nowruz_window": {
+          "alanchand": {
+            "days": 22,
+            "observed_days": 6,
+            "missing_days": 16,
+            "longest_missing_run": 16,
+            "categories": {
+              "UNKNOWN": 22
+            },
+            "jumps_ge_10pct": [],
+            "factor_10_candidates": []
+          },
+          "nerkhara": {
+            "days": 22,
+            "observed_days": 22,
+            "missing_days": 0,
+            "longest_missing_run": 0,
+            "categories": {
+              "MIDDLE": 22
+            },
+            "jumps_ge_10pct": [],
+            "factor_10_candidates": []
+          },
+          "comparable_days": 0,
+          "category_agreement": 0,
+          "category_disagreement": 0,
+          "unknown_either": 22
+        }
+      },
+      "nerkhara_receipt": {
+        "url": "https://nerkhara.com/api/v1/history/coin-emami.csv",
+        "started_at": "2026-12-30T18:54:57.472149+00:00",
+        "received_at": "2026-12-30T18:55:00.879285+00:00",
+        "http_status": 200,
+        "content_type": "text/csv; charset=utf-8",
+        "http_date": "Wed, 30 Dec 2026 18:55:00 GMT",
+        "etag": "\"6b355303-13ee3\"",
+        "bytes": 81635,
+        "sha256": "2dd096920abf750c2a2c8f041f5c02c2a032dd0a8ae6722cf3fb0d8ab7087c86"
+      },
+      "nerkhara_rows": 3752
+    },
+    "usd": {
+      "alanchand": {
+        "sha256": "bda827b71519a9b869d173a8412e6104ef9b637804196c0f9a09232ccb1d2dd0",
+        "rows": 5887,
+        "first": "2008-01-23",
+        "last": "2026-12-29",
+        "notes": {}
+      },
+      "windows": {
+        "evaluation_184_days": {
+          "alanchand": {
+            "days": 184,
+            "observed_days": 184,
+            "missing_days": 0,
+            "longest_missing_run": 0,
+            "categories": {
+              "MIDDLE": 32,
+              "UPPER": 152
+            },
+            "jumps_ge_10pct": [],
+            "factor_10_candidates": []
+          },
+          "nerkhara": {
+            "days": 184,
+            "observed_days": 184,
+            "missing_days": 0,
+            "longest_missing_run": 0,
+            "categories": {
+              "MIDDLE": 24,
+              "UPPER": 160
+            },
+            "jumps_ge_10pct": [],
+            "factor_10_candidates": []
+          },
+          "comparable_days": 184,
+          "category_agreement": 168,
+          "category_disagreement": 16,
+          "unknown_either": 0
+        },
+        "nowruz_window": {
+          "alanchand": {
+            "days": 22,
+            "observed_days": 22,
+            "missing_days": 0,
+            "longest_missing_run": 0,
+            "categories": {
+              "MIDDLE": 21,
+              "UPPER": 1
+            },
+            "jumps_ge_10pct": [],
+            "factor_10_candidates": []
+          },
+          "nerkhara": {
+            "days": 22,
+            "observed_days": 22,
+            "missing_days": 0,
+            "longest_missing_run": 0,
+            "categories": {
+              "UPPER": 1,
+              "MIDDLE": 21
+            },
+            "jumps_ge_10pct": [],
+            "factor_10_candidates": []
+          },
+          "comparable_days": 22,
+          "category_agreement": 20,
+          "category_disagreement": 2,
+          "unknown_either": 0
+        }
+      },
+      "nerkhara_receipt": {
+        "url": "https://nerkhara.com/api/v1/history/usd.csv",
+        "started_at": "2026-12-30T18:55:01.329146+00:00",
+        "received_at": "2026-12-30T18:55:04.433194+00:00",
+        "http_status": 200,
+        "content_type": "text/csv; charset=utf-8",
+        "http_date": "Wed, 30 Dec 2026 18:55:04 GMT",
+        "etag": "\"6b355303-11e55\"",
+        "bytes": 73301,
+        "sha256": "317fb60ea0dc78e4086ca6ef2d7314dafb6da627eed73510b0660f6b3092825d"
+      },
+      "nerkhara_rows": 3747
+    }
+  }
+}

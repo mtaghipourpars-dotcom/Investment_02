@@ -22,3 +22,13 @@ python -m unittest -v test_browser_vault  # optional Playwright + Chromium
 | Chromium Playwright integration | 1 unittest class | 8 defined case methods | 0 executed; setup skipped (browser executable missing) |
 
 Actual browser test suite exercises persistent profile process relaunch; two tabs starting concurrent CAS and exactly one winner; changed nonce for two writes + two exports; ciphertext-only persistence, storage APIs, and rejected non-synthetic fields; backup import in clean isolated browser context with locked/unlocked sessions; wrong passphrase/tamper/truncation/future version rejected without mutation; persistence request and simulated erasure detected active-session; deletion tombstone against stale tab; actual browser CSP block of inline script and no external network. The eight case methods are automated test definitions, **not passed results**. The Linux chromium wrapper exists but executable `/usr/lib/chromium/chromium` does not. In the previous execution environment, the official Playwright install chromium attempt yielded HTTP 403 (Site Unavailable) from the distribution CDN; no repeat download attempted. No external publication. Set `CHROMIUM_PATH` to an installed supported Chromium executable, or install Playwright's browser normally, and rerun. Actual browser locale/device performance, multi-tab and recovery acceptance remain open. No real user acceptance, no closure of G09 or permission to enter sensitive data.
+
+## Acceptance-only addendum
+Two more Chromium cases defined: disposal of an ephemeral browser context, and same passphrase in separate contexts with distinct random creation salts and nonce. These are browser-context separation, not real profile isolation in the same origin. Total vault 10 + UI 5 = 15 planned, 0 executed in this environment. Launcher HTTP test and browser source tests are not substitutes. From task03 on Windows with Python and locally installed Chrome/Edge:
+```cmd
+py -3 -m pip install -r requirements-test.txt playwright
+set "CHROMIUM_PATH=C:\Program Files\Google\Chrome\Application\chrome.exe"
+py -3 -m unittest -v test_browser_vault test_customer_ui
+py -3 -m unittest -v test_release_boundary test_web_server
+```
+Use the actual executable path if different. No launch skips accepted; run manual actual mobile, private-window cleanup and fresh-profile file restore as specified in the [gate record](../../docs/task03-gate-closure.md). No customer data.

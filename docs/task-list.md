@@ -61,3 +61,6 @@ Canonical v1 contract + adapter port, both-wave fixture validation, exact IRR an
 Read [browser slice](task03-browser-slice.md). Broad Wave 2 remains gated; no public/real private data and no calendar plan. T04 target unchanged.
 
 Internal verification on rebuilt tree: 156 Task03 Python + 85 Task02 Python + 5 Node transaction-model cases PASS, 12 older Node groups PASS separately; 13 actual browser cases NOT EXECUTED and 0 real users. Independent targeted 87 Python and 5 Node model pass (included, not duplicated). See [evidence](../task03/browser-slice-evidence.json). Wave 2 NO-GO.
+
+## Task03 — freeze feature work; acceptance-only
+See [critical-path evidence](task03-gate-closure.md). Four gates remain OPEN: browser 0/15 (three new launcher tests PASS, five HTTP and five UI source checks re-run PASS), human 0, G04/G05/G07 data research (6/7 current quotes and 37/552 retrospective category disagreements), G08/G09 legal/security (draft not sent, fixture-only). Wave 2 HOLD; no new feature packages.

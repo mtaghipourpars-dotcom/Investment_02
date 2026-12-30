@@ -49,3 +49,10 @@ See [scope, controls and gates](../docs/task03-browser-slice.md).
 Windows: open `START_WINDOWS.cmd` with Python 3.12 installed, then visit the printed loopback address in your own browser. If `ZoneInfoNotFoundError: Asia/Tehran` occurs, install the standard Python `tzdata` package first (`py -3 -m pip install tzdata`). No npm build or private account is required. Stop the local server with Ctrl+C. Browser acceptance tests additionally require Playwright and a working Chromium executable; see `vault/browser-verification.md`.
 
 Current evidence: 156 Python individual checks and 85 Task02 regression checks passed; 5 Node transaction-model cases passed; three older Node scripts report 12 passing groups separately. Actual 13 browser cases were not executed (missing Chromium); customer testing not executed. [Machine-readable evidence](browser-slice-evidence.json). No G04–G09 or Wave 2 gate waiver.
+
+Acceptance-only update: read [critical path](../docs/task03-gate-closure.md). The launcher passes 3 additional actual loopback/HTTP tests. Actual browser 15 defined, zero executed. Research harness is separate from runtime; use new unique output paths:
+```sh
+python acceptance/research_gate.py capture acceptance/new-capture.json
+python acceptance/research_gate.py replay acceptance/new-replay.json
+```
+Actual archive results are non-production retrospective evidence. No Wave 2/new feature coding.

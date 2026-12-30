@@ -1,0 +1,20 @@
+test_alternative_origin_and_wrong_port_rejected (test_release_boundary.ReleaseBoundary.test_alternative_origin_and_wrong_port_rejected) ... ok
+test_every_production_slice_route_mime_and_security (test_release_boundary.ReleaseBoundary.test_every_production_slice_route_mime_and_security) ... ok
+test_fixed_loopback_default_and_collision (test_release_boundary.ReleaseBoundary.test_fixed_loopback_default_and_collision) ... ok
+test_headers (test_web_server.LoopbackBoundary.test_headers) ... ok
+test_host_origin (test_web_server.LoopbackBoundary.test_host_origin) ... ok
+test_private_paths (test_web_server.LoopbackBoundary.test_private_paths) ... ok
+test_shape_limit (test_web_server.LoopbackBoundary.test_shape_limit) ... ok
+test_summary_sample (test_web_server.LoopbackBoundary.test_summary_sample) ... ok
+setUpClass (test_browser_vault.BrowserVaultTests) ... skipped 'Chromium launch failed; 10 real-browser cases NOT EXECUTED: BrowserType.launch: Target page, context or browser has been closed'
+setUpClass (test_customer_ui.CustomerBrowserTests) ... skipped 'BLOCKED: Chromium binary unavailable; five planned cases not executed'
+test_dom_references_unique (test_customer_ui.UiSourceTests.test_dom_references_unique) ... ok
+test_local_style_script_and_safe_dom (test_customer_ui.UiSourceTests.test_local_style_script_and_safe_dom) ... ok
+test_module_syntax (test_customer_ui.UiSourceTests.test_module_syntax) ... ok
+test_mutation_observed_revision_not_latest (test_customer_ui.UiSourceTests.test_mutation_observed_revision_not_latest) ... ok
+test_six_fixture_states_nine_entry_options (test_customer_ui.UiSourceTests.test_six_fixture_states_nine_entry_options) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.340s
+
+OK (skipped=2)

@@ -30,7 +30,7 @@ class BrowserVaultTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         if sync_playwright is None:
-            raise unittest.SkipTest("Playwright unavailable; 8 real-browser cases not executed")
+            raise unittest.SkipTest("Playwright unavailable; 10 real-browser cases not executed")
         cls.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
         cls.url = f"http://127.0.0.1:{cls.server.server_port}/vault/browser-test.html"
@@ -42,7 +42,7 @@ class BrowserVaultTests(unittest.TestCase):
             cls.browser = cls.pw.chromium.launch(**cls.launch)
         except PlaywrightError as exc:
             cls.pw.stop(); cls.server.shutdown(); cls.server.server_close()
-            raise unittest.SkipTest(f"Chromium launch failed; 8 real-browser cases NOT EXECUTED: {str(exc).splitlines()[0]}") from exc
+            raise unittest.SkipTest(f"Chromium launch failed; 10 real-browser cases NOT EXECUTED: {str(exc).splitlines()[0]}") from exc
     @classmethod
     def tearDownClass(cls):
         cls.browser.close(); cls.pw.stop(); cls.server.shutdown(); cls.server.server_close()
@@ -155,6 +155,37 @@ class BrowserVaultTests(unittest.TestCase):
         self.assertEqual(self.write("fixture-stale",1,second)["code"],"Locked")
         self.assertTrue(self.unlock(second,OTHER)["ok"]); self.assertIsNone(self.read(second)["value"]["snapshot"])
         self.assertEqual(self.write("fixture-new",2,second)["value"],3)
+    def test_ephemeral_context_close_discards_fixture(self):
+        ephemeral=self.browser.new_context()
+        try:
+            first=self.open(ephemeral)
+            self.assertTrue(self.unlock(first)["ok"])
+            self.assertEqual(self.write(page=first)["value"],1)
+        finally: ephemeral.close()
+        fresh=self.browser.new_context()
+        try:
+            p=self.open(fresh)
+            status=p.evaluate("()=>vault.status()")
+            self.assertTrue(status["ok"])
+            self.assertFalse(status["value"]["hasData"])
+            self.assertEqual(status["value"]["revision"],0)
+        finally: fresh.close()
+
+    def test_isolated_contexts_same_passphrase_distinct_salts(self):
+        self.seed()
+        first=json.loads(bytes(self.exported()["bytes"]))
+        other=self.browser.new_context()
+        try:
+            p=self.open(other)
+            self.assertTrue(self.unlock(p)["ok"])
+            self.assertEqual(self.write("fixture-isolated",page=p)["value"],1)
+            second=json.loads(bytes(self.exported(p)["bytes"]))
+            self.assertNotEqual(first["salt_b64"],second["salt_b64"])
+            self.assertNotEqual(first["nonce_b64"],second["nonce_b64"])
+            self.assertEqual(self.read()["value"]["snapshot"]["fixtureId"],"fixture-alpha")
+            self.assertEqual(self.read(p)["value"]["snapshot"]["fixtureId"],"fixture-isolated")
+        finally: other.close()
+
     def test_csp_blocks_inline_script_and_no_external_network(self):
         self.page.evaluate("""()=>{window.cspViolation=false;document.addEventListener('securitypolicyviolation',()=>window.cspViolation=true,{once:true});const s=document.createElement('script');s.text='window.injected=true';document.body.appendChild(s)}""")
         self.page.wait_for_function("window.cspViolation"); self.assertFalse(self.page.evaluate("()=>!!window.injected"))
