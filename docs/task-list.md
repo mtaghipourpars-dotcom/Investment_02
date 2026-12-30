@@ -33,3 +33,6 @@ T02.3: executable offline polling evidence calculator and point-in-time edition 
 
 ## Task02 further actual research
 T02.1/T02.3: keyless NerkhAra publisher commercial-use terms and actual live research capture (3/3) with upstream verification still open; second source EZRate key required. T02.4: 184-day paired archival research exposed 81 disagreement days; fail-closed consensus prototype, no approved formula changes. T02.7: live research validator and independent-path historical replay evidence; remaining G04–G09 gates unchanged. [Evidence, exact sources and current disposition](task02-research-closure.md).
+
+## Approved limited parallel mode (supersedes prior T02.8 dependency only for Sandbox coding)
+Owner conditional approval with four product/security controls and five schema standards recorded in [approved parallel plan](task03-feature-level-gates-proposal.md#7-ضوابط-الزامی-مالک-پیش-از-t0300-تصویبشده). T03.00 first: canonical contract, adapters and test evidence. T03.01–07 internal only according to new table; earlier T03 identifiers retained as history. G04–G09 stay open; no real user, beta/public/deployment or payment until scoped gate. T04.01 payment/paid subscription; 50/100 capacity unchanged, G11 1000 later. No calendar plan.
