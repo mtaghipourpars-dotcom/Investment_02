@@ -70,6 +70,12 @@ class DossierStore:
             c.execute("INSERT INTO fact VALUES(?,?,?,?,?)",(owner,kind,v,payload,now))
             c.execute("INSERT INTO audit VALUES(?,?,?,?,?)",(owner,"save",kind,v,now))
             c.execute("INSERT INTO receipt VALUES(?,?,?,?,?)",(owner,key,request_hash,kind,v))
+            if kind=="profile" and value.get("consent_alerts") is False:
+                alert=c.execute("SELECT version,value FROM fact WHERE owner=? AND kind='alerts' ORDER BY version DESC LIMIT 1",(owner,)).fetchone()
+                if alert and json.loads(alert["value"]).get("rules"):
+                    av=alert["version"]+1
+                    c.execute("INSERT INTO fact VALUES(?,?,?,?,?)",(owner,"alerts",av,canonical({"mode":"SYNTHETIC","rules":[]}),now))
+                    c.execute("INSERT INTO audit VALUES(?,?,?,?,?)",(owner,"consent_withdrawal","alerts",av,now))
             return v
     def history(self,token,kind):
         if kind not in {"profile","holdings","alerts"}:raise ValueError("invalid kind")
@@ -80,3 +86,32 @@ class DossierStore:
         with self.db() as c:
             owner=self.owner(c,token)
             return [dict(r) for r in c.execute("SELECT action,kind,version,created FROM audit WHERE owner=? ORDER BY rowid",(owner,))]
+
+    def backup(self,destination):
+        """Fixture-only offline snapshot. Caller controls filesystem; no real user data."""
+        fd=os.open(destination,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
+        try:
+            with self.db() as source:
+                target=sqlite3.connect(destination)
+                try:
+                    source.backup(target)
+                    target.execute("UPDATE principal SET revoked=1")
+                    target.commit()
+                    if target.execute("PRAGMA integrity_check").fetchone()[0]!="ok":raise ValueError("integrity failure")
+                finally:target.close()
+            with open(destination,"rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
+        except BaseException:
+            os.unlink(destination);raise
+
+    @staticmethod
+    def inspect_backup(path,expected_hash):
+        """Integrity/row counts, no recovered session is usable. Not production restore."""
+        with open(path,"rb") as f:
+            if not secrets.compare_digest(hashlib.file_digest(f,"sha256").hexdigest(),expected_hash):raise ValueError("hash mismatch")
+        from pathlib import Path
+        c=sqlite3.connect(Path(path).resolve().as_uri()+"?mode=ro",uri=True)
+        try:
+            if c.execute("PRAGMA integrity_check").fetchone()[0]!="ok" or c.execute("PRAGMA foreign_key_check").fetchone() is not None:raise ValueError("invalid backup")
+            if c.execute("SELECT count(*) FROM principal WHERE revoked=0").fetchone()[0]:raise ValueError("active session in backup")
+            return {table:c.execute("SELECT count(*) FROM "+table).fetchone()[0] for table in ("principal","fact","audit","receipt")}
+        finally:c.close()

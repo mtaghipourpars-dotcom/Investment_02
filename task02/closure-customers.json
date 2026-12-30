@@ -1,0 +1,19 @@
+{
+  "status": "BLOCKED",
+  "completed": 0,
+  "withdrawn": 0,
+  "counts": {
+    "entry_unaided_correct": 0,
+    "temperature_correct_non_signal": 0,
+    "stale_missing_estimate_correct": 0,
+    "networth_distinction": 0,
+    "flow_distinction": 0,
+    "concentration_understood": 0,
+    "profile_history_understood": 0,
+    "alert_optin_cancel_understood": 0,
+    "critical_unit_error": 0,
+    "critical_privacy_error": 0,
+    "entry_under_120_unaided": 0
+  },
+  "notice": "The rows do not authenticate real people, consent or independent observation. Review original evidence before approval."
+}

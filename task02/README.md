@@ -12,3 +12,6 @@ Open demo-output/index.html or loopback http://127.0.0.1:8765 for quick-entry fi
 - store.py local fixture SQLite scoped token, immutable versions and audit; NOT production identity, encryption, or user privacy guarantee. No private data.
 - historical_analysis.py separately runs retrospective on licensed downloaded daily history; no original known-at evidence, no forecast, no live use.
 - tests and test-report.txt actual local output. historical-report.json is derived from actual archive. No markets outside slice.
+
+## Task02 follow-up
+Run `python3 workbench.py` and open http://127.0.0.1:8766 on the same machine. Only synthetic values; local, temporary browser-scoped fixture, editable preferences, profile and holdings history, opt-in/threshold/cancel preview, separate quality exercise. The previous quick-entry prototype remains intact. `python3 -m unittest discover -v` runs all suites. [Gate collection procedures and current disposition](../docs/task02-closure-followup.md); evidence templates are empty, not actual observed data. Do not expose this server on a network or use real private data.

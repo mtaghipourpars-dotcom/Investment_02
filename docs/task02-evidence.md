@@ -19,3 +19,6 @@ Baseline: d1b3bf0facea3787c0b25e66d53d3630a908d36d; active scope unchanged. Task
 **Task02 exit NOT PASSED**. Task03 must not be declared ready. To close: authorized comparable live providers and measured polling, final formula/threshold review & true point-in-time validation if obtainable, 10 actual consenting target-user observations, qualified legal determination and source live rights, production security checks before real private data. No calendar schedule except evidence observation window. No purchase/licensing, regulator contact or actual private bank data undertaken.
 ## Reproducible procedure
 Run tests and historical commands in task02 README; compare original CSV SHA-256 to source-register/report, preserve license and notes, rerun identical retrospective output. Use only synthetic private input. Validate exact git blobs and preserved archive at delivery. Tests not an operational acceptance. 
+
+## Follow-up
+[Task02 closure follow-up](task02-closure-followup.md) adds actual interactive synthetic dossier, evidence validators, fixture backup integrity and fresh regression tests; external gates remain blocked.

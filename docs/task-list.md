@@ -27,3 +27,6 @@ No calendar plan or time estimates. Coordinator maintains status and evidence, i
 Before any legacy import: read pinned source and associated test, map to one M-ID, assess dependency and licensing/security, copy only required logic, test scope and compare outputs, record origin SHA/path and review. Prior tests do not transfer acceptance. No broad restore or architecture-first expansions.
 ## Repeatable task closure protocol
 Read active baseline; identify scope and dependency; record on entry; execute authorized changes; retain verifiable artifacts; independent reviewer compares criteria vs evidence (blocked if no proof); verify repository tree/ref/content; update status and exact blockers; deliver concise report. No claim independent operational approval merely from design check.
+
+## Task02 follow-up
+T02.3: executable offline polling evidence calculator and point-in-time edition replay; no live collection. T02.5: local session, atomic revocation and backup integrity exercised; G09 remains partial. T02.6: interactive fixture, concrete script and anonymous evidence validator; no real user observations. T02.7: follow-up regression results in [closure evidence](task02-closure-followup.md), not independent operational acceptance. T02.8 remains blocked by actual external evidence; no scope waiver or calendar plan.

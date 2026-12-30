@@ -1,0 +1,9 @@
+{
+  "start_date": "2027-01-01",
+  "frozen_at": "2026-12-30T00:00:00+03:30",
+  "max_poll_delay_seconds": 60,
+  "max_age_seconds": 300,
+  "providers": {},
+  "rate_types": {},
+  "slots": []
+}
