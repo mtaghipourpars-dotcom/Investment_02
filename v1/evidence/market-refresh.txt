@@ -1,6 +1,0 @@
-2026-12-29 real operator HTTPS refresh; all four World Bank requests returned success and byte hashes already in seeded archive.
-FP.CPI.TOTL.ZG {"seq":1,"duplicate":true}
-FP.CPI.TOTL {"seq":2,"duplicate":true}
-NY.GDP.MKTP.KD.ZG {"seq":3,"duplicate":true}
-PA.NUS.FCRF {"seq":4,"duplicate":true}
-TSETMC CDN MarketWatch GET: HTTP 503; no market quote accepted.

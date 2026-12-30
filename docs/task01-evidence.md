@@ -1,0 +1,9 @@
+# Task01 evidence register — design & repository reset
+Baseline commit 5c7ae7c230364016db87ff390be824c22f27fcaa, tree dd5ab2414678c4092c32a4ab294a092e1db38dd4, 194 blobs, recursive complete. Archive verified GitHub branch SHA and tree identical before changing main. 
+Specialist review roles:
+- scope_reset: reviewed pinned lean specification and mapped all IDs; 5 retain,15 simplify,13 defer/outside; three primary views and 7 MVP features; thin-slice subset; no advisory.
+- archive_assurance: independently verified source commit/tree, 194 blobs, safe branch-first fast-forward plan; no submodule; no tag connector.
+- acceptance_gate: independent specialist review of scope/acceptance policy, quantified data/logic/user tests, legal restrictions, staged concurrency. 
+Coordinator authors final active artifacts. Independent candidate review by acceptance_gate of tree 6cc2bd1935332df59c6143edfaf9f11f92bdcce6: PASS for design/repo gate only, 9 exact blobs, 13 local links, G01–G11, exact 33-ID set, archive and thin slice verified. Minor wording findings C3 M01/M06 and B1 SIMPLIFY aligned in final revision; no operational certification. Final candidate inspection and ref readback by coordinator. 
+Checks: original 33 IDs from pinned master JSON matched exact set, unique, mapped to M01–07; categories 5+15+13; 7 WHAT/HOW/PROOF; archive tree verified. Candidate tree expected only 9 active files (README, AGENTS, seven docs), previous code absent; main/branch exact readback verified by coordinator after commit (reported in delivery). 
+Task01 is complete at repository/design gate only after successful candidate inspection and ref readback. Task02/03 operational gates remain OPEN; no legal inquiry sent, actual users interviewed, live quotes retrieved, prototype or app code created, capacity tested, or production accepted in Task01. No calendar schedule.

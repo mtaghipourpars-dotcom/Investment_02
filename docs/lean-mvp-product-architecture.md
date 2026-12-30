@@ -1,8 +1,8 @@
 # Investment_02 — خط مبنای فعال محصول و معماری سبک‌وزن (Lean MVP Reset)
-**تاریخ:** ۳۰ دسامبر ۲۰۲۶ | **وضعیت:** جهت و دامنه مصوب مالک در گفتگو؛ مشخصات طراحی پیشنهادی، بدون تأیید اجرایی/حقوقی/کاربری.
-مرجع الزام: Final Proposal پیوست مالک «Lightweight Personal Investment System» (Pasted text(20261230-093332).txt؛ ۳۰ دسامبر ۲۰۲۶) و تأیید صریح بازتنظیم. مبنای تاریخی: commit 9ff8374f7a0222ee798d607c28a68a1466c27b6c. این سند مرجع فعال دامنه و اولویت معماری MVP است؛ Product Charter قبلی، ۳۳ قابلیت، Phase A/A.5/B1، ADR01–31 و نسخه‌های اجرایی موجود حذف نمی‌شوند و بدون مجوز جداگانه مهاجرت/بازنویسی نمی‌شوند. در تعارض دامنه MVP، این سند مقدم است. Phase B2/B3 در مسیر معماری پیشرفته متوقف می‌شوند؛ هیچ الزام امنیتی/ظرفیتی حذف نمی‌شود. 
+**تاریخ:** ۳۰ دسامبر ۲۰۲۶ | **وضعیت:** خط مبنای فعال Task01، دامنه مصوب؛ مشخصات طراحی پیشنهادی، بدون تأیید اجرایی/حقوقی/کاربری.
+مرجع الزام: Final Proposal پیوست مالک «Lightweight Personal Investment System» (Pasted text(20261230-093332).txt؛ ۳۰ دسامبر ۲۰۲۶) و تأیید صریح بازتنظیم. مبنای تاریخی: [آرشیو کامل پیش از Task01](https://github.com/mtaghipourpars-dotcom/Investment_02/tree/5c7ae7c230364016db87ff390be824c22f27fcaa). این سند مرجع فعال دامنه و اولویت معماری MVP است؛ Product Charter قبلی، ۳۳ قابلیت، Phase A/A.5/B1، ADR01–31 و نسخه‌های اجرایی موجود حذف نمی‌شوند و بدون مجوز جداگانه مهاجرت/بازنویسی نمی‌شوند. در تعارض دامنه MVP، این سند مقدم است. Phase B2/B3 متوقف‌اند؛ امنیت از کاربر اول، ظرفیت مرحله‌ای مطابق دروازه‌های جدید. 
 ## ۱. هویت و معیار موفقیت
-سیستم سرمایه‌گذاری شخصی سبک‌وزن برای افراد حقیقی ایرانی با سواد مالی کم تا متوسط و افق میان‌مدت/بلندمدت؛ فهم دارایی‌ها، تغییر قدرت خرید نسبت به معیارهای ارزی/طلایی، وضعیت بازار، ریسک تمرکز/نقدشوندگی. نه نرم‌افزار حسابداری حرفه‌ای، نه ترمینال معامله‌گری، نه مشاور سرمایه‌گذاری یا سبدگردان. خروجی توصیفی، آموزشی، بدون دستور خرید/فروش، پیش‌بینی قطعی، رتبه‌بندی شخصی سرمایه‌گذاری یا ارسال سفارش؛ UI ابزار مشاهده و ثبت اطلاعات است، نه منبع حقیقت محاسبات. کاربر نباید برای استفاده از سیستم تصمیم‌نامه، تأیید ریسک یا تک‌تک تراکنش‌ها را ثبت کند. هوشمندی = تبدیل داده معتبر به توضیح ساده/هشدار قابل فهم و بدون پیچیدگی اضافی؛ LLM برای MVP لازم نیست. 
+نام پروژه Investment_02؛ نام تجاری پیشنهادی (نیازمند تأیید نام/حقوق): «سارنگ — تصویر روشن از سرمایه شما». از ادعای هوشمندی پیش‌بینانه و عناوین مشاوره‌ای در MVP پرهیز. سیستم سرمایه‌گذاری شخصی سبک‌وزن برای افراد حقیقی ایرانی با سواد مالی کم تا متوسط و افق میان‌مدت/بلندمدت؛ فهم دارایی‌ها، تغییر قدرت خرید نسبت به معیارهای ارزی/طلایی، وضعیت بازار، ریسک تمرکز/نقدشوندگی. نه نرم‌افزار حسابداری حرفه‌ای، نه ترمینال معامله‌گری، نه مشاور سرمایه‌گذاری یا سبدگردان. خروجی توصیفی، آموزشی، بدون دستور خرید/فروش، پیش‌بینی قطعی، رتبه‌بندی شخصی سرمایه‌گذاری یا ارسال سفارش؛ UI ابزار مشاهده و ثبت اطلاعات است، نه منبع حقیقت محاسبات. کاربر نباید برای استفاده از سیستم تصمیم‌نامه، تأیید ریسک یا تک‌تک تراکنش‌ها را ثبت کند. هوشمندی = تبدیل داده معتبر به توضیح ساده/هشدار قابل فهم و بدون پیچیدگی اضافی؛ LLM برای MVP لازم نیست. 
 پنج سؤال: چه دارم؟ ارزش آن چگونه تغییر کرده؟ در بازار چه خبر است؟ سرمایه کجا متمرکز/کم‌نقدشونده است؟ کدام تغییر نیازمند توجه است؟
 ## ۲. دامنه مصوب و تعریف WHAT/HOW/PROOF
 چهار ستون محصول و هفت قابلیت قابل مشاهده. معیارهای پیشنهادی آزمون در §۷، نه ادعای گذر.
@@ -16,7 +16,10 @@
 | M06 پروفایل سبک و پرونده شخصی | ۳–۵ سؤال غیرتخصصی افق/نیاز نقدی/تحمل نوسان، تنظیمات، تاریخچه | حداقل داده هویتی برای حساب امن، نسخه/رضایت، امکان اصلاح، نمایش تاریخچه خود | کاربر مستقل، عدم دسترسی میان کاربران، ثبت تغییرات و لغو رضایت، بدون پروفایل‌سازی پیچیده |
 | M07 هشدارهای هوشمند | عبور قیمت یا حباب از آستانه کاربر و تمرکز | قواعد توضیح‌پذیر و نسخه‌دار، dedup/cooldown، opt-in، مرز کیفیت | آستانه صحیح، عدم ارسال تکراری یا هشدار قیمت کهنه، لغو/تاریخچه |
 **خروج از MVP:** معامله خودکار/اتصال نوشتنی کارگزاری/صرافی، سیگنال خریدوفروش، مشتقات پیچیده (ETF اهرمی به‌عنوان دارایی قابل ثبت، نه معامله مشتقه)، رمزارزهای وسیع جز تتر، مالیات تحلیلی و اقساط/وام، قیمت‌گذاری دقیق ملک/خودرو، auto-sync سجام/کارگزاری، what-if/rebalance، MCDA، review/approval workflow تصمیم مالی، تحلیل بنیادی/تکنیکال حرفه‌ای، حسابداری FIFO/دوطرفه تفصیلی و تطبیق اجباری، یادگیری/LLM و backtest حرفه‌ای. 
-**الزامات غیرقابل حذف:** ۱۰۰۰ هم‌زمان (اثبات مستقل عملیاتی قبل از پذیرش)، امنیت و محرمانگی، پروفایل/سوابق نسخه‌دار، داده معتبر و منشأ، طرح درآمدزایی. درآمدزایی قبلی به‌عنوان فرض حفظ می‌شود: اشتراک سرویس با قیمت و امکانات شفاف؛ پرداخت فقط هزینه سرویس از طریق مسیر مجاز پس از اعتبارسنجی حقوقی/فنی، نه دریافت سرمایه مشتری یا اتصال حساب بانکی برای مدیریت پول. پرداخت واقعی پیش از عرضه پولی gate جداگانه؛ اطلاعات بانکی حساس از درگاه به سیستم منتقل نشود. مبلغ، tier و vendor تصویب نشده‌اند. 
+**الزامات غیرقابل حذف:** امنیت و محرمانگی از اولین کاربر؛ ظرفیت مرحله‌ای پیشنهادی ۵۰ هم‌زمان Beta، ۱۰۰ هم‌زمان MVP، و ۱۰۰۰ هم‌زمان در دروازه مقیاس‌پذیری تجاری آتی (نه پیش‌نیاز Task02 یا MVP؛ همه نیازمند اثبات مستقل)، پروفایل/سوابق نسخه‌دار، داده معتبر و منشأ، طرح درآمدزایی. درآمدزایی قبلی به‌عنوان فرض حفظ می‌شود: اشتراک سرویس با قیمت و امکانات شفاف؛ پرداخت فقط هزینه سرویس از طریق مسیر مجاز پس از اعتبارسنجی حقوقی/فنی، نه دریافت سرمایه مشتری یا اتصال حساب بانکی برای مدیریت پول. پرداخت واقعی پیش از عرضه پولی gate جداگانه؛ اطلاعات بانکی حساس از درگاه به سیستم منتقل نشود. مبلغ، tier و vendor تصویب نشده‌اند. 
+
+## برش عمودی Task02 (زیرمجموعه، نه حذف دامنه کامل)
+سه گروه: سپرده بانکی (ثبت دستی مانده، بدون اتصال بانک)، طلا/سکه، دلار (نرخ مشخص). هر هفت قابلیت M01–M07 در این محدوده؛ پوشش باقی بازارها Task03. اولین مدل بدون بانک پرداخت/کارگزاری یا توصیه شخصی. شواهد بیرونی و قرارداد حقوقی جداگانه، مطابق [دروازه‌ها](acceptance-gates.md). داده و مدل عملکردی موازی اجرا شوند، نه آبشاری. زمان‌بندی حذف؛ وابستگی و شواهد ملاک است.
 
 ## ۳. معماری حداقلی منطقی (modular monolith پیشنهادی)
 دلایل انتخاب: هفت قابلیت ساده با مالکیت واضح، snapshot سازگار و هزینه نگهداری پایین؛ microservices از ابتدا شبکه، consistency و عملیات اضافی ایجاد می‌کند؛ monolith بدون مرز به درهم‌تنیدگی منجر می‌شود. modular monolith با worker غیرهمزمان برای دریافت داده، قیمت‌گذاری batch و اعلان؛ جداسازی فقط با شواهد ظرفیت/امنیت. API-first commands/queries، ports/adapters برای provider/DB/notification/payment؛ event فقط برای تغییر داده و اعلان/audit لازم، نه process manager گسترده. انتخاب DB/vendor/hosting و جزئیات پیاده‌سازی بعد از gate داده. 
@@ -68,10 +71,10 @@ Retain reference traceability and all previous tests as historical; no status up
 | A1 | simplify | M01 unified scope, no separate workspace complexity |
 | A2 | simplify | M01/M03 summary, no professional attribution |
 | A3 | defer | guest advanced fund look-through |
-| B1 | retain/simplify | M06 3–5 questions, profile history |
+| B1 | simplify | M06 3–5 questions, profile history |
 | C1 | simplify | M01 direct quick manual, file/broker import later |
 | C2 | defer | image extraction |
-| C3 | simplify | M01 versioned snapshots, optional cash flows; transaction accounting later |
+| C3 | simplify | M01/M06 versioned snapshots, optional cash flows; transaction accounting later |
 | C4 | retain | M01 asset class/unit identity |
 | D1 | simplify | M05 concentration/coverage |
 | D2 | simplify | M02 value change/qualified return; detailed cost/tax later |
@@ -87,7 +90,7 @@ Retain reference traceability and all previous tests as historical; no status up
 | E5 | simplify | M02/M03 neutral charts |
 | E6 | defer | leveraged fund detailed journal |
 | E7 | retain internally | M03/M04 source versions/corrections |
-| F1 | defer advanced | M03 simple fund class/value factual comparison only |
+| F1 | simplify; advanced deferred | M03 simple fund class/value factual comparison only |
 | F2 | simplify | M03 simple descriptive filter, no recommendation |
 | F3 | defer | narrative clustering |
 | F4 | defer product | historical validation remains internal |
@@ -98,13 +101,7 @@ Retain reference traceability and all previous tests as historical; no status up
 | I1 | retain | M04 + all views micro-tooltip |
 | J1 | preserve commercial gate | subscription, active only after payment/legal validation |
 | K1 | defer | LLM analysis, optional later only if customer need proved |
-## ۷. acceptance by customer and data (proposed thresholds, not verified)
-8–10 interviews with actual target segment per original proposal; observe quick entry (not explain first), interpretation of change vs return/benchmark, temperature not signal, debt omission, alert usefulness. Quantitative usability acceptance proposed before tests: >=80% complete basic fixture entry <2 min unaided, >=90% identify unavailable/stale not zero and distinguish estimated/manual, >=90% interpret temperature descriptively not buy/sell, 0 critical unit/cross-account mistakes in test group. Record raw anonymous protocol/denominators; small sample directional, not representative proof. 
-Data source qualification: at least two candidates per exchange/funds, gold/coins and FX, document lawful commercial use, rate type, identity and unit, source timestamp, quote historical availability (90 days minimum candidate; one-year test), response success/latency/coverage during defined observation window, correction/fallback/cache. Candidate access not proof. Verify matched benchmark source and quality; no production readiness if unavailable. Source failures return stale/missing; never fixtures disguised as real. Shared ingestion once, read cached observations for users, worker bounded rate/timeout and fallback only comparable approved sources. 
-NFR: 1000 simultaneous authenticated users target (not paced 1000 total), representative mix quick entry/edit, dashboard reads, market update, alerts and history, cross-user isolation, no lost/duplicated changes, explicit provisional latency/error budget after baseline workload; load test evidence and independent security/restore before release. Product scope small, reliability not optional. Privacy minimization, encryption transit/rest, scoped queries and credentials, audit for consequential changes, consent; legal and data rights review before real use, no claim of Iranian licensing compliance.
-## ۸. Next gate: evidence-first Lean MVP Logic & Data Qualification
-Do NOT restart B2/B3 or build new UI/code yet. Two parallel evidence tracks (not a product roadmap):
-1) data/logic qualification: inventory existing adapter/test evidence and licensed candidate source contracts, verify actual retrieval of sample including timestamps/unit, rights unresolved labelled, test fallback/staleness and 90-day coverage; validate dollar/gold comparators and temperature on real historical observations; write source matrix + explicit blockers (no guessed data).
-2) customer validation: 8–10 target users, three simple journeys with manual paper or minimal visual prototype after questions/test script, evaluate quick entry, non-signal comprehension, total assets vs debts; no claim interviews occurred. Independent review data and usability evidence, finalize 7-feature lean PRD/Logic Spec with approved formulas/coverage and data model; proceed to vertical MVP slice only after gate. 
-Next deliverables: Lean source qualification register, actual retrieval evidence, formula/fixture and historical test report, anonymized usability findings or access blocker, prioritized seven-feature requirements/acceptance, reuse assessment of existing code and exact scope. Keep prior 33-capability matrix as historical with mapping above. 
-Decision log: reset active direction from professional decision architecture to lightweight personal investments; retain prior work as reference, no migration or runtime release in this commit. Product owner approval of this direction received; detailed formula choices and acceptance thresholds proposed pending empirical validation. No real data tests, interviews, code, UI, CI, security/load test, commercial or legal approval performed here.
+## ۷. کنترل پذیرش
+مرجع فعال معیارهای کمی و ممنوعیت ادعای پذیرش: [Acceptance Gates](acceptance-gates.md). هر ۳۳ ID در [ماشین‌خوان](capability-disposition.json) با دسته واحد و نگاشت هفت قابلیت ثبت می‌شود: ۵ حفظ (J1 دروازه تجاری، نه قابلیت پرداخت فعال)، ۱۵ ساده‌شده و ۱۳ موکول/خارج از MVP (D6 خارج از MVP). نسخه کامل شامل ۷ قابلیت M01–M07 است، برش اولیه صرفاً ۳ گروه دارایی است. هیچ‌یک به معنای تکمیل پیاده‌سازی یا پذیرش عملیاتی نیست.
+## ۸. گام بعد
+[Task List](task-list.md): Task02 داده و مدل عملکردی، ثبت واقعی evidence، مسیر حقوقی و آزمون کاربر؛ Task03 یکپارچه‌سازی، پوشش کامل، تجربه و پذیرش MVP. بدون تاریخ/زمان‌بندی؛ وابستگی و evidence gates. [پیش‌نویس استعلام حقوقی](legal-inquiry-draft.md) ارسال نشده، پاسخ حقوقی/مجوز داده و محصول باز هستند. [Archive register](archive-register.md). هیچ کد اجرایی در Task01 ایجاد نمی‌شود؛ قابلیت‌های تاریخی از شاخه آرشیو فقط با ارزیابی، بررسی امنیت و آزمون مربوط انتقال یابند.
