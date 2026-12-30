@@ -39,3 +39,13 @@ Owner conditional approval with four product/security controls and five schema s
 
 ## T03.00 local technical delivery
 Canonical v1 contract + adapter port, both-wave fixture validation, exact IRR and Tehran Persian date reference, replay of pinned Task02 public research samples; 26 Python + 4 Node new, 85 Task02 regression all pass. [T03.00 evidence](task03-contract-evidence.md). Frozen for internal Sandbox subsequent coding; independent review pending, no real data or release. T03.01/02 next; Task02 remains open.
+
+## T03.00-QA — internal acceptance / start in parallel
+| Task | Role gate | Evidence | Status |
+|---|---|---|---|
+| T03.00-QA | Independent QA | five rules and shared fixture pack, migration rehearsal, precision/calendar, typed Vault port | INTERNAL CLOSED; no operational gate waived |
+| T03.01 | Financial Domain | 9 asset types, six-state fixture projections and exact shares | STARTED / internal slice tested; real comprehension and quick-entry tests OPEN |
+| T03.02 | Data Reliability | synthetic chaos, diagnostics, circuit breaker and verified-quote fallback | STARTED / internal slice tested; actual independent feeds, calendar and monitoring OPEN |
+| T03.05-A | Privacy & Security | encrypted memory sandbox, backup and restore, lock/revision | STARTED / internal slice tested; real persistent browser and security acceptance OPEN |
+
+[Decision and evidence](task03-qa-closure.md). No calendar plan; only task/gate closure. G04–G09 remain open; public/beta and real sensitive data excluded. T04/G11 unchanged.

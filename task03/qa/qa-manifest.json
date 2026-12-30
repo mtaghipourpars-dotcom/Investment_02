@@ -1,0 +1,13 @@
+{
+  "status": "FROZEN_INTERNAL_QA",
+  "canonical_version": "1.0.0",
+  "files_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build_fixtures.py": "e422502aa7e5eacf7440cb6377e629972a3068cbe25ce54a3088ca0e56637549",
+    "migration.py": "fea9f8b92f9bd4c2967d3ee0530420b46b4dfdf6d6ab6569f64a67c26333bc86",
+    "policy.py": "21db78353ff149a3c134588bb21e6524c31aa20897f1929c269b5701ed2d8e9c",
+    "precision.py": "e5fce80b2169eb57038a441917052f1d80d8b2c5df65a7600acff491e75043d9",
+    "six-state-fixtures.json": "fd01eb06a2a81595d8ff58ce085e74f27767e734a8414aa01bccdff5cf16d369",
+    "vault-port.mjs": "015e79f6437965f607fcbe70749dc55034fd8363ce56cf3acb1b0215cc74a26e"
+  }
+}

@@ -19,3 +19,14 @@ Schema file must be byte-equal to generated version; semantic validation mandato
 - nerkhara_replay.py: offline real Task02 receipt replay, exact raw SHA, source mapping, known-at cut, validated IRR, RESEARCH_ONLY behavior. Explicit allowlist for already authorized internal research passed by caller; no live provider call, no automatic commercial rights, no re-publication beyond previously registered limited sample.
 - presentation.mjs: exact IRR→toman textual reference, Persian calendar with Tehran display using Intl. No UI/UX acceptance claim.
 - VaultEnvelope: structure and bounds only. No encryption or decrypt/restore implemented; the envelope check is not security/authentication. No actual user input permitted. Unknown versions fail closed; v1 initial identity-copy migration only; future version needs explicit tested migration and actual encrypted backup/restore.
+
+## T03.00-QA / internal parallel slices
+Five approved QA refinements are additive; pinned v1 contract files unchanged. [Rules and evidence](../docs/task03-qa-closure.md). Six states / seven fixture cases live in `qa/six-state-fixtures.json`. Internal references: `wave1.py` (projection), `chaos.py` (data reliability), `vault/crypto.mjs` (encrypted memory fixture only).
+```sh
+python3 -m unittest discover -v
+node test_presentation.mjs
+node test_qa_presentation.mjs
+node test_vault_crypto.mjs
+(cd ../task02 && python3 -m unittest discover -v)
+```
+Do not collect real personal data or claim browser persistence, source qualification, user comprehension, production security or release readiness.
