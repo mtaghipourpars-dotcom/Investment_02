@@ -47,6 +47,8 @@ class CustomerBrowserTests(unittest.TestCase):
         self.assertEqual(self.page.locator("#questions article h2").count(),4)
         self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
         self.assertTrue(all(u.startswith(self.base) for u in self.requests));self.assertEqual(self.errors,[])
+        if os.environ.get("INVESTMENT02_BROWSER_EVIDENCE"):
+            self.page.screenshot(path=str(Path(os.environ["INVESTMENT02_BROWSER_EVIDENCE"])/"synthetic-four-questions.png"),full_page=True)
     def test_actual_quick_entry_clear_create_delete(self):
         self.page.locator("#start").click();self.page.locator("#clear-entries").click();expect(self.page.locator("#entry-status")).to_contain_text("سبد خالی");expect(self.page.locator("#total")).to_have_text("نامعلوم")
         for asset,amount in [("deposit","۱۰۰۰۰۰۰"),("gold","۲"),("usd","۱۰")]:

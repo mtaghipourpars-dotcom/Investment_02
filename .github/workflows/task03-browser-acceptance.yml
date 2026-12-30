@@ -1,0 +1,43 @@
+name: Task03 browser acceptance (synthetic fixtures only)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/task03-browser-acceptance.yml'
+      - 'task03/acceptance/run_browser_gate.py'
+      - 'task03/test_browser_vault.py'
+      - 'task03/test_customer_ui.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: task03-browser-acceptance-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  real-chrome:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Verify installed Chrome and install pinned test dependencies
+        run: |
+          set -eu
+          chrome="$(command -v google-chrome || command -v google-chrome-stable)"
+          "$chrome" --version
+          echo "CHROMIUM_PATH=$chrome" >> "$GITHUB_ENV"
+          python3 -m venv "$RUNNER_TEMP/task03-venv"
+          "$RUNNER_TEMP/task03-venv/bin/python" -m pip install -r task03/requirements-test.txt playwright==1.62.0
+      - name: Run 15 actual browser cases, fail on anything skipped
+        run: |
+          cd task03
+          "$RUNNER_TEMP/task03-venv/bin/python" acceptance/run_browser_gate.py --output "$RUNNER_TEMP/task03-browser-evidence"
+      - name: Retain synthetic screenshots and machine-readable results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: task03-browser-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/task03-browser-evidence/
+          if-no-files-found: warn
+          retention-days: 14
