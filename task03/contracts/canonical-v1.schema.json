@@ -1,0 +1,463 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Investment_02 canonical contract v1 — sandbox",
+  "$id": "urn:investment02:canonical:1.0.0",
+  "$comment": "Shape only; semantic validation in canonical.py mandatory. No operational authorization inferred.",
+  "$defs": {
+    "Asset": {
+      "type": "object",
+      "properties": {
+        "asset_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "asset_class": {
+          "type": "string",
+          "enum": [
+            "CASH",
+            "BANK_DEPOSIT",
+            "GOLD_18K",
+            "GOLD_COIN",
+            "FOREIGN_CURRENCY",
+            "USDT",
+            "PROPERTY",
+            "VEHICLE",
+            "EQUITY",
+            "ETF",
+            "OPEN_END_FUND"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "COIN",
+            "EUR",
+            "FUND_UNIT",
+            "GRAM_18K",
+            "IRR",
+            "ITEM",
+            "SHARE",
+            "USD",
+            "USDT"
+          ]
+        },
+        "instrument_code": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "market_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "coin_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "BAHAR_AZADI",
+                "EMAMI",
+                "GRAM",
+                "HALF",
+                "QUARTER"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "asset_id",
+        "asset_class",
+        "unit",
+        "instrument_code",
+        "market_id",
+        "coin_type"
+      ],
+      "additionalProperties": false
+    },
+    "MarketObservation": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "observation_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "asset": {
+          "$ref": "#/$defs/Asset"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "currency": {
+          "const": "IRR"
+        },
+        "price_type": {
+          "type": "string",
+          "enum": [
+            "MARKET_BID",
+            "MARKET_ASK",
+            "MARKET_MID",
+            "MARKET_CLOSE",
+            "FREE_MARKET",
+            "OFFICIAL",
+            "AGREED",
+            "NAV",
+            "FUND_SUBSCRIPTION",
+            "FUND_REDEMPTION",
+            "MANUAL_ESTIMATE"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "source_revision": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "receipt_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "rights_reference": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "SYNTHETIC",
+            "HISTORICAL_RESEARCH",
+            "AUTHORIZED_MARKET",
+            "USER_ESTIMATE"
+          ]
+        },
+        "owner_scope": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "effective_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$"
+        },
+        "received_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$"
+        },
+        "known_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$"
+        },
+        "evaluated_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$"
+        },
+        "market_session": {
+          "type": "string",
+          "enum": [
+            "OPEN",
+            "CLOSED",
+            "HOLIDAY",
+            "UNKNOWN"
+          ]
+        },
+        "delivery": {
+          "type": "string",
+          "enum": [
+            "REALTIME",
+            "DELAYED",
+            "EOD",
+            "MANUAL",
+            "FIXTURE"
+          ]
+        },
+        "freshness_status": {
+          "type": "string",
+          "enum": [
+            "FRESH",
+            "STALE",
+            "MISSING",
+            "SUSPENDED",
+            "DISAGREEMENT",
+            "INVALID",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "is_anomaly": {
+          "type": "boolean"
+        },
+        "quality_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_age_seconds": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 31536000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "observation_id",
+        "asset",
+        "value",
+        "currency",
+        "price_type",
+        "source_id",
+        "source_revision",
+        "receipt_sha256",
+        "rights_reference",
+        "mode",
+        "owner_scope",
+        "effective_at",
+        "received_at",
+        "known_at",
+        "evaluated_at",
+        "market_session",
+        "delivery",
+        "freshness_status",
+        "is_anomaly",
+        "quality_reason",
+        "max_age_seconds"
+      ],
+      "additionalProperties": false
+    },
+    "Liquidity": {
+      "type": "object",
+      "properties": {
+        "basis_points": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "horizon_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        },
+        "method": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "source_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        }
+      },
+      "required": [
+        "basis_points",
+        "horizon_days",
+        "method",
+        "source_reference"
+      ],
+      "additionalProperties": false
+    },
+    "Holding": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "holding_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "owner_scope": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "asset": {
+          "$ref": "#/$defs/Asset"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,12})?$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "manual_value_irr": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valuation_price_type": {
+          "type": "string",
+          "enum": [
+            "MARKET_BID",
+            "MARKET_ASK",
+            "MARKET_MID",
+            "MARKET_CLOSE",
+            "FREE_MARKET",
+            "OFFICIAL",
+            "AGREED",
+            "NAV",
+            "FUND_SUBSCRIPTION",
+            "FUND_REDEMPTION",
+            "MANUAL_ESTIMATE"
+          ]
+        },
+        "liquidity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Liquidity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "as_of": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "SYNTHETIC",
+            "USER_ESTIMATE"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "holding_id",
+        "owner_scope",
+        "asset",
+        "quantity",
+        "manual_value_irr",
+        "valuation_price_type",
+        "liquidity",
+        "as_of",
+        "revision",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "VaultEnvelope": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "kind": {
+          "const": "INVESTMENT02_ENCRYPTED_VAULT"
+        },
+        "cipher": {
+          "const": "AES-256-GCM"
+        },
+        "kdf": {
+          "const": "PBKDF2-SHA256"
+        },
+        "kdf_iterations": {
+          "type": "integer",
+          "minimum": 600000,
+          "maximum": 5000000
+        },
+        "salt_b64": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+          "minLength": 24,
+          "maxLength": 88
+        },
+        "nonce_b64": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+          "minLength": 16,
+          "maxLength": 16
+        },
+        "ciphertext_b64": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+          "minLength": 24,
+          "maxLength": 6666668
+        },
+        "created_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "cipher",
+        "kdf",
+        "kdf_iterations",
+        "salt_b64",
+        "nonce_b64",
+        "ciphertext_b64",
+        "created_at"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/MarketObservation"
+    },
+    {
+      "$ref": "#/$defs/Holding"
+    },
+    {
+      "$ref": "#/$defs/VaultEnvelope"
+    }
+  ]
+}

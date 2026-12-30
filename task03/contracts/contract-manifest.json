@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "state": "FROZEN_INTERNAL_SANDBOX_LOCAL_TESTED_INDEPENDENT_ACCEPTANCE_PENDING",
+  "files_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "adapter.py": "af9844f108af982c921c1c6184b96425451a58ff01aca91f079aa70a008184d4",
+    "canonical-v1.schema.json": "9c52c0d3da96adfddf7dc76299c5c4447b9253a527ab159375531fd878227333",
+    "canonical.py": "027580e8e98d022273c59d5d598712ea13c1cf48422587e9496813e703337a0f",
+    "nerkhara_replay.py": "c2d84a7c227269f48620bc8f6d51149790f97d64a412c441246507379d933467",
+    "presentation.mjs": "14be61c8863461fb9fa08dc46c622fe66aaee5fe39d759a76ece3a1e6a4373b7",
+    "schema.py": "083a3a790dc4673b7d4556a65f3212d2bb59ee363f34081c444b2f44c3403946"
+  }
+}

@@ -19,3 +19,5 @@ Task01 تنظیم دامنه و معماری، Task02 هسته داده و بر�
 - [پژوهش عملی منابع جایگزین و اختلاف دماسنج](docs/task02-research-closure.md) · [شواهد واقعی API](task02/research-evidence/initial-capture.json).
 
 - [معماری توسعه موازی مصوب محدود و ضوابط فنی](docs/task03-feature-level-gates-proposal.md).
+
+- [T03.00 قرارداد داده نسخه ۱ و شواهد](docs/task03-contract-evidence.md) · [دستور اجرای آزمون](task03/README.md). فقط Sandbox داخلی؛ تأیید مستقل و دروازه‌های بیرونی باز.

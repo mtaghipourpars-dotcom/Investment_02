@@ -36,3 +36,6 @@ T02.1/T02.3: keyless NerkhAra publisher commercial-use terms and actual live res
 
 ## Approved limited parallel mode (supersedes prior T02.8 dependency only for Sandbox coding)
 Owner conditional approval with four product/security controls and five schema standards recorded in [approved parallel plan](task03-feature-level-gates-proposal.md#7-ضوابط-الزامی-مالک-پیش-از-t0300-تصویبشده). T03.00 first: canonical contract, adapters and test evidence. T03.01–07 internal only according to new table; earlier T03 identifiers retained as history. G04–G09 stay open; no real user, beta/public/deployment or payment until scoped gate. T04.01 payment/paid subscription; 50/100 capacity unchanged, G11 1000 later. No calendar plan.
+
+## T03.00 local technical delivery
+Canonical v1 contract + adapter port, both-wave fixture validation, exact IRR and Tehran Persian date reference, replay of pinned Task02 public research samples; 26 Python + 4 Node new, 85 Task02 regression all pass. [T03.00 evidence](task03-contract-evidence.md). Frozen for internal Sandbox subsequent coding; independent review pending, no real data or release. T03.01/02 next; Task02 remains open.

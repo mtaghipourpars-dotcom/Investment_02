@@ -1,0 +1,5 @@
+PASS exact toman and remainder
+PASS max safe integer roundtrip
+PASS Tehran Nowruz boundary
+PASS UTC only and invalid calendar
+4 presentation tests passed. Reference only, not UI acceptance.

@@ -1,0 +1,21 @@
+# Task03.00 — Canonical Data & Adapter Contract v1.0.0
+Approved internal Sandbox only; not a market feed, MVP or client vault implementation. Task02 stays open; no real user data, beta, public or paid release. Full Task03 not accepted.
+
+## Reproduce
+From task03 (Python 3.12; jsonschema only for schema tests; Node 24 for reference presentation):
+```sh
+python3 -m pip install -r requirements-test.txt
+python3 -m contracts.schema
+python3 -m unittest -v test_contract
+node test_presentation.mjs
+(cd ../task02 && python3 -m unittest discover -v)
+```
+Schema file must be byte-equal to generated version; semantic validation mandatory (JSON Schema alone cannot enforce chronology, source rights, exact asset identity, integer Python type or cross-field constraints). No new runtime third-party dependency. See [evidence](../docs/task03-contract-evidence.md).
+
+## Contract and ports
+- canonical-v1.schema.json: MarketObservation, Holding, Asset, Liquidity, VaultEnvelope. Separate price observation for each price type (NAV, market close, fund redemption etc), not one overloaded value. Explicit market/instrument identity with registry, exact coin type, unit and type. Wave 1 and Wave 2 schema present now, not all instruments priced or operational.
+- canonical.py: version/shape/semantic validation, exact integer IRR (safe browser JSON range 0–2^53−1); raw decimal source input explicit IRR/TOMAN normalized once, reject fractional IRR. Quantities exact decimal text, integer rational multiplication and round-half-even at line boundary, integer sum. Separate types/provenance of synthetic, research, market and personal estimate, no permission inferred from record. Production use hard-disabled.
+- adapter.py: fetch → receipt → normalize → validate → map_quality → typed result. Missing/error has null observation. ReceiptLedger immutable per source edition, idempotent on identical retry; not durable database. Freshness effective at cut checked against source policy; stale visible in diagnostics but never used for fixture valuation. Market session and delivery mode separate, closed market not equivalent to fresh; timestamps UTC.
+- nerkhara_replay.py: offline real Task02 receipt replay, exact raw SHA, source mapping, known-at cut, validated IRR, RESEARCH_ONLY behavior. Explicit allowlist for already authorized internal research passed by caller; no live provider call, no automatic commercial rights, no re-publication beyond previously registered limited sample.
+- presentation.mjs: exact IRR→toman textual reference, Persian calendar with Tehran display using Intl. No UI/UX acceptance claim.
+- VaultEnvelope: structure and bounds only. No encryption or decrypt/restore implemented; the envelope check is not security/authentication. No actual user input permitted. Unknown versions fail closed; v1 initial identity-copy migration only; future version needs explicit tested migration and actual encrypted backup/restore.
