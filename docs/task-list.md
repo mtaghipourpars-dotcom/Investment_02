@@ -69,3 +69,6 @@ See [critical-path evidence](task03-gate-closure.md). Four gates remain OPEN: br
 - Actual Chrome CI workflow active, push run 52819371884 observed queued; strict 15-case result pending. No skip treated as pass.
 - 37/37 historical disagreements reproduced byte-matched, four small-boundary candidates, 33 causally unresolved; ±3pp midrank hysteresis study and 75-of-90 candidate only research. See [evidence](task03-critical-path-round2.md).
 - Scheduled research 0 runs as of 30 Dec; first 31 Dec noon Tehran. Actual human round form prepared, 0 participants, no G06 relaxation. No runtime feature changes, legal/security still open.
+
+## Task03 — customer-first acceptance decision (owner approved)
+P0 A01/A02/A04–A08, P1 A03 (Midrank research only); hysteresis P2 excluded. [Customer-first baseline](task03-customer-first-acceptance.md): 75 fixed rejected; current 30 + 80% sessions fixture preserved, calendar validation pending. Explicit historical coverage and non-advice copy, screenshot capture inventory + oral/interactive formative protocol; no scope expansion. All actual browser/human/data/legal gates remain open.

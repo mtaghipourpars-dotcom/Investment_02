@@ -62,12 +62,18 @@ function renderSummary(data){
   txt("performance-value",Number.isSafeInteger(perf.value_change_irr)?irrToToman(perf.value_change_irr)+" تومان تغییر ارزش":"داده کافی نیست");
   txt("performance-label",perf.label);txt("performance-period",perf.start_at&&perf.end_at?"از "+showDate(perf.start_at)+" تا "+showDate(perf.end_at):"");
   const comps=clear("comparators");for(const c of perf.comparators??[]){const row=add("div",comps,null,"comparison-row");add("strong",row,c.label??assetNames[c.asset_type]??"معیار");const value=Number.isSafeInteger(c.delta_units_scaled)&&Number.isSafeInteger(c.scale)&&c.scale>0?fmt.format(c.delta_units_scaled/c.scale)+(c.asset_type==="gold"?" گرم":" دلار")+" تغییر معادل":"نامعلوم";add("span",row,value);}
-  txt("market-label",market.label);const items=clear("market-items");for(const i of market.items??[]){const row=add("div",items,null,"market-item");add("strong",row,i.label??assetNames[i.asset_type]??"بازار نمونه");add("div",row,Number.isSafeInteger(i.rate_irr)?irrToToman(i.rate_irr)+" تومان / "+(i.asset_type==="gold"?"گرم":i.asset_type==="coin"?"سکه":"واحد"):"نرخ نامعلوم");add("span",row,i.position_label??"موقعیت تاریخی نامعلوم","history-label");
-    if(["LOWER","MIDDLE","UPPER"].includes(i.position)){
-      const ruler=add("div",row,null,"historical-ruler");ruler.setAttribute("role","img");ruler.setAttribute("aria-label",i.position_label??"موقعیت تاریخی نمونه");
+  txt("market-label",market.label);const items=clear("market-items");for(const i of market.items??[]){const row=add("div",items,null,"market-item");add("strong",row,i.label??assetNames[i.asset_type]??"بازار نمونه");add("div",row,Number.isSafeInteger(i.rate_irr)?irrToToman(i.rate_irr)+" تومان / "+(i.asset_type==="gold"?"گرم":i.asset_type==="coin"?"سکه":"واحد"):"نرخ نامعلوم");const hasHistoryCoverage=Number.isSafeInteger(i.expected_days)&&i.expected_days>0&&Number.isSafeInteger(i.sample_count)&&i.sample_count>=0&&i.sample_count<=i.expected_days;
+    const validPosition=hasHistoryCoverage&&["LOWER","MIDDLE","UPPER"].includes(i.position);
+    const historyLabel=validPosition?({LOWER:"قیمت در بخش پایینی دامنه ۹۰روزه نمونه است.",MIDDLE:"قیمت در بخش میانی دامنه ۹۰روزه نمونه است.",UPPER:"قیمت در بخش بالایی دامنه ۹۰روزه نمونه است."}[i.position]):hasHistoryCoverage?"اطلاعات کافی برای مقایسه تاریخی در دسترس نیست.":"موقعیت تاریخی قابل نمایش نیست.";
+    add("span",row,historyLabel,"history-label");
+    if(validPosition){
+      const ruler=add("div",row,null,"historical-ruler");ruler.setAttribute("role","img");ruler.setAttribute("aria-label",historyLabel);
       for(const [key,label] of [["LOWER","بخش پایین"],["MIDDLE","بخش میانی"],["UPPER","بخش بالا"]])add("span",ruler,(i.position===key?"● ":"")+label,i.position===key?"ruler-active":"ruler-part");
     }
-    add("small",row,[stateText[i.status]?.[0],i.status_label,showDate(i.as_of),Number.isSafeInteger(i.sample_count)?fmt.format(i.sample_count)+" مشاهده فرضی":null].filter(Boolean).join("؛ "));}
+    if(hasHistoryCoverage){
+      add("small",row,"بر اساس "+fmt.format(i.sample_count)+" روز دارای نرخ نمونه از "+fmt.format(i.expected_days)+" روز مورد انتظار در ۹۰ روز گذشته.","history-coverage");
+    }
+    add("small",row,[stateText[i.status]?.[0],i.status_label,showDate(i.as_of)].filter(Boolean).join("؛ "));}
   if(!items.children.length)add("p",items,"موقعیت تاریخی قابل نمایش نیست.","muted");
   txt("risk-label",[risk.label,risk.assumption_label].filter(Boolean).join("؛ "));
   for(const [id,rows] of [["concentration",risk.concentration],["liquidity",risk.liquidity]]){const node=clear(id);for(const item of rows??[])bar(node,item.label??classNames[item.asset_class]??"نامعلوم",item.share_tenths,item.share_label??undefined);if(!node.children.length)add("p",node,"برای محاسبه، اطلاعات کافی نیست.","muted");}

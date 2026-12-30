@@ -1,0 +1,13 @@
+✔ transaction-model: ciphertext-only write and read from independent instance (319.064062ms)
+✔ transaction-model: one CAS winner, stale revision rejected (277.524632ms)
+✔ transaction-model: fresh nonce for writes and exports, authenticated recovery (491.493861ms)
+✔ transaction-model: errors fail closed, quota leaves committed bytes unchanged (255.512585ms)
+✔ transaction-model: delete tombstone invalidates another unlocked instance (430.86471ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2025.088697

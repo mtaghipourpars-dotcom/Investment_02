@@ -154,6 +154,21 @@ class FourQuestionTests(unittest.TestCase):
     def test_history_missing_coverage(self):
         c=load_calendar();o=_rate_case("gold","1","FRESH",CUT,c)["current"];h=_history("gold",o,c)
         self.assertIsNone(historical_ruler(o,h[:1],c,"physical_gold",CUT,"FRESH")["position"])
+    def test_history_exact_expected_session_coverage_boundary(self):
+        c=load_calendar();o=_rate_case("gold","1","FRESH",CUT,c)["current"];h=_history("gold",o,c)
+        expected=len(h);threshold=max(30,(expected*4+4)//5)
+        self.assertEqual(expected,76);self.assertEqual(threshold,61)
+        sufficient=historical_ruler(o,h[:threshold],c,"physical_gold",CUT,"FRESH")
+        insufficient=historical_ruler(o,h[:threshold-1],c,"physical_gold",CUT,"FRESH")
+        self.assertEqual((sufficient["sample_count"],sufficient["expected_days"]),(61,76))
+        self.assertIsNotNone(sufficient["position"])
+        self.assertEqual((insufficient["sample_count"],insufficient["expected_days"]),(60,76))
+        self.assertIsNone(insufficient["position"])
+    def test_history_unqualified_market_state_does_not_claim_coverage(self):
+        for state in ("STALE","ANOMALY","MISSING","MANUAL"):
+            for item in evaluate(state=state)["market"]["items"]:
+                with self.subTest(state=state,asset=item["asset_type"]):
+                    self.assertIsNone(item["position"]);self.assertIsNone(item["expected_days"])
     def test_history_duplicate_and_future(self):
         c=load_calendar();o=_rate_case("gold","1","FRESH",CUT,c)["current"];h=_history("gold",o,c)
         for altered in (h+[deepcopy(h[0])],h+[deepcopy(o)]):

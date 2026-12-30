@@ -41,14 +41,24 @@ class CustomerBrowserTests(unittest.TestCase):
         self.page.on("pageerror",lambda e:self.errors.append(str(e)));self.page.on("request",lambda r:self.requests.append(r.url));self.page.goto(self.base)
         expect(self.page.locator("#questions")).to_have_attribute("aria-busy","false");expect(self.page.locator("#request-error")).to_be_hidden();self.assertNotEqual(self.page.locator("#total").inner_text(),"—")
     def tearDown(self):self.context.close()
+    def screenshot_pair(self, name):
+        # Actual rendered browser frames of the synthetic fixture only.
+        out=os.environ.get("INVESTMENT02_BROWSER_EVIDENCE")
+        if not out:return
+        for layout,width,height in (("mobile",390,844),("desktop",1280,900)):
+            self.page.set_viewport_size({"width":width,"height":height})
+            self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+            self.page.screenshot(path=str(Path(out)/f"synthetic-{name}-{layout}.png"),full_page=True)
+        self.page.set_viewport_size({"width":390,"height":844})
     def test_mobile_four_questions_and_local_only(self):
         self.assertEqual(self.page.locator("html").get_attribute("dir"),"rtl")
         expect(self.page.locator("#total")).to_have_text("۲۲۸٬۰۰۰٬۰۰۰")
         self.assertEqual(self.page.locator("#questions article h2").count(),4)
         self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
         self.assertTrue(all(u.startswith(self.base) for u in self.requests));self.assertEqual(self.errors,[])
-        if os.environ.get("INVESTMENT02_BROWSER_EVIDENCE"):
-            self.page.screenshot(path=str(Path(os.environ["INVESTMENT02_BROWSER_EVIDENCE"])/"synthetic-four-questions.png"),full_page=True)
+        expect(self.page.locator(".history-coverage").first).to_contain_text("۷۶ روز دارای نرخ نمونه از ۷۶ روز مورد انتظار در ۹۰ روز گذشته")
+        expect(self.page.locator("#market-title + p")).to_contain_text("به معنی ارزانی، گرانی یا توصیه معامله نیست")
+        self.screenshot_pair("four-questions")
     def test_actual_quick_entry_clear_create_delete(self):
         self.page.locator("#start").click();self.page.locator("#clear-entries").click();expect(self.page.locator("#entry-status")).to_contain_text("سبد خالی");expect(self.page.locator("#total")).to_have_text("نامعلوم")
         for asset,amount in [("deposit","۱۰۰۰۰۰۰"),("gold","۲"),("usd","۱۰")]:
@@ -66,6 +76,32 @@ class CustomerBrowserTests(unittest.TestCase):
                     with self.page.expect_response(lambda r:r.url.endswith("/api/summary")) as pending:self.page.locator("#data-state").select_option(state)
                     self.assertTrue(pending.value.ok);expect(self.page.locator("#questions")).to_have_attribute("aria-busy","false")
                 expect(self.page.locator("#data-explanation")).to_contain_text(phrase);expect(self.page.locator("#request-error")).to_be_hidden()
+                if state in ("FRESH","CLOSED"):
+                    self.assertEqual(self.page.locator(".historical-ruler").count(),3)
+                    self.assertEqual(self.page.locator(".history-coverage").count(),3)
+                else:
+                    self.assertEqual(self.page.locator(".historical-ruler").count(),0)
+                    self.assertEqual(self.page.locator(".history-coverage").count(),0)
+                    expect(self.page.locator(".history-label").first).to_contain_text("موقعیت تاریخی قابل نمایش نیست")
+                self.screenshot_pair(state.lower())
+        # Exercise genuine domain-engine coverage rejection as a synthetic UI response,
+        # not a seventh market state or a claim that the fixture is real history.
+        from facade import evaluate,_rate_case,_history,CUT
+        from four_questions import historical_ruler
+        from market_calendar import load_calendar
+        c=load_calendar();current=_rate_case("gold","1","FRESH",CUT,c)["current"]
+        partial=historical_ruler(current,_history("gold",current,c)[:1],c,"physical_gold",CUT,"FRESH")
+        self.assertIsNone(partial["position"]);self.assertEqual(partial["sample_count"],1)
+        payload=evaluate(state="FRESH");payload["market"]["items"][0].update(partial)
+        self.page.route("**/api/summary",lambda route:route.fulfill(json=payload))
+        with self.page.expect_response(lambda r:r.url.endswith("/api/summary")):
+            self.page.locator("#data-state").select_option("FRESH")
+        expect(self.page.locator("#questions")).to_have_attribute("aria-busy","false")
+        gold=self.page.locator(".market-item").first
+        expect(gold.locator(".history-label")).to_have_text("اطلاعات کافی برای مقایسه تاریخی در دسترس نیست.")
+        expect(gold.locator(".history-coverage")).to_contain_text("۱ روز دارای نرخ نمونه از ۷۶ روز مورد انتظار")
+        self.assertEqual(gold.locator(".historical-ruler").count(),0)
+        self.screenshot_pair("partial-history-fixture")
         self.assertEqual(self.errors,[])
     def test_fractional_coin_rejected_without_request(self):
         self.page.locator("#start").click();self.page.locator("#asset").select_option("coin");self.page.locator("#amount").fill("۰٫۵");n=sum(r.endswith("/api/summary") for r in self.requests);self.page.locator("#quick-form button[type=submit]").click();expect(self.page.locator("#entry-status")).to_contain_text("عدد صحیح");self.assertEqual(sum(r.endswith("/api/summary") for r in self.requests),n)

@@ -11,3 +11,6 @@ New runtime consumers go through the public four-question facade, not canonical/
 
 ## Acceptance-only freeze
 Owner decision after browser slice: freeze all new features and Wave 2. Work only on actual browser, human target-user evidence, seven-day independent-source monitoring/history/calendar, and legal/security clearance. No real personal data. Do not relax G06/G04 or count planned/skipped tests as passes. Read docs/task03-gate-closure.md.
+
+## Customer-first decision
+Owner accepted P0 customer value, data trust, confidentiality and comprehension ahead of percentile optimization. Maintain current 90 calendar day, minimum 30 and 80% expected market-session coverage policy as INTERNAL fixture-only pending validation; reject universal 75/90 and hysteresis, midrank research only. No forward-fill, no historic price category as cheap/expensive/trading advice. Small copy/acceptance evidence changes allowed; no feature expansion or real private data. See docs/task03-customer-first-acceptance.md.
