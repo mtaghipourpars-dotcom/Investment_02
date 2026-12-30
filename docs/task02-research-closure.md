@@ -32,3 +32,6 @@ Secondary law reproductions checked: [law text](https://www.ekhtebar.ir/قانو
 
 ## Final status
 G04 partial actual one-source research; no actual seven-day completed window or 2 independent authorized providers. G05 materially advanced but disagreement shows unresolved model validity and point-in-time limitations. G06 blocked pending actual human participants. G07 source-publisher permission now documented for NerkhAra, downstream rights chain open. G08 written regulator/qualified legal determination absent. G09 existing local security tests passed, real environment remains unverified. No waivers. Task02 NOT PASSED; public launch and Task03 remain gated.
+
+## Bounded follow-through activated
+A seven-occurrence daily research-capture automation was created and confirmed active, starting 2026-12-31, Asia/Tehran (around midday; flexible scheduling). It will attempt one actual research capture per day, write date-keyed evidence to task02/research-evidence/daily/ without overwrites, retain actual errors and report after the seventh run. This does not constitute a frozen G04 eligible-poll schedule, and no run or response has yet occurred. No new public feature, purchase, or gate waiver. Actual successful and failed future runs must be inspected; cancel after the bounded recurrence if necessary.
