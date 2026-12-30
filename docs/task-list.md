@@ -30,3 +30,6 @@ Read active baseline; identify scope and dependency; record on entry; execute au
 
 ## Task02 follow-up
 T02.3: executable offline polling evidence calculator and point-in-time edition replay; no live collection. T02.5: local session, atomic revocation and backup integrity exercised; G09 remains partial. T02.6: interactive fixture, concrete script and anonymous evidence validator; no real user observations. T02.7: follow-up regression results in [closure evidence](task02-closure-followup.md), not independent operational acceptance. T02.8 remains blocked by actual external evidence; no scope waiver or calendar plan.
+
+## Task02 further actual research
+T02.1/T02.3: keyless NerkhAra publisher commercial-use terms and actual live research capture (3/3) with upstream verification still open; second source EZRate key required. T02.4: 184-day paired archival research exposed 81 disagreement days; fail-closed consensus prototype, no approved formula changes. T02.7: live research validator and independent-path historical replay evidence; remaining G04–G09 gates unchanged. [Evidence, exact sources and current disposition](task02-research-closure.md).

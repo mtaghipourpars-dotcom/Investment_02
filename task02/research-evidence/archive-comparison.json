@@ -1,0 +1,127 @@
+{
+  "attribution": "NerkhAra — https://nerkhara.com",
+  "baseline": "AlanChand CC BY 4.0, historical-data/",
+  "mode": "RETROSPECTIVE_CROSS_SOURCE_RESEARCH",
+  "window": [
+    "2026-06-29",
+    "2026-12-29"
+  ],
+  "results": {
+    "gold": {
+      "receipt": {
+        "url": "https://nerkhara.com/api/v1/history/gold-18k.csv",
+        "started_at": "2026-12-30T13:49:44.297341+00:00",
+        "received_at": "2026-12-30T13:49:47.936752+00:00",
+        "http_status": 200,
+        "content_type": "text/csv; charset=utf-8",
+        "http_date": "Wed, 30 Dec 2026 13:49:47 GMT",
+        "etag": "\"6b350a68-1313c\"",
+        "bytes": 78140,
+        "sha256": "4839a2f1bcbdfef0076303d7261fb9df76b6dfcc71a3a42d1d4fdd1bd1db3ee7"
+      },
+      "archive_rows": 3747,
+      "first": "2016-09-21",
+      "last": "2026-12-30",
+      "common_window": {
+        "n": 184,
+        "median_abs_pct": "0.4710387819640458026977364581",
+        "p95_abs_pct": "2.005713124423384300578557726",
+        "max_abs_pct": "4.495776693207477966522459985"
+      },
+      "above_5pct": 0
+    },
+    "coin": {
+      "receipt": {
+        "url": "https://nerkhara.com/api/v1/history/coin-emami.csv",
+        "started_at": "2026-12-30T13:49:47.994372+00:00",
+        "received_at": "2026-12-30T13:49:51.749049+00:00",
+        "http_status": 200,
+        "content_type": "text/csv; charset=utf-8",
+        "http_date": "Wed, 30 Dec 2026 13:49:51 GMT",
+        "etag": "\"6b350a68-13ef8\"",
+        "bytes": 81656,
+        "sha256": "e5f09bb9a850be2a83335d3c1c22a643a5243f4c204e57cbaecf5cd070844cac"
+      },
+      "archive_rows": 3753,
+      "first": "2016-09-21",
+      "last": "2026-12-30",
+      "common_window": {
+        "n": 184,
+        "median_abs_pct": "0.2772178439994349085258176167",
+        "p95_abs_pct": "1.343069428426051560379918589",
+        "max_abs_pct": "3.160465660685154975530179445"
+      },
+      "above_5pct": 0
+    },
+    "usd": {
+      "receipt": {
+        "url": "https://nerkhara.com/api/v1/history/usd.csv",
+        "started_at": "2026-12-30T13:49:51.787707+00:00",
+        "received_at": "2026-12-30T13:49:54.830231+00:00",
+        "http_status": 200,
+        "content_type": "text/csv; charset=utf-8",
+        "http_date": "Wed, 30 Dec 2026 13:49:54 GMT",
+        "etag": "\"6b350a68-11e67\"",
+        "bytes": 73319,
+        "sha256": "293deca6db1bd82c5e002d0b84a3cd446677763b4167e684895454e3ece991fd"
+      },
+      "archive_rows": 3748,
+      "first": "2016-09-21",
+      "last": "2026-12-30",
+      "common_window": {
+        "n": 184,
+        "median_abs_pct": "0.4261911282456137152192185184",
+        "p95_abs_pct": "1.541731591775411971078670860",
+        "max_abs_pct": "2.078538597085733649610301593"
+      },
+      "above_5pct": 0
+    }
+  },
+  "thermometer_sensitivity": [
+    {
+      "min_samples": 60,
+      "percentiles": [
+        "0.25",
+        "0.75"
+      ],
+      "comparable_days": 184,
+      "agreement": 103,
+      "disagreement": 81,
+      "unknown_days": 0
+    },
+    {
+      "min_samples": 75,
+      "percentiles": [
+        "0.25",
+        "0.75"
+      ],
+      "comparable_days": 184,
+      "agreement": 103,
+      "disagreement": 81,
+      "unknown_days": 0
+    },
+    {
+      "min_samples": 60,
+      "percentiles": [
+        "0.20",
+        "0.80"
+      ],
+      "comparable_days": 184,
+      "agreement": 117,
+      "disagreement": 67,
+      "unknown_days": 0
+    },
+    {
+      "min_samples": 60,
+      "percentiles": [
+        "0.30",
+        "0.70"
+      ],
+      "comparable_days": 184,
+      "agreement": 113,
+      "disagreement": 71,
+      "unknown_days": 0
+    }
+  ],
+  "limits": "Provider method may differ; shared upstream possible, current archive editions not original known-at vintages. Archive notes absent from NerkhAra CSV; estimated rows cannot be excluded there. Neither accuracy nor independence proved."
+}

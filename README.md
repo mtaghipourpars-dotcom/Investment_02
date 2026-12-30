@@ -15,3 +15,5 @@ Task01 تنظیم دامنه و معماری، Task02 هسته داده و بر�
 [legacy/v1-archive](https://github.com/mtaghipourpars-dotcom/Investment_02/tree/legacy/v1-archive) · [snapshot ثابت پیش از بازتنظیم](https://github.com/mtaghipourpars-dotcom/Investment_02/tree/5c7ae7c230364016db87ff390be824c22f27fcaa). ۱۹۴ فایل قبلی شامل ۳۳ قابلیت، ۳۱ ADR، نسخه اجرایی سابق و شواهد، حفظ شده‌اند. هیچ‌یک به معنی دامنه فعال یا محصول آماده نیست. انتقال انتخابی فقط بعد از بررسی/تست و ثبت شواهد.
 
 - [پیگیری تکمیل فاز ۲ و شواهد جدید](docs/task02-closure-followup.md) · [گزارش آزمون جدید](task02/closure-test-report.txt). نسخه تعاملی محلی: `cd task02 && python3 workbench.py` (فقط داده فرضی؛ بدون استفاده واقعی).
+
+- [پژوهش عملی منابع جایگزین و اختلاف دماسنج](docs/task02-research-closure.md) · [شواهد واقعی API](task02/research-evidence/initial-capture.json).

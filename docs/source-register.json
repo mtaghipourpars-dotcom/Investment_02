@@ -123,35 +123,96 @@
         "BANK_DEPOSIT": "owner-entered dated balance"
       },
       "requires_market_feed": false
+    },
+    {
+      "id": "nerkhara",
+      "name": "NerkhAra",
+      "status": "LIVE_RESEARCH_ENDPOINT_ACTUALLY_TESTED_NOT_PRODUCTION_QUALIFIED",
+      "api": "https://nerkhara.com/en/api/",
+      "methodology": "https://nerkhara.com/en/methodology/",
+      "publisher_terms": "Commercial use offered with attribution/link and preservation of timestamp; no warranty; upstream rights not independently resolved",
+      "independent_upstream_verified": false,
+      "declared_upstreams": [
+        "TGJU",
+        "Bonbast"
+      ],
+      "markets": {
+        "GOLD_18K_GRAM": "gold-18k",
+        "COIN_IMAMI": "coin-emami",
+        "USD_FREE_MARKET": "usd"
+      },
+      "actual_capture": "task02/research-evidence/initial-capture.json",
+      "history_comparison": "task02/research-evidence/archive-comparison-confirmation.json",
+      "commercial_permission": "PUBLISHER_GRANT_OBSERVED_UPSTREAM_RIGHTS_OPEN"
+    },
+    {
+      "id": "ezrate",
+      "name": "EZRate",
+      "status": "POTENTIALLY_DISTINCT_SOURCE_API_KEY_REQUIRED_UNTESTED",
+      "api": "https://ezrate.me/en/api",
+      "terms": "https://ezrate.me/en/legal/api",
+      "method_claim": "median of trading groups; independent upstream unverified",
+      "commercial_permission": "ATTRIBUTION_AND_CACHING_ALLOWED_RAW_RESALE_PROHIBITED; intended use needs review",
+      "independent_upstream_verified": false,
+      "api_key": "NOT_AVAILABLE"
+    },
+    {
+      "id": "iran-market",
+      "name": "Iran Market Data",
+      "status": "AGGREGATOR_CANDIDATE_NOT_INDEPENDENT",
+      "docs": "https://iran-market.github.io/docs/",
+      "commercial_permission": "PROJECT_GRANT_ONLY; explicitly defers original providers' rights",
+      "independent_upstream_verified": false
+    },
+    {
+      "id": "pricedb",
+      "name": "PriceDB",
+      "status": "TGJU_DOWNSTREAM_NOT_INDEPENDENT",
+      "docs": "https://github.com/margani/pricedb",
+      "commercial_permission": "UPSTREAM_RIGHTS_OPEN",
+      "independent_upstream_verified": false
     }
   ],
   "market_candidates": {
     "GOLD_18K_GRAM": [
       "alanchand",
       "tgju",
-      "navasan"
+      "navasan",
+      "nerkhara",
+      "ezrate",
+      "iran-market",
+      "pricedb"
     ],
     "COIN_IMAMI": [
       "alanchand",
       "tgju",
-      "navasan"
+      "navasan",
+      "nerkhara",
+      "ezrate",
+      "iran-market",
+      "pricedb"
     ],
     "USD_FREE_MARKET": [
       "alanchand",
       "tgju",
       "bonbast",
-      "navasan"
+      "navasan",
+      "nerkhara",
+      "ezrate",
+      "iran-market",
+      "pricedb"
     ],
     "BANK_DEPOSIT": [
       "user_manual"
     ]
   },
   "qualification": {
-    "G04": "BLOCKED: live commercial terms, independently qualified observations, actual seven-day eligible polling and fallback tests incomplete",
-    "G05": "historical one-provider dataset obtained; separate backtest evidence required",
-    "G07": "historical AlanChand license only; live permissions blocked",
+    "G04": "BLOCKED: NerkhAra actually reachable on all three instruments at a single capture; no 2 independent qualified providers or 7-day evidence",
+    "G05": "184 paired historical dates per series; thermometer class disagreement 81/184; not point-in-time or final approval",
+    "G07": "Historical AlanChand grant; NerkhAra publisher commercial grant with attribution/time; upstream rights and intended commercial use not independently verified",
     "actual_7day_reliability": null,
-    "qualified_live_sources": 0
+    "qualified_live_sources": 0,
+    "research_valid_live_capture_count": 3
   },
   "research_samples_status": "PUBLIC_INDEX_RESEARCH_ONLY; not production data, not synchronized, not functional fixture input"
 }

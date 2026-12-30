@@ -15,3 +15,6 @@ Open demo-output/index.html or loopback http://127.0.0.1:8765 for quick-entry fi
 
 ## Task02 follow-up
 Run `python3 workbench.py` and open http://127.0.0.1:8766 on the same machine. Only synthetic values; local, temporary browser-scoped fixture, editable preferences, profile and holdings history, opt-in/threshold/cancel preview, separate quality exercise. The previous quick-entry prototype remains intact. `python3 -m unittest discover -v` runs all suites. [Gate collection procedures and current disposition](../docs/task02-closure-followup.md); evidence templates are empty, not actual observed data. Do not expose this server on a network or use real private data.
+
+## Actual source research
+`python3 research_capture.py capture /tmp/new-capture.json` obtains three NerkhAra research-only observations from the explicitly documented keyless API; no production feed. `python3 research_capture.py compare /tmp/new-comparison.json --private-archive-dir /tmp/private-data` performs historical comparison and sensitivity. Do not put bulk archives in the public repo. See [research closure evidence](../docs/task02-research-closure.md).

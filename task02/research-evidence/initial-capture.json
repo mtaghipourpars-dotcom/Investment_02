@@ -1,0 +1,79 @@
+{
+  "attribution": "NerkhAra — https://nerkhara.com",
+  "terms": "https://nerkhara.com/en/api/",
+  "scope": "single research capture; no G04 or rights approval",
+  "observations": [
+    {
+      "id": "gold-18k",
+      "status": "RESEARCH_VALID",
+      "url": "https://nerkhara.com/api/v1/latest/gold-18k.json",
+      "started_at": "2026-12-30T13:49:31.551631+00:00",
+      "received_at": "2026-12-30T13:49:36.892155+00:00",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "http_date": "Wed, 30 Dec 2026 13:49:36 GMT",
+      "etag": "\"6b350a68-2e6\"",
+      "bytes": 742,
+      "sha256": "e1560d0a91abf5f88172cb3579b4cfe15a1bc348e71a5adda526bc0973c82fea",
+      "raw_json_utf8": "{\"api\":\"nerkhara/v1\",\"generated_utc\":\"2026-12-30T13:42:30\",\"attribution\":\"NerkhAra — https://nerkhara.com\",\"documentation\":\"https://nerkhara.com/en/api/\",\"item\":{\"id\":\"gold-18k\",\"family\":\"gold\",\"name\":{\"en\":\"18K gold, 1 g\",\"fa\":\"طلای ۱۸ عیار (گرم)\"},\"unit\":\"IRT\",\"price\":25243795.0,\"price_irt\":null,\"change_pct\":-0.08,\"low_24h\":null,\"high_24h\":null,\"spread_pct\":0.09,\"sources\":2,\"method\":\"average\",\"as_of\":null,\"updated_utc\":\"2026-12-30T13:41:48\",\"stale\":false,\"page\":{\"fa\":\"https://nerkhara.com/tala-18-ayar/\",\"en\":\"https://nerkhara.com/en/tala-18-ayar/\"},\"history\":{\"json\":\"https://nerkhara.com/api/v1/history/gold-18k.json\",\"csv\":\"https://nerkhara.com/api/v1/history/gold-18k.csv\",\"first\":\"2016-09-21\",\"last\":\"2026-12-30\"}}}",
+      "normalized": {
+        "market": "GOLD_18K_GRAM",
+        "price_irr": "252437950.0",
+        "effective_at": "2026-12-30T13:41:48+00:00",
+        "age_seconds": 468.892155,
+        "reported_source_count": 2,
+        "method": "average",
+        "spread_pct": 0.09,
+        "mode": "RESEARCH_ONLY_NOT_LIVE_QUALIFIED"
+      }
+    },
+    {
+      "id": "coin-emami",
+      "status": "RESEARCH_VALID",
+      "url": "https://nerkhara.com/api/v1/latest/coin-emami.json",
+      "started_at": "2026-12-30T13:49:37.142985+00:00",
+      "received_at": "2026-12-30T13:49:40.276932+00:00",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "http_date": "Wed, 30 Dec 2026 13:49:40 GMT",
+      "etag": "\"6b350a68-2d9\"",
+      "bytes": 729,
+      "sha256": "f1b4a287dc88328ee962a36d1cc462f23fceedd6fc9dcd49c3532dcf73832137",
+      "raw_json_utf8": "{\"api\":\"nerkhara/v1\",\"generated_utc\":\"2026-12-30T13:42:30\",\"attribution\":\"NerkhAra — https://nerkhara.com\",\"documentation\":\"https://nerkhara.com/en/api/\",\"item\":{\"id\":\"coin-emami\",\"family\":\"coin\",\"name\":{\"en\":\"Emami coin\",\"fa\":\"سکه امامی\"},\"unit\":\"IRT\",\"price\":254887500.0,\"price_irt\":null,\"change_pct\":0.51,\"low_24h\":null,\"high_24h\":null,\"spread_pct\":0.09,\"sources\":2,\"method\":\"average\",\"as_of\":null,\"updated_utc\":\"2026-12-30T13:41:48\",\"stale\":false,\"page\":{\"fa\":\"https://nerkhara.com/sekke-emami/\",\"en\":\"https://nerkhara.com/en/sekke-emami/\"},\"history\":{\"json\":\"https://nerkhara.com/api/v1/history/coin-emami.json\",\"csv\":\"https://nerkhara.com/api/v1/history/coin-emami.csv\",\"first\":\"2016-09-21\",\"last\":\"2026-12-30\"}}}",
+      "normalized": {
+        "market": "COIN_IMAMI",
+        "price_irr": "2548875000.0",
+        "effective_at": "2026-12-30T13:41:48+00:00",
+        "age_seconds": 472.276932,
+        "reported_source_count": 2,
+        "method": "average",
+        "spread_pct": 0.09,
+        "mode": "RESEARCH_ONLY_NOT_LIVE_QUALIFIED"
+      }
+    },
+    {
+      "id": "usd",
+      "status": "RESEARCH_VALID",
+      "url": "https://nerkhara.com/api/v1/latest/usd.json",
+      "started_at": "2026-12-30T13:49:40.527232+00:00",
+      "received_at": "2026-12-30T13:49:43.746905+00:00",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "http_date": "Wed, 30 Dec 2026 13:49:43 GMT",
+      "etag": "\"6b350a68-2f1\"",
+      "bytes": 753,
+      "sha256": "78ebe5eb4464c36d9b8431855df12434bc5b9b15a42f4744a6df0eeaff84c28e",
+      "raw_json_utf8": "{\"api\":\"nerkhara/v1\",\"generated_utc\":\"2026-12-30T13:42:30\",\"attribution\":\"NerkhAra — https://nerkhara.com\",\"documentation\":\"https://nerkhara.com/en/api/\",\"item\":{\"id\":\"usd\",\"family\":\"currency\",\"name\":{\"en\":\"US dollar (Tehran free market)\",\"fa\":\"دلار آمریکا (بازار آزاد)\"},\"unit\":\"IRT\",\"price\":294000.0,\"price_irt\":null,\"change_pct\":1.14,\"low_24h\":290700.0,\"high_24h\":293800.0,\"spread_pct\":0.34,\"sources\":2,\"method\":\"average\",\"as_of\":null,\"updated_utc\":\"2026-12-30T13:41:48\",\"stale\":false,\"page\":{\"fa\":\"https://nerkhara.com/dollar/\",\"en\":\"https://nerkhara.com/en/dollar/\"},\"history\":{\"json\":\"https://nerkhara.com/api/v1/history/usd.json\",\"csv\":\"https://nerkhara.com/api/v1/history/usd.csv\",\"first\":\"2016-09-21\",\"last\":\"2026-12-30\"}}}",
+      "normalized": {
+        "market": "USD_FREE_MARKET",
+        "price_irr": "2940000.0",
+        "effective_at": "2026-12-30T13:41:48+00:00",
+        "age_seconds": 475.746905,
+        "reported_source_count": 2,
+        "method": "average",
+        "spread_pct": 0.34,
+        "mode": "RESEARCH_ONLY_NOT_LIVE_QUALIFIED"
+      }
+    }
+  ]
+}
