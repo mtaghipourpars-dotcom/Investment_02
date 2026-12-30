@@ -35,3 +35,6 @@ G04 partial actual one-source research; no actual seven-day completed window or 
 
 ## Bounded follow-through activated
 A seven-occurrence daily research-capture automation was created and confirmed active, starting 2026-12-31, Asia/Tehran (around midday; flexible scheduling). It will attempt one actual research capture per day, write date-keyed evidence to task02/research-evidence/daily/ without overwrites, retain actual errors and report after the seventh run. This does not constitute a frozen G04 eligible-poll schedule, and no run or response has yet occurred. No new public feature, purchase, or gate waiver. Actual successful and failed future runs must be inspected; cancel after the bounded recurrence if necessary.
+
+## شاهد پژوهشی دوم در برش مرورگر
+در ۲۰۲۶-۱۲-۳۰ درخواست‌های واقعی مجدد NerkhAra (سه بازار) با HTTP 200 و RESEARCH_VALID ثبت شدند: [task03-browser-followup.json](../task02/research-evidence/task03-browser-followup.json). دو نوبت قابل بازخوانی در یک روز، هنوز استقلال، G04 و حقوق کامل را اثبات نمی‌کند. داده خام پژوهشی وارد UI نمونه یا تاریخچه عمومی نشده است.
