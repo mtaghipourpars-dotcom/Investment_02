@@ -1,0 +1,654 @@
+{
+  "scope": "RETROSPECTIVE_DIAGNOSTICS_ONLY",
+  "sources": [
+    "AlanChand CC BY 4.0 https://alanchand.com/en/privacy",
+    "NerkhAra https://nerkhara.com/en/api/"
+  ],
+  "policy": {
+    "rank_metric": "empirical midrank; original labels use interpolated quartile",
+    "boundary_candidate": "adjacent categories, rank gap <=3 pp, both within 3pp of common threshold; relative rate gap <=1%",
+    "large_rate_discrepancy": ">=5% relative quote gap; NOT proved source error",
+    "other": "unresolved: date-only archive has no time/type/venue provenance for causal attribution",
+    "hysteresis": "research only: enter low below 22 or upper above 78, retain low through 28 or upper through 72; unknown resets state; not tuned or approved",
+    "gap": "no forward fill; observations do not prove an official active session"
+  },
+  "markets": {
+    "gold": {
+      "receipt": {
+        "url": "https://nerkhara.com/api/v1/history/gold-18k.csv",
+        "started_at": "2026-12-30T19:05:46.320484+00:00",
+        "received_at": "2026-12-30T19:05:49.339178+00:00",
+        "http_status": 200,
+        "content_type": "text/csv; charset=utf-8",
+        "http_date": "Wed, 30 Dec 2026 19:05:49 GMT",
+        "etag": "\"6b355303-13128\"",
+        "bytes": 78120,
+        "sha256": "71d41e79d60c96265318bc4cb9b1e65e1dbebfb9929bf571a08dd11f1f5d8d3c"
+      },
+      "same_archive_as_previous": true,
+      "same_alanchand_as_previous": true,
+      "agreement": 173,
+      "disagreements": 11,
+      "unknown": 0,
+      "buckets": {
+        "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE": 11
+      },
+      "dates": [
+        {
+          "date": "2026-07-10",
+          "alanchand_category": "LOWER",
+          "nerkhara_category": "MIDDLE",
+          "alanchand_percentile": 22.9885,
+          "nerkhara_percentile": 50.0,
+          "rank_gap_pp": 27.0115,
+          "relative_price_gap_pct": 1.9673,
+          "prior_samples_alanchand": 87,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-07-11",
+          "alanchand_category": "LOWER",
+          "nerkhara_category": "MIDDLE",
+          "alanchand_percentile": 21.8391,
+          "nerkhara_percentile": 38.8889,
+          "rank_gap_pp": 17.0498,
+          "relative_price_gap_pct": 1.4061,
+          "prior_samples_alanchand": 87,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-08-08",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "UPPER",
+          "alanchand_percentile": 70.0,
+          "nerkhara_percentile": 81.1111,
+          "rank_gap_pp": 11.1111,
+          "relative_price_gap_pct": 0.0868,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-08-09",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "UPPER",
+          "alanchand_percentile": 71.1111,
+          "nerkhara_percentile": 82.2222,
+          "rank_gap_pp": 11.1111,
+          "relative_price_gap_pct": 0.0711,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-08-10",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "UPPER",
+          "alanchand_percentile": 73.8889,
+          "nerkhara_percentile": 81.1111,
+          "rank_gap_pp": 7.2222,
+          "relative_price_gap_pct": 0.0867,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-10-30",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "UPPER",
+          "alanchand_percentile": 70.0,
+          "nerkhara_percentile": 74.4444,
+          "rank_gap_pp": 4.4444,
+          "relative_price_gap_pct": 1.279,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-11-20",
+          "alanchand_category": "LOWER",
+          "nerkhara_category": "MIDDLE",
+          "alanchand_percentile": 20.0,
+          "nerkhara_percentile": 33.3333,
+          "rank_gap_pp": 13.3333,
+          "relative_price_gap_pct": 2.5913,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-11-22",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "LOWER",
+          "alanchand_percentile": 25.5556,
+          "nerkhara_percentile": 15.5556,
+          "rank_gap_pp": 10.0,
+          "relative_price_gap_pct": 1.2717,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-12-05",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "UPPER",
+          "alanchand_percentile": 66.1111,
+          "nerkhara_percentile": 76.6667,
+          "rank_gap_pp": 10.5556,
+          "relative_price_gap_pct": 1.0219,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-12-14",
+          "alanchand_category": "LOWER",
+          "nerkhara_category": "MIDDLE",
+          "alanchand_percentile": 22.2222,
+          "nerkhara_percentile": 26.6667,
+          "rank_gap_pp": 4.4444,
+          "relative_price_gap_pct": 2.0125,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-12-15",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "LOWER",
+          "alanchand_percentile": 31.1111,
+          "nerkhara_percentile": 24.4444,
+          "rank_gap_pp": 6.6667,
+          "relative_price_gap_pct": 1.4714,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        }
+      ],
+      "midrank_without_hysteresis": {
+        "agreement": 173,
+        "disagreement": 11
+      },
+      "hypothetical_percentile_hysteresis": {
+        "comparable": 184,
+        "agreement": 170,
+        "disagreement": 14
+      },
+      "nowruz_window": {
+        "alanchand": {
+          "days": 22,
+          "current_observed": 10,
+          "qualified_90_observations": 10,
+          "span_days_90_observations_min": 120,
+          "span_days_90_observations_max": 132
+        },
+        "nerkhara": {
+          "days": 22,
+          "current_observed": 22,
+          "qualified_72_of_90": 22,
+          "qualified_75_of_90": 22,
+          "qualified_90_observations": 22,
+          "span_days_90_observations_min": 90,
+          "span_days_90_observations_max": 90
+        }
+      },
+      "same_counts_as_previous": true
+    },
+    "coin": {
+      "receipt": {
+        "url": "https://nerkhara.com/api/v1/history/coin-emami.csv",
+        "started_at": "2026-12-30T19:05:49.819187+00:00",
+        "received_at": "2026-12-30T19:05:52.095247+00:00",
+        "http_status": 200,
+        "content_type": "text/csv; charset=utf-8",
+        "http_date": "Wed, 30 Dec 2026 19:05:52 GMT",
+        "etag": "\"6b355303-13ee3\"",
+        "bytes": 81635,
+        "sha256": "2dd096920abf750c2a2c8f041f5c02c2a032dd0a8ae6722cf3fb0d8ab7087c86"
+      },
+      "same_archive_as_previous": true,
+      "same_alanchand_as_previous": true,
+      "agreement": 174,
+      "disagreements": 10,
+      "unknown": 0,
+      "buckets": {
+        "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE": 6,
+        "BOUNDARY_SMALL_CANDIDATE": 4
+      },
+      "dates": [
+        {
+          "date": "2026-08-08",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "UPPER",
+          "alanchand_percentile": 73.3333,
+          "nerkhara_percentile": 77.7778,
+          "rank_gap_pp": 4.4444,
+          "relative_price_gap_pct": 0.819,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-08-09",
+          "alanchand_category": "UPPER",
+          "nerkhara_category": "MIDDLE",
+          "alanchand_percentile": 75.0,
+          "nerkhara_percentile": 74.4444,
+          "rank_gap_pp": 0.5556,
+          "relative_price_gap_pct": 0.3255,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "BOUNDARY_SMALL_CANDIDATE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-08-10",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "UPPER",
+          "alanchand_percentile": 73.8889,
+          "nerkhara_percentile": 75.0,
+          "rank_gap_pp": 1.1111,
+          "relative_price_gap_pct": 0.0583,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "BOUNDARY_SMALL_CANDIDATE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-10-30",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "UPPER",
+          "alanchand_percentile": 76.1111,
+          "nerkhara_percentile": 77.7778,
+          "rank_gap_pp": 1.6667,
+          "relative_price_gap_pct": 0.0494,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "BOUNDARY_SMALL_CANDIDATE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-11-05",
+          "alanchand_category": "UPPER",
+          "nerkhara_category": "MIDDLE",
+          "alanchand_percentile": 80.0,
+          "nerkhara_percentile": 72.2222,
+          "rank_gap_pp": 7.7778,
+          "relative_price_gap_pct": 0.4217,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-12-04",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "UPPER",
+          "alanchand_percentile": 61.1111,
+          "nerkhara_percentile": 86.6667,
+          "rank_gap_pp": 25.5556,
+          "relative_price_gap_pct": 1.6219,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-12-13",
+          "alanchand_category": "LOWER",
+          "nerkhara_category": "MIDDLE",
+          "alanchand_percentile": 25.0,
+          "nerkhara_percentile": 33.3333,
+          "rank_gap_pp": 8.3333,
+          "relative_price_gap_pct": 2.2786,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-12-14",
+          "alanchand_category": "LOWER",
+          "nerkhara_category": "MIDDLE",
+          "alanchand_percentile": 16.6667,
+          "nerkhara_percentile": 26.6667,
+          "rank_gap_pp": 10.0,
+          "relative_price_gap_pct": 3.1605,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-12-18",
+          "alanchand_category": "LOWER",
+          "nerkhara_category": "MIDDLE",
+          "alanchand_percentile": 25.0,
+          "nerkhara_percentile": 26.6667,
+          "rank_gap_pp": 1.6667,
+          "relative_price_gap_pct": 0.0863,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "BOUNDARY_SMALL_CANDIDATE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-12-29",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "LOWER",
+          "alanchand_percentile": 30.0,
+          "nerkhara_percentile": 23.3333,
+          "rank_gap_pp": 6.6667,
+          "relative_price_gap_pct": 0.495,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        }
+      ],
+      "midrank_without_hysteresis": {
+        "agreement": 179,
+        "disagreement": 5
+      },
+      "hypothetical_percentile_hysteresis": {
+        "comparable": 184,
+        "agreement": 179,
+        "disagreement": 5
+      },
+      "nowruz_window": {
+        "alanchand": {
+          "days": 22,
+          "current_observed": 6,
+          "qualified_90_observations": 6,
+          "span_days_90_observations_min": 121,
+          "span_days_90_observations_max": 137
+        },
+        "nerkhara": {
+          "days": 22,
+          "current_observed": 22,
+          "qualified_72_of_90": 22,
+          "qualified_75_of_90": 22,
+          "qualified_90_observations": 22,
+          "span_days_90_observations_min": 90,
+          "span_days_90_observations_max": 90
+        }
+      },
+      "same_counts_as_previous": true
+    },
+    "usd": {
+      "receipt": {
+        "url": "https://nerkhara.com/api/v1/history/usd.csv",
+        "started_at": "2026-12-30T19:05:52.495388+00:00",
+        "received_at": "2026-12-30T19:05:55.899533+00:00",
+        "http_status": 200,
+        "content_type": "text/csv; charset=utf-8",
+        "http_date": "Wed, 30 Dec 2026 19:05:55 GMT",
+        "etag": "\"6b355303-11e55\"",
+        "bytes": 73301,
+        "sha256": "317fb60ea0dc78e4086ca6ef2d7314dafb6da627eed73510b0660f6b3092825d"
+      },
+      "same_archive_as_previous": true,
+      "same_alanchand_as_previous": true,
+      "agreement": 168,
+      "disagreements": 16,
+      "unknown": 0,
+      "buckets": {
+        "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE": 16
+      },
+      "dates": [
+        {
+          "date": "2026-07-06",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "UPPER",
+          "alanchand_percentile": 63.3333,
+          "nerkhara_percentile": 84.4444,
+          "rank_gap_pp": 21.1111,
+          "relative_price_gap_pct": 0.1287,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-07-07",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "UPPER",
+          "alanchand_percentile": 66.6667,
+          "nerkhara_percentile": 84.4444,
+          "rank_gap_pp": 17.7778,
+          "relative_price_gap_pct": 0.0845,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-07-11",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "UPPER",
+          "alanchand_percentile": 65.5556,
+          "nerkhara_percentile": 93.3333,
+          "rank_gap_pp": 27.7778,
+          "relative_price_gap_pct": 1.8658,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-08-11",
+          "alanchand_category": "UPPER",
+          "nerkhara_category": "MIDDLE",
+          "alanchand_percentile": 78.8889,
+          "nerkhara_percentile": 73.3333,
+          "rank_gap_pp": 5.5556,
+          "relative_price_gap_pct": 0.7435,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-08-12",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "UPPER",
+          "alanchand_percentile": 73.3333,
+          "nerkhara_percentile": 77.7778,
+          "rank_gap_pp": 4.4444,
+          "relative_price_gap_pct": 0.3205,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-08-13",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "UPPER",
+          "alanchand_percentile": 72.2222,
+          "nerkhara_percentile": 77.2222,
+          "rank_gap_pp": 5.0,
+          "relative_price_gap_pct": 0.4278,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-08-14",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "UPPER",
+          "alanchand_percentile": 73.3333,
+          "nerkhara_percentile": 76.6667,
+          "rank_gap_pp": 3.3333,
+          "relative_price_gap_pct": 0.267,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-08-18",
+          "alanchand_category": "UPPER",
+          "nerkhara_category": "MIDDLE",
+          "alanchand_percentile": 78.8889,
+          "nerkhara_percentile": 70.0,
+          "rank_gap_pp": 8.8889,
+          "relative_price_gap_pct": 0.5825,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-11-07",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "UPPER",
+          "alanchand_percentile": 73.3333,
+          "nerkhara_percentile": 76.6667,
+          "rank_gap_pp": 3.3333,
+          "relative_price_gap_pct": 0.0124,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-11-12",
+          "alanchand_category": "UPPER",
+          "nerkhara_category": "MIDDLE",
+          "alanchand_percentile": 87.7778,
+          "nerkhara_percentile": 74.4444,
+          "rank_gap_pp": 13.3333,
+          "relative_price_gap_pct": 1.3546,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-11-15",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "UPPER",
+          "alanchand_percentile": 71.1111,
+          "nerkhara_percentile": 76.6667,
+          "rank_gap_pp": 5.5556,
+          "relative_price_gap_pct": 0.0148,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-11-17",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "UPPER",
+          "alanchand_percentile": 69.4444,
+          "nerkhara_percentile": 77.7778,
+          "rank_gap_pp": 8.3333,
+          "relative_price_gap_pct": 0.1459,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-11-22",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "UPPER",
+          "alanchand_percentile": 70.0,
+          "nerkhara_percentile": 75.5556,
+          "rank_gap_pp": 5.5556,
+          "relative_price_gap_pct": 0.1932,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-12-23",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "UPPER",
+          "alanchand_percentile": 72.2222,
+          "nerkhara_percentile": 75.5556,
+          "rank_gap_pp": 3.3333,
+          "relative_price_gap_pct": 0.1864,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-12-25",
+          "alanchand_category": "MIDDLE",
+          "nerkhara_category": "UPPER",
+          "alanchand_percentile": 73.3333,
+          "nerkhara_percentile": 81.1111,
+          "rank_gap_pp": 7.7778,
+          "relative_price_gap_pct": 0.0888,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        },
+        {
+          "date": "2026-12-28",
+          "alanchand_category": "UPPER",
+          "nerkhara_category": "MIDDLE",
+          "alanchand_percentile": 81.6667,
+          "nerkhara_percentile": 71.1111,
+          "rank_gap_pp": 10.5556,
+          "relative_price_gap_pct": 1.4276,
+          "prior_samples_alanchand": 90,
+          "prior_samples_nerkhara": 90,
+          "diagnostic_bucket": "UNRESOLVED_TIMESTAMP_OR_BASIS_OR_SOURCE",
+          "cause_verified": false
+        }
+      ],
+      "midrank_without_hysteresis": {
+        "agreement": 168,
+        "disagreement": 16
+      },
+      "hypothetical_percentile_hysteresis": {
+        "comparable": 184,
+        "agreement": 173,
+        "disagreement": 11
+      },
+      "nowruz_window": {
+        "alanchand": {
+          "days": 22,
+          "current_observed": 22,
+          "qualified_72_of_90": 22,
+          "qualified_75_of_90": 22,
+          "qualified_90_observations": 22,
+          "span_days_90_observations_min": 93,
+          "span_days_90_observations_max": 93
+        },
+        "nerkhara": {
+          "days": 22,
+          "current_observed": 22,
+          "qualified_72_of_90": 22,
+          "qualified_75_of_90": 22,
+          "qualified_90_observations": 22,
+          "span_days_90_observations_min": 90,
+          "span_days_90_observations_max": 90
+        }
+      },
+      "same_counts_as_previous": true
+    }
+  }
+}

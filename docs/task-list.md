@@ -64,3 +64,8 @@ Internal verification on rebuilt tree: 156 Task03 Python + 85 Task02 Python + 5 
 
 ## Task03 — freeze feature work; acceptance-only
 See [critical-path evidence](task03-gate-closure.md). Four gates remain OPEN: browser 0/15 (three new launcher tests PASS, five HTTP and five UI source checks re-run PASS), human 0, G04/G05/G07 data research (6/7 current quotes and 37/552 retrospective category disagreements), G08/G09 legal/security (draft not sent, fixture-only). Wave 2 HOLD; no new feature packages.
+
+## Task03 acceptance-only — round 2
+- Actual Chrome CI workflow active, push run 52819371884 observed queued; strict 15-case result pending. No skip treated as pass.
+- 37/37 historical disagreements reproduced byte-matched, four small-boundary candidates, 33 causally unresolved; ±3pp midrank hysteresis study and 75-of-90 candidate only research. See [evidence](task03-critical-path-round2.md).
+- Scheduled research 0 runs as of 30 Dec; first 31 Dec noon Tehran. Actual human round form prepared, 0 participants, no G06 relaxation. No runtime feature changes, legal/security still open.

@@ -1,0 +1,43 @@
+{
+  "scope": "SYNTHETIC_ONLY_ACTUAL_BROWSER_NOT_G09",
+  "commit": null,
+  "run_id": null,
+  "started_at": "2026-12-30T19:03:44.939945+00:00",
+  "ended_at": "2026-12-30T19:03:46.477440+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "browser_version": null,
+  "defined": 15,
+  "executed": 0,
+  "pass": 0,
+  "acceptance": "NOT_PASS",
+  "passed": [],
+  "not_passed": [
+    "test_browser_vault.BrowserVaultTests.test_backup_restore_in_clean_isolated_browser_context",
+    "test_browser_vault.BrowserVaultTests.test_cross_tab_removal_tombstone_and_conflict",
+    "test_browser_vault.BrowserVaultTests.test_csp_blocks_inline_script_and_no_external_network",
+    "test_browser_vault.BrowserVaultTests.test_ephemeral_context_close_discards_fixture",
+    "test_browser_vault.BrowserVaultTests.test_eviction_detection_and_persistence_request",
+    "test_browser_vault.BrowserVaultTests.test_fresh_nonce_on_every_write_and_new_export_no_cleartext",
+    "test_browser_vault.BrowserVaultTests.test_invalid_backup_and_future_schema_do_not_replace_record",
+    "test_browser_vault.BrowserVaultTests.test_isolated_contexts_same_passphrase_distinct_salts",
+    "test_browser_vault.BrowserVaultTests.test_persistent_real_browser_profile_relaunch",
+    "test_browser_vault.BrowserVaultTests.test_two_tabs_concurrent_conflict_and_no_lost_write",
+    "test_customer_ui.CustomerBrowserTests.test_actual_quick_entry_clear_create_delete",
+    "test_customer_ui.CustomerBrowserTests.test_failed_calculation_never_shows_old_total_as_new",
+    "test_customer_ui.CustomerBrowserTests.test_fractional_coin_rejected_without_request",
+    "test_customer_ui.CustomerBrowserTests.test_mobile_four_questions_and_local_only",
+    "test_customer_ui.CustomerBrowserTests.test_six_states_with_distinct_copy_and_server_refresh"
+  ],
+  "skips": [
+    [
+      "setUpClass (test_browser_vault.BrowserVaultTests)",
+      "Chromium launch failed; 10 real-browser cases NOT EXECUTED: BrowserType.launch: Target page, context or browser has been closed"
+    ],
+    [
+      "setUpClass (test_customer_ui.CustomerBrowserTests)",
+      "BLOCKED: Chromium binary unavailable; five planned cases not executed"
+    ]
+  ],
+  "failures": [],
+  "errors": []
+}
