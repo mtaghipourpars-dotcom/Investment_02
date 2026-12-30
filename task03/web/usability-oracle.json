@@ -1,0 +1,34 @@
+{
+  "mode": "SYNTHETIC_TEST_ORACLE_ONLY",
+  "state": "FRESH",
+  "entries": [
+    {
+      "id": "practice-deposit",
+      "asset_type": "deposit",
+      "amount": "10000000"
+    },
+    {
+      "id": "practice-gold",
+      "asset_type": "gold",
+      "amount": "2"
+    },
+    {
+      "id": "practice-usd",
+      "asset_type": "usd",
+      "amount": "10"
+    }
+  ],
+  "expected_value_by_holding_irr": {
+    "practice-deposit": 10000000,
+    "practice-gold": 360000000,
+    "practice-usd": 12000000
+  },
+  "expected_total_irr": 382000000,
+  "expected_display_toman": 38200000,
+  "expected_coverage": {
+    "valued": 3,
+    "total": 3
+  },
+  "participant_count": 0,
+  "human_observations": []
+}

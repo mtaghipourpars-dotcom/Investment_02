@@ -1,0 +1,6 @@
+setUpClass (test_browser_vault.BrowserVaultTests) ... skipped 'Chromium launch failed; 8 real-browser cases NOT EXECUTED: BrowserType.launch: Target page, context or browser has been closed'
+
+----------------------------------------------------------------------
+Ran 0 tests in 1.570s
+
+OK (skipped=1)

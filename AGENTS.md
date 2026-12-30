@@ -5,3 +5,6 @@ Approved parallel mode: read docs/task03-feature-level-gates-proposal.md §§7�
 
 ## T03.00-QA
 Use the approved six-state matrix and fixture pack (`task03/qa/six-state-fixtures.json`), frozen v1 contract, and `VaultStoragePort`. Do not conflate personal estimates or manual reference rates with shared market data; quarantine anomalies and use compatible last verified rates only as labeled private estimates. No sensitive personal data until G09; no plaintext cache/log/analytics. Independent role gates must verify actual evidence, not infer production readiness from synthetic results. See `docs/task03-qa-closure.md`.
+
+## Customer-first browser slice
+New runtime consumers go through the public four-question facade, not canonical/QA internals. Keep one data/valuation policy. Browser slice uses localhost, synthetic fixtures only, no analytics or actual personal portfolio. Separate automated suites/cases from real participant evidence; 5–8 formative tests do not replace G06's 10-person gate. Market session config must be documented data per market and version, never infer an official calendar from a fixture. No Wave 2 expansion before customer/rights/data/security gates; see docs/task03-browser-slice.md.

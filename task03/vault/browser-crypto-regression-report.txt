@@ -1,0 +1,4 @@
+PASS actual AES-GCM ciphertext, unique nonce, fixture-only/optimistic revision
+PASS lock/unlock and wrong-passphrase authentication
+PASS actual encrypted export + atomic restore + tamper/truncation/future version rejection
+PASS remove/lock, persistence not claimed

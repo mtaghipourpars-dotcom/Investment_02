@@ -1,0 +1,14 @@
+{
+  "scope": "INTERNAL_SYNTHETIC_BROWSER_SLICE",
+  "canonical_version": "1.0.0",
+  "status": "IMPLEMENTED_INTERNAL; OPERATIONAL_AND_CUSTOMER_GATES_OPEN",
+  "python_task03": {"executed_classes": 8, "executed_test_files": 7, "passed_cases": 156, "failed_cases": 0, "skipped_browser_classes": 2},
+  "python_task02": {"executed_classes": 8, "executed_test_files": 8, "passed_cases": 85, "failed_cases": 0},
+  "node_model": {"test_files": 1, "reported_suites": 0, "passed_cases": 5, "failed_cases": 0, "actual_browser": false},
+  "node_legacy": {"script_files": 3, "passed_groups": 12, "individual_case_count": null},
+  "actual_browser": {"planned_test_files": 2, "planned_vault_cases": 8, "planned_ui_cases": 5, "executed_cases": 0, "status": "BLOCKED_MISSING_CHROMIUM"},
+  "customer": {"formative_target_min": 5, "formative_target_max": 8, "G06_target": 10, "actual_participants": 0, "status": "NOT_EXECUTED"},
+  "market_research": {"retained_capture_sessions": 2, "same_calendar_day": true, "latest_research_valid": 3, "independent_provider_gate": "OPEN", "official_calendar_gate": "OPEN", "legal_gate": "OPEN"},
+  "independent_review": {"python_targeted_pass": 87, "node_model_pass": 5, "counted_in_totals": true, "benchmark_basis_check": "PASS", "observed_revision_check": "PASS"},
+  "wave2": "NO_GO"
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سارنگ | تصویر سرمایه</title>
+  <link rel="stylesheet" href="/web/styles.css">
+  <script type="module" src="/web/app.mjs"></script>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><div class="brand-mark" aria-hidden="true">س</div><div><strong>سارنگ</strong><small>تصویر روشن از سرمایه</small></div></div><a href="#data-quality" class="quiet">درباره نرخ‌ها</a></header>
+  <main>
+    <div class="notice"><strong>محیط تمرینی — اعداد فرضی</strong><span>این نرخ‌ها نه نرخ روز بازار هستند نه پیشنهاد خریدوفروش. اطلاعات مالی واقعی وارد نکنید.</span></div>
+    <section class="intro"><div><h1>سرمایه‌ام، به زبان ساده</h1><p>دارایی‌ها را ثبت کنید و ارزش، تغییر، بازار و ریسک را در یک نگاه ببینید.</p></div><button id="start" type="button" class="primary">ثبت سریع دارایی</button></section>
+    <section class="panel quick-entry" id="entry" hidden aria-labelledby="entry-title">
+      <div class="section-head"><h2 id="entry-title">ثبت دارایی فرضی</h2><button class="quiet" id="hide-entry" type="button">بستن</button></div>
+      <p class="caption">ثبت مبلغ یا تعداد؛ این اطلاعات موقتی‌اند و ذخیره نمی‌شوند.</p>
+      <div class="form-actions"><button class="outline" id="clear-entries" type="button">شروع با سبد خالی</button><button class="outline" id="load-sample" type="button">نمایش سبد نمونه</button></div>
+      <form id="quick-form" autocomplete="off">
+        <div class="field"><label for="asset">نوع دارایی</label><select id="asset"><option value="deposit">سپرده بانکی</option><option value="gold">طلای ۱۸ عیار</option><option value="usd">دلار</option><option value="coin">سکه امامی</option><option value="cash">وجه نقد</option><option value="eur">یورو</option><option value="usdt">تتر</option><option value="property">ملک (برآورد شخصی)</option><option value="vehicle">خودرو (برآورد شخصی)</option></select></div>
+        <div class="field"><label for="amount" id="amount-label">مبلغ به تومان</label><input id="amount" inputmode="decimal" type="text" autocomplete="off" maxlength="24" required></div>
+        <button type="submit" class="primary">افزودن دارایی</button>
+      </form>
+      <p id="entry-status" class="feedback" role="status"></p><ul id="entry-list" class="entry-list"></ul>
+    </section>
+    <p class="panel error" id="request-error" role="alert" hidden>محاسبه نمونه در دسترس نیست؛ نتیجه قبلی به‌عنوان نتیجه تازه نمایش داده نمی‌شود.</p>
+    <section class="questions" id="questions" aria-label="چهار سؤال درباره سرمایه" aria-busy="true">
+      <article class="panel wealth" aria-labelledby="wealth-title">
+        <h2 id="wealth-title">چه میزان سرمایه دارم؟</h2><p class="caption">مجموع ارزش دارایی‌های معلوم</p><div class="wealth-number"><strong id="total">—</strong><span>تومان</span></div><p id="coverage" class="coverage">در انتظار محاسبه</p><p id="wealth-info" class="muted"></p><div id="allocation" class="allocation"></div>
+        <details><summary>جزئیات دارایی‌ها و زمان نرخ</summary><ul id="holding-details" class="detail-list"></ul></details>
+      </article>
+      <article class="panel" aria-labelledby="performance-title">
+        <h2 id="performance-title">ارزش سرمایه‌ام چه تغییری کرده؟</h2><p class="caption">مقایسه ارزش در دو زمان و معادل دلار و طلای ۱۸ عیار</p><div id="performance-value" class="metric">—</div><p id="performance-period" class="caption"></p><p id="performance-label" class="muted"></p><div id="comparators"></div>
+      </article>
+      <article class="panel" aria-labelledby="market-title">
+        <h2 id="market-title">در بازار چه می‌گذرد؟</h2><p class="caption">موقعیت نرخ‌ها نسبت به گذشته؛ نه پیش‌بینی یا راهنمای معامله</p><p id="market-label" class="muted"></p><div id="market-items" class="market-items"></div>
+      </article>
+      <article class="panel" aria-labelledby="risk-title">
+        <h2 id="risk-title">سرمایه‌ام کجا متمرکز شده؟</h2><p id="risk-label" class="muted"></p><h3>ترکیب دارایی‌ها</h3><div id="concentration"></div><h3>امکان تبدیل به پول</h3><div id="liquidity"></div>
+      </article>
+    </section>
+    <section class="panel quality" id="data-quality" aria-labelledby="quality-title">
+      <div class="section-head"><div><h2 id="quality-title">کیفیت نرخ‌ها یعنی چه؟</h2><p class="caption">رفتار نمونه را با تغییر وضعیت نرخ فرضی مشاهده کنید.</p></div><div class="field"><label for="data-state">وضعیت آزمایشی نرخ</label><select id="data-state"><option value="FRESH">تازه</option><option value="STALE">با تأخیر</option><option value="CLOSED">بازار بسته</option><option value="ANOMALY">ناهماهنگی نرخ</option><option value="MISSING">ناموجود</option><option value="MANUAL">ثبت دستی</option></select></div></div>
+      <p id="data-explanation" class="state-explanation" role="status"></p><details><summary>معنای هر شش وضعیت</summary><dl id="state-guide"></dl></details>
+    </section>
+    <details class="panel vault-panel" id="vault"><summary>گاوصندوق رمزدار آزمایشی</summary><p>فقط شناسه یک نمونه ثابت در مرورگر ذخیره می‌شود؛ مبلغ‌های ثبت سریع ذخیره نمی‌شوند. رمز آزمایشی جداگانه انتخاب کنید. فراموش شدن رمز، حذف حافظه مرورگر یا تعویض دستگاه می‌تواند باعث از دست رفتن نمونه شود؛ فایل پشتیبان رمزدار نگه دارید.</p>
+      <div class="vault-controls"><div class="field"><label for="vault-pass">رمز آزمایشی (حداقل ۱۲ نویسه)</label><input id="vault-pass" type="password" maxlength="256" autocomplete="new-password"></div><button class="primary" id="vault-unlock" type="button">باز کردن گاوصندوق</button><button class="outline" id="vault-lock" type="button">قفل کردن</button><button class="outline" id="vault-save" type="button">ذخیره شناسه نمونه</button><button class="outline" id="vault-export" type="button">دریافت پشتیبان رمزدار</button><div class="field"><label for="vault-file">فایل پشتیبان رمزدار</label><input id="vault-file" type="file" accept=".sarang,.json"></div><button class="outline" id="vault-restore" type="button">بازیابی نمونه</button><button class="outline" id="vault-persist" type="button">درخواست نگهداری حافظه</button><button class="quiet" id="vault-delete" type="button">حذف نمونه آزمایشی</button></div><p id="vault-status" class="feedback" role="status">گاوصندوق قفل است.</p>
+    </details>
+  </main>
+  <footer>سارنگ — نمونه داخلی و غیرتجاری؛ اطلاعات توصیفی و فرضی.</footer>
+</body>
+</html>

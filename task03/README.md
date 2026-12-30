@@ -30,3 +30,22 @@ node test_vault_crypto.mjs
 (cd ../task02 && python3 -m unittest discover -v)
 ```
 Do not collect real personal data or claim browser persistence, source qualification, user comprehension, production security or release readiness.
+
+## Browser customer slice
+Run from task03 with Python 3.12:
+```sh
+python3 web_server.py --port 8765
+```
+Open http://127.0.0.1:8765/ in a local browser. Only synthetic example data; entered values are transient. Do not use any actual personal financial data or passphrase. Browser vault persists an encrypted synthetic fixture identifier only. It is not a customer dossier release.
+```sh
+python3 -m unittest discover -v
+node test_presentation.mjs
+node test_qa_presentation.mjs
+node test_vault_crypto.mjs
+(cd ../task02 && python3 -m unittest discover -v)
+```
+See [scope, controls and gates](../docs/task03-browser-slice.md).
+
+Windows: open `START_WINDOWS.cmd` with Python 3.12 installed, then visit the printed loopback address in your own browser. If `ZoneInfoNotFoundError: Asia/Tehran` occurs, install the standard Python `tzdata` package first (`py -3 -m pip install tzdata`). No npm build or private account is required. Stop the local server with Ctrl+C. Browser acceptance tests additionally require Playwright and a working Chromium executable; see `vault/browser-verification.md`.
+
+Current evidence: 156 Python individual checks and 85 Task02 regression checks passed; 5 Node transaction-model cases passed; three older Node scripts report 12 passing groups separately. Actual 13 browser cases were not executed (missing Chromium); customer testing not executed. [Machine-readable evidence](browser-slice-evidence.json). No G04–G09 or Wave 2 gate waiver.

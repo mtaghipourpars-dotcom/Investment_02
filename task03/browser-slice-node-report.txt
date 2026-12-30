@@ -1,0 +1,27 @@
+PASS exact toman and remainder
+PASS max safe integer roundtrip
+PASS Tehran Nowruz boundary
+PASS UTC only and invalid calendar
+4 presentation tests passed. Reference only, not UI acceptance.
+PASS historical summer boundary
+PASS leap Esfand
+PASS late UTC rollover
+PASS vault port lifecycle and failure vocabulary (fixture only)
+4 QA presentation/port checks passed.
+PASS actual AES-GCM ciphertext, unique nonce, fixture-only/optimistic revision
+PASS lock/unlock and wrong-passphrase authentication
+PASS actual encrypted export + atomic restore + tamper/truncation/future version rejection
+PASS remove/lock, persistence not claimed
+✔ transaction-model: ciphertext-only write and read from independent instance (375.042709ms)
+✔ transaction-model: one CAS winner, stale revision rejected (353.349568ms)
+✔ transaction-model: fresh nonce for writes and exports, authenticated recovery (505.243901ms)
+✔ transaction-model: errors fail closed, quota leaves committed bytes unchanged (343.22113ms)
+✔ transaction-model: delete tombstone invalidates another unlocked instance (454.420909ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2266.974282

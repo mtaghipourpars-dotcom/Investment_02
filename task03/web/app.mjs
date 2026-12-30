@@ -1,0 +1,107 @@
+// Presentation adapter only. All valuation and classification comes from the facade.
+// This sandbox contains invented fixture data; no personal records may be entered.
+const $=id=>document.getElementById(id);
+const fmt=new Intl.NumberFormat("fa-IR",{maximumFractionDigits:6});
+const money=new Intl.NumberFormat("fa-IR",{maximumFractionDigits:0});
+const dateFmt=new Intl.DateTimeFormat("fa-IR",{calendar:"persian",timeZone:"Asia/Tehran",dateStyle:"medium",timeStyle:"short"});
+const assetNames={deposit:"سپرده بانکی",gold:"طلای ۱۸ عیار",usd:"دلار",coin:"سکه امامی",cash:"وجه نقد",eur:"یورو",usdt:"تتر",property:"ملک",vehicle:"خودرو"};
+const classNames={BANK_DEPOSIT:assetNames.deposit,GOLD_18K:assetNames.gold,GOLD_COIN:"سکه",FOREIGN_CURRENCY:"ارز خارجی",CASH:assetNames.cash,PROPERTY:assetNames.property,VEHICLE:assetNames.vehicle,USDT:assetNames.usdt};
+const units={deposit:"تومان",gold:"گرم",usd:"دلار",coin:"عدد سکه",cash:"تومان",eur:"یورو",usdt:"تتر",property:"تومان",vehicle:"تومان"};
+const manualTypes=new Set(["cash","deposit","property","vehicle"]);
+const stateText={FRESH:["تازه","نرخ نمونه در محدوده زمان معتبر است؛ زمان نرخ را می‌بینید."],STALE:["با تأخیر","داده جدید در موعد نرسیده است. آخرین نرخ معتبر به‌عنوان برآورد، نه ارزش قطعی امروز، استفاده می‌شود."],CLOSED:["بازار بسته","بازار طبق جلسه فرضی بسته است؛ نرخ پایان جلسه اخیر، نه نرخ لحظه‌ای، نمایش داده می‌شود. بسته بودن، تأخیر فنی نیست."],ANOMALY:["ناهماهنگی نرخ","نرخ مشکوک کنار گذاشته می‌شود. فقط آخرین نرخ معتبر در صورت وجود، به‌صورت برآورد استفاده می‌شود؛ خط‌کش بازار معلق است."],MISSING:["ناموجود","نرخ معتبر در دسترس نیست؛ ارزش نامعلوم است نه صفر. آن دارایی در فهرست باقی می‌ماند اما در جمع ارزش معلوم وارد نمی‌شود."],MANUAL:["ثبت دستی","این نرخ یا تخمین تنها برای پرونده نمونه شماست، وارد نرخ عمومی بازار نمی‌شود؛ مقایسه با بازار واقعی نیست."]};
+const irrToToman=amount=>{
+  if(!Number.isSafeInteger(amount))return "نامعلوم";
+  const n=BigInt(Math.abs(amount)),whole=n/10n,remainder=n%10n;
+  return (amount<0?"−":"")+money.format(whole)+(remainder?"٫"+money.format(remainder):"");
+};
+const showDate=value=>{try{return value?dateFmt.format(new Date(value)):""}catch{return ""}};
+const txt=(id,value)=>{$(id).textContent=value??""};
+const add=(tag,parent,value,cls)=>{const n=document.createElement(tag);if(value!==undefined&&value!==null)n.textContent=String(value);if(cls)n.className=cls;parent.append(n);return n};
+const clear=id=>{$(id).replaceChildren();return $(id)};
+function percentage(tenths){return Number.isInteger(tenths)?fmt.format(tenths/10)+"٪":"نامعلوم"}
+function bar(parent,label,tenths,detail){
+  const row=add("div",parent,null,"bar-row");add("span",row,label);add("span",row,detail??percentage(tenths),"value");
+  if(Number.isInteger(tenths)&&tenths>=0&&tenths<=1000){const el=add("progress",row);el.max=1000;el.value=tenths;el.setAttribute("aria-label",label+"، "+(detail??percentage(tenths)));}
+}
+let entries=[],sampleEntries=[],sampleMode=true,state="FRESH",busy=false,sequence=0;
+function normalizeDigits(value){return value.trim().replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-0x6f0)).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x660)).replace(/٫/g,".").replace(/٬/g,"");}
+function updateAmount(){const type=$("asset").value;txt("amount-label",manualTypes.has(type)?"مبلغ به تومان":"مقدار به "+units[type]);$("amount").placeholder=manualTypes.has(type)?"مثلاً ۱۰۰۰۰۰۰":type==="coin"?"مثلاً ۱":"مثلاً ۲";}
+function amountInput(type,input){
+  if(!Object.hasOwn(assetNames,type))throw new Error("نوع دارایی نامعتبر است.");
+  const v=normalizeDigits(input);
+  if(manualTypes.has(type)){
+    if(!/^\d{1,15}$/.test(v))throw new Error("مبلغ تومان باید عدد صحیح باشد.");
+    const n=BigInt(v)*10n;if(n===0n||n>BigInt(Number.MAX_SAFE_INTEGER))throw new Error("مبلغ خارج از محدوده نمونه است.");return String(n);
+  }
+  if(!/^\d{1,12}(?:\.\d{1,6})?$/.test(v))throw new Error("مقدار مثبت و حداکثر شش رقم اعشار وارد کنید.");
+  if(Number(v)<=0||(type==="coin"&&v.includes(".")))throw new Error(type==="coin"?"تعداد سکه باید عدد صحیح مثبت باشد.":"مقدار باید مثبت باشد.");
+  // Normalize leading/trailing zeroes without floating-point multiplication.
+  const [whole,fraction=""]=v.split(".");const tail=fraction.replace(/0+$/,"");return String(BigInt(whole))+(tail?"."+tail:"");
+}
+function renderEntries(){
+  const parent=clear("entry-list");
+  for(const item of entries){
+    const row=add("li",parent),label=assetNames[item.asset_type]??"دارایی نمونه";
+    const value=manualTypes.has(item.asset_type)?irrToToman(Number(item.amount)):fmt.format(Number(item.amount));
+    add("span",row,label+" — "+value+" "+units[item.asset_type]);
+    const del=add("button",row,"حذف","quiet");del.type="button";del.setAttribute("aria-label","حذف "+label);del.disabled=busy;
+    del.addEventListener("click",()=>change(entries.filter(e=>e.id!==item.id),false,state,"دارایی نمونه حذف شد."));
+  }
+  if(!entries.length)add("li",parent,"سبد خالی است؛ دارایی فرضی اضافه کنید.");
+}
+function renderSummary(data){
+  if(data.mode!=="SYNTHETIC_FIXTURES_ONLY"||!data.portfolio||!data.performance||!data.market||!data.risk)throw new Error("unexpected response");
+  const {portfolio:p,performance:perf,market,risk}=data;
+  txt("total",irrToToman(p.total_value_known_irr));
+  const cov=p.holding_coverage??{};txt("coverage",Number.isInteger(cov.valued)&&Number.isInteger(cov.total)?fmt.format(cov.valued)+" از "+fmt.format(cov.total)+" دارایی دارای ارزش معلوم":"پوشش نامعلوم");
+  txt("wealth-info",[p.coverage_warning,p.estimate_warning,showDate(p.as_of)?"زمان محاسبه نمونه: "+showDate(p.as_of):null].filter(Boolean).join("؛ "));
+  const groups=clear("allocation");for(const a of p.asset_allocation??[]){const h=p.holdings?.find(v=>v.asset_id===a.asset_id),label=h?.label??assetNames[h?.asset_type]??classNames[h?.asset_class]??"دارایی نمونه";bar(groups,label,a.share?.tenths,a.share?.label_fa??percentage(a.share?.tenths));}
+  if(!p.allocation_available){groups.replaceChildren();add("p",groups,p.allocation_empty_label??"سهم دارایی‌ها هنوز مشخص نیست.","muted")}
+  const details=clear("holding-details");for(const item of p.holdings??[]){const li=add("li",details);add("strong",li,(item.label??assetNames[item.asset_type]??classNames[item.asset_class]??"دارایی نمونه")+" — "+irrToToman(item.value_irr)+(Number.isSafeInteger(item.value_irr)?" تومان":""));add("small",li,[item.status_label,item.warning,item.state_exception,showDate(item.as_of)].filter(Boolean).join("؛ "));}
+  if(!details.children.length)add("li",details,"دارایی وارد نشده.");
+  txt("performance-value",Number.isSafeInteger(perf.value_change_irr)?irrToToman(perf.value_change_irr)+" تومان تغییر ارزش":"داده کافی نیست");
+  txt("performance-label",perf.label);txt("performance-period",perf.start_at&&perf.end_at?"از "+showDate(perf.start_at)+" تا "+showDate(perf.end_at):"");
+  const comps=clear("comparators");for(const c of perf.comparators??[]){const row=add("div",comps,null,"comparison-row");add("strong",row,c.label??assetNames[c.asset_type]??"معیار");const value=Number.isSafeInteger(c.delta_units_scaled)&&Number.isSafeInteger(c.scale)&&c.scale>0?fmt.format(c.delta_units_scaled/c.scale)+(c.asset_type==="gold"?" گرم":" دلار")+" تغییر معادل":"نامعلوم";add("span",row,value);}
+  txt("market-label",market.label);const items=clear("market-items");for(const i of market.items??[]){const row=add("div",items,null,"market-item");add("strong",row,i.label??assetNames[i.asset_type]??"بازار نمونه");add("div",row,Number.isSafeInteger(i.rate_irr)?irrToToman(i.rate_irr)+" تومان / "+(i.asset_type==="gold"?"گرم":i.asset_type==="coin"?"سکه":"واحد"):"نرخ نامعلوم");add("span",row,i.position_label??"موقعیت تاریخی نامعلوم","history-label");
+    if(["LOWER","MIDDLE","UPPER"].includes(i.position)){
+      const ruler=add("div",row,null,"historical-ruler");ruler.setAttribute("role","img");ruler.setAttribute("aria-label",i.position_label??"موقعیت تاریخی نمونه");
+      for(const [key,label] of [["LOWER","بخش پایین"],["MIDDLE","بخش میانی"],["UPPER","بخش بالا"]])add("span",ruler,(i.position===key?"● ":"")+label,i.position===key?"ruler-active":"ruler-part");
+    }
+    add("small",row,[stateText[i.status]?.[0],i.status_label,showDate(i.as_of),Number.isSafeInteger(i.sample_count)?fmt.format(i.sample_count)+" مشاهده فرضی":null].filter(Boolean).join("؛ "));}
+  if(!items.children.length)add("p",items,"موقعیت تاریخی قابل نمایش نیست.","muted");
+  txt("risk-label",[risk.label,risk.assumption_label].filter(Boolean).join("؛ "));
+  for(const [id,rows] of [["concentration",risk.concentration],["liquidity",risk.liquidity]]){const node=clear(id);for(const item of rows??[])bar(node,item.label??classNames[item.asset_class]??"نامعلوم",item.share_tenths,item.share_label??undefined);if(!node.children.length)add("p",node,"برای محاسبه، اطلاعات کافی نیست.","muted");}
+}
+function updateStateExplanation(){const a=stateText[state];txt("data-explanation",a[0]+" — "+a[1]);$("data-state").value=state}
+function setBusy(next){busy=next;$("questions").setAttribute("aria-busy",String(next));for(const id of ["clear-entries","load-sample","data-state","asset","amount"])$(id).disabled=next;$("quick-form").querySelector("button[type=submit]").disabled=next;for(const b of $("entry-list").querySelectorAll("button"))b.disabled=next;}
+async function change(next,isSample,nextState,message){
+  if(busy)return false;setBusy(true);
+  try{const response=await fetch("/api/summary",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({entries:isSample?null:next,state:nextState}),cache:"no-store"});if(!response.ok)throw new Error("failed");renderSummary(await response.json());entries=next.map(x=>({...x}));sampleMode=isSample;state=nextState;$("request-error").hidden=true;$("questions").classList.remove("unavailable");renderEntries();updateStateExplanation();if(message)txt("entry-status",message);return true;}
+  catch{$("request-error").hidden=false;$("questions").classList.add("unavailable");updateStateExplanation();txt("entry-status","ثبت یا محاسبه انجام نشد؛ تغییری اعمال نشد.");return false;}
+  finally{setBusy(false)}
+}
+$("quick-form").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;try{const type=$("asset").value,amount=amountInput(type,$("amount").value);let id;do{id="entry-"+(++sequence)}while(entries.some(x=>x.id===id));if(await change([...entries,{id,asset_type:type,amount}],false,state,"دارایی نمونه ثبت شد؛ خلاصه سرمایه به‌روز شد."))$("amount").value="";}catch(e){txt("entry-status",e.message)}});
+$("start").addEventListener("click",()=>{$("entry").hidden=false;$("asset").focus()});$("hide-entry").addEventListener("click",()=>{$("entry").hidden=true;$("start").focus()});$("asset").addEventListener("change",updateAmount);
+$("data-state").addEventListener("change",()=>{const next=$("data-state").value;if(Object.hasOwn(stateText,next))change(entries,sampleMode,next)});
+$("load-sample").addEventListener("click",()=>change(sampleEntries,true,state,"سبد نمونه بازگردانده شد."));$("clear-entries").addEventListener("click",()=>change([],false,state,"سبد خالی آماده ثبت دارایی فرضی است."));
+for(const [heading,description] of Object.values(stateText)){add("dt",$("state-guide"),heading);add("dd",$("state-guide"),description)}updateAmount();updateStateExplanation();
+async function initialize(){setBusy(true);try{const response=await fetch("/api/sample",{cache:"no-store"});if(!response.ok)throw new Error("sample unavailable");const data=await response.json();if(data.mode!=="SYNTHETIC_FIXTURES_ONLY"||!Array.isArray(data.entries))throw new Error("not synthetic");sampleEntries=data.entries;setBusy(false);await change(sampleEntries,true,state);}catch{setBusy(false);await change([],false,state,"سبد نمونه در دسترس نیست.");}}
+initialize();
+// Vault proof is deliberately separate: ONLY a fixed synthetic identifier persists.
+// Expected revision is the one read by this tab (not the latest, unseen status).
+const errorLabels={Locked:"ابتدا گاوصندوق آزمایشی را باز کنید.",InvalidPassphrase:"طول رمز آزمایشی معتبر نیست.",CorruptedPayload:"فایل معتبر نیست یا آسیب دیده است.",AuthenticationFailed:"رمز نادرست است یا فایل اصالت ندارد.",MigrationRequired:"این نسخه نیازمند مهاجرت است.",UnsupportedFutureVersion:"این نسخه پشتیبان جدیدتر و پشتیبانی‌نشده است.",QuotaExceeded:"فضای کافی نیست.",StorageUnavailable:"حافظه مرورگر در دسترس نیست.",StorageEvicted:"حافظه پاک شده است.",Conflict:"تغییر هم‌زمان رخ داده؛ گاوصندوق را قفل و دوباره باز کنید.",InvalidInput:"ورودی نمونه معتبر نیست."};
+let vaultPromise,vaultBusy=false,observedRevision=null;
+async function getVault(){if(!vaultPromise)vaultPromise=import("../vault/browser-vault.mjs").then(({BrowserVault})=>new BrowserVault());return vaultPromise;}
+const vaultIds=["vault-unlock","vault-lock","vault-save","vault-export","vault-restore","vault-persist","vault-delete","vault-pass","vault-file"];
+const message=(r,success)=>r?.ok?success:errorLabels[r?.code]??"عملیات انجام نشد.";
+function updateObserved(r){if(r.ok)observedRevision=r.value;return r}
+function expectedRevision(){return Number.isSafeInteger(observedRevision)?observedRevision:null}
+function recoverPass(){const p=$("vault-pass").value;$("vault-pass").value="";return p}
+async function vaultAction(fn){if(vaultBusy)return;vaultBusy=true;for(const id of vaultIds)$(id).disabled=true;try{const v=await getVault();txt("vault-status",await fn(v))}catch{txt("vault-status","گاوصندوق آزمایشی در این مرورگر در دسترس نیست.")}finally{vaultBusy=false;for(const id of vaultIds)$(id).disabled=false}}
+$("vault-unlock").addEventListener("click",()=>vaultAction(async v=>{const r=await v.unlock(recoverPass());if(!r.ok)return message(r,"");const q=await v.read();if(!q.ok){observedRevision=null;return message(q,"")}observedRevision=q.value.revision;return q.value.snapshot?"گاوصندوق باز شد؛ شناسه نمونه رمزدار بازیابی شد.":"گاوصندوق باز شد؛ هنوز نمونه‌ای ذخیره نشده است."}));
+$("vault-lock").addEventListener("click",()=>vaultAction(async v=>{const r=await v.lock();if(r.ok)observedRevision=null;return message(r,"گاوصندوق قفل شد.")}));
+$("vault-save").addEventListener("click",()=>vaultAction(async v=>message(updateObserved(await v.write({mode:"SYNTHETIC",fixtureId:"fixture-demo"},expectedRevision())),"شناسه نمونه به‌صورت رمزدار ذخیره شد؛ مبلغ‌ها ذخیره نشدند.")));
+$("vault-export").addEventListener("click",()=>vaultAction(async v=>{const r=await v.exportEncrypted();if(!r.ok)return message(r,"");const blob=new Blob([r.value],{type:"application/octet-stream"}),url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="sarang-fixture.sarang";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);return "فایل پشتیبان رمزدار آماده دریافت است. رمز و فایل را جداگانه نگه دارید."}));
+$("vault-restore").addEventListener("click",()=>vaultAction(async v=>{const file=$("vault-file").files[0],pass=recoverPass();$("vault-file").value="";if(!file||file.size>1000000||file.size===0)return "فایل پشتیبان معتبر با اندازه مجاز انتخاب کنید.";return message(updateObserved(await v.restoreEncrypted(new Uint8Array(await file.arrayBuffer()),pass,expectedRevision())),"شناسه نمونه در گاوصندوق بازیابی شد.")}));
+$("vault-persist").addEventListener("click",()=>vaultAction(async v=>{const r=await v.requestPersistence();if(!r.ok)return message(r,"");return "نتیجه درخواست نگهداری: "+(r.value===true||r.value?.persisted===true?"پذیرفته شد":"تضمین نگهداری دریافت نشد")+"؛ همچنان پشتیبان رمزدار ضروری است."}));
+$("vault-delete").addEventListener("click",()=>{if(confirm("شناسه نمونه رمزدار حذف شود؟"))vaultAction(async v=>{const r=await v.remove(expectedRevision());if(r.ok)observedRevision=null;return message(r,"شناسه نمونه حذف شد.")})});

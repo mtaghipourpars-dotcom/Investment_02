@@ -49,3 +49,15 @@ Canonical v1 contract + adapter port, both-wave fixture validation, exact IRR an
 | T03.05-A | Privacy & Security | encrypted memory sandbox, backup and restore, lock/revision | STARTED / internal slice tested; real persistent browser and security acceptance OPEN |
 
 [Decision and evidence](task03-qa-closure.md). No calendar plan; only task/gate closure. G04–G09 remain open; public/beta and real sensitive data excluded. T04/G11 unchanged.
+
+## Task03 — owner-approved browser/customer vertical slice
+| Task | Role gate | Evidence | Acceptance scope |
+|---|---|---|---|
+| T03.01/02/03 | Financial Domain / Data Reliability | four-question facade, matrix, fixture calendar | internally executable; historical formula/source/live qualification remains |
+| T03.05-A | Privacy & Security | IndexedDB adapter, CAS, encrypted backup | synthetic fixture only; actual browser/clean-session tests and G09 open unless evidenced |
+| T03.04 | Customer Experience | Persian browser page, quick entry, status labels, formative test protocol | technical checks distinct from actual human participants, G06 open |
+| T02.3 | Data Reliability | new real NerkhAra research capture | two retained sessions same day; G04 remains open; no production use |
+
+Read [browser slice](task03-browser-slice.md). Broad Wave 2 remains gated; no public/real private data and no calendar plan. T04 target unchanged.
+
+Internal verification on rebuilt tree: 156 Task03 Python + 85 Task02 Python + 5 Node transaction-model cases PASS, 12 older Node groups PASS separately; 13 actual browser cases NOT EXECUTED and 0 real users. Independent targeted 87 Python and 5 Node model pass (included, not duplicated). See [evidence](../task03/browser-slice-evidence.json). Wave 2 NO-GO.

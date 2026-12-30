@@ -94,3 +94,17 @@ export class EncryptedMemoryVault extends VaultStoragePort{
   async requestPersistence(){return error("StorageUnavailable")} // Not an IndexedDB/browser implementation.
   async remove(expected){if(!this.#key)return error("Locked");if(expected!==this.#revision||this.#busy)return error("Conflict");this.#bytes=null;this.#data=null;this.#revision++;await this.lock();return ok(this.#revision)}
 }
+
+// Browser adapter reuses the frozen fixture envelope and derivation rules.
+// Helpers are for storage adapter use only; no session password persisted.
+async function openWithKey(bytes,key,salt,iterations){
+  let r;
+  try{r=parse(bytes);if(r.code)return error(r.code)}catch{return error("CorruptedPayload")}
+  try{
+    if(r.e.kdf_iterations!==iterations || r.salt.length!==salt.length || r.salt.some((x,i)=>x!==salt[i]))return error("AuthenticationFailed");
+    const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:r.nonce,additionalData:enc.encode(canonical(header(r.e)))},key,r.ciphertext);
+    const p=JSON.parse(dec.decode(plain));validateFixture(p);
+    return ok(p);
+  }catch{return error("AuthenticationFailed")}
+}
+export const fixtureEnvelope=Object.freeze({iterations:ITER,random,keyFor,validateFixture,sealWithKey,unseal,openWithKey});

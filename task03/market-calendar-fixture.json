@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "calendar_version": "fixture-2026-01",
+  "mode": "SYNTHETIC_NOT_OFFICIAL",
+  "timezone": "Asia/Tehran",
+  "valid_from": "2025-09-01",
+  "valid_through": "2026-03-31",
+  "source": "invented sandbox schedules; not official exchange or market evidence",
+  "markets": {
+    "physical_gold": {"weekdays": [0,1,2,3,5,6], "sessions": [["09:00","18:00"]], "exceptions": {"2026-01-03": [], "2026-01-04": [["11:00","13:00"]]}},
+    "physical_fx": {"weekdays": [0,1,2,3,5,6], "sessions": [["09:00","17:00"]], "exceptions": {"2026-01-03": []}},
+    "digital": {"weekdays": [0,1,2,3,4,5,6], "sessions": [["00:00","24:00"]], "exceptions": {"2026-02-02": [["00:00","10:00"],["12:00","24:00"]]}},
+    "equity_future_inactive": {"weekdays": [0,1,2,5,6], "sessions": [["09:00","12:30"]], "exceptions": {"2026-01-03": []}}
+  }
+}
