@@ -49,6 +49,8 @@ def historical_nav_gap(price, nav, pairs, calendar, market, cut):
     result={"historical_gap_available":False,"gap_position":None,"gap_samples":0,"gap_expected":None}
     current=nav_gap(price,nav,cut)
     if current is None:return result
+    # Explicitly qualified fictional classes only; leveraged/unknown fund excluded.
+    if price["asset"]["instrument_code"] not in {TYPES[k][1] for k in ("etf_fixed","etf_gold","etf_equity")}:return result
     try:
         if classify(calendar,market,cut)["state"]!="OPEN":return result
         tz=ZoneInfo(calendar["timezone"])

@@ -12,11 +12,29 @@ ASSET_LABELS={"CASH":"وجه نقد","BANK_DEPOSIT":"سپرده بانکی","GOL
 LIQ_LABELS={"FAST":"وجه نقد","CONDITIONAL":"مشروط به امکان فروش","SLOW":"احتمالاً زمان‌بر","UNKNOWN":"نقدشوندگی نامشخص"}
 LIQ_METHOD={"CASH":"FAST","BANK_DEPOSIT":"UNKNOWN","GOLD_18K":"CONDITIONAL","GOLD_COIN":"CONDITIONAL","FOREIGN_CURRENCY":"CONDITIONAL","USDT":"CONDITIONAL","PROPERTY":"SLOW","VEHICLE":"SLOW","EQUITY":"UNKNOWN","ETF":"UNKNOWN","OPEN_END_FUND":"UNKNOWN"}
 
+# Mechanism, not asserted settlement schedule or guaranteed availability.
+LIQ_CONTEXT={
+    "cash":"وجه نقد ثبت‌شده؛ دسترسی واقعی تأیید نشده است.",
+    "deposit":"شرایط برداشت سپرده و جریمه احتمالی نامعلوم است.",
+    "deposit_short":"شرایط برداشت سپرده کوتاه‌مدت باید از قرارداد بانک مشخص شود.",
+    "deposit_long":"موعد برداشت و هزینه احتمالی شکستن سپرده بلندمدت تأیید نشده است.",
+    "gold":"فروش فیزیکی، نرخ خرید و هزینه معامله وابسته به شرایط فروش است.",
+    "equity_sample":"فروش منوط به امکان معامله؛ توقف نماد، صف، کارمزد و زمان تسویه بررسی نشده است.",
+    "etf_fixed":"فروش واحد بورسی درآمد ثابت؛ امکان معامله، عمق بازار و تسویه تأیید نشده است.",
+    "etf_gold":"فروش واحد بورسی طلا؛ نقدشوندگی و تسویه مانند طلای فیزیکی فرض نمی‌شود.",
+    "etf_equity":"فروش واحد بورسی سهامی؛ نوسان، امکان معامله و تسویه بررسی نشده است.",
+    "etf_leveraged":"ریسک اهرم و شرایط نقدشوندگی این صندوق جداگانه بررسی نشده؛ خط‌کش تاریخی غیرفعال است.",
+    "fund_fixed":"ابطال واحد طبق شرایط صندوق؛ مبلغ نمایش‌داده‌شده قبل از هزینه احتمالی ابطال است و زمان پرداخت تأیید نشده است.",
+    "fund_mixed":"ابطال واحد طبق شرایط صندوق؛ مبلغ نمایش‌داده‌شده قبل از هزینه احتمالی ابطال است و زمان پرداخت تأیید نشده است.",
+}
 def risk_summary(portfolio):
     class_values={};buckets={k:[] for k in LIQ_LABELS}
-    unknown_value_count=0;unknown_liquidity_count=0
+    unknown_value_count=0;unknown_liquidity_count=0;liquidity_details={}
     for row in portfolio["holdings"]:
         k=row["asset_class"];bucket=LIQ_METHOD[k];v=row["value_irr"]
+        kind=row.get("asset_type");
+        if kind in LIQ_CONTEXT:
+            liquidity_details[kind]={"label":row.get("label",ASSET_LABELS[k]),"explanation":LIQ_CONTEXT[kind],"settlement_days":None,"cash_proceeds_irr":None}
         class_values.setdefault(k,[])
         if v is None:
             unknown_value_count+=1;continue
@@ -34,7 +52,7 @@ def risk_summary(portfolio):
     status="PARTIAL" if unknown_value_count or unknown_liquidity_count else "SAMPLE"
     if not class_shares["known_total"]:status="UNAVAILABLE"
     return {"status":status,"label":"تمرکز فقط روی ارزش‌های معلوم؛ نقدشوندگی برآورد دسته‌ای است، نه توان قطعی فروش. شرایط سپرده معلوم نیست.",
-            "denominator_known_irr":class_shares["known_total"],"unknown_value_count":unknown_value_count,
+            "liquidity_details":list(liquidity_details.values()),"denominator_known_irr":class_shares["known_total"],"unknown_value_count":unknown_value_count,
             "unknown_liquidity_count":unknown_liquidity_count,"assumption_label":"فرض نمونه؛ معاملات، قفل سپرده، هزینه یا زمان تسویه سنجیده نشده است.",
             "concentration":[{"asset_class":k,"label":ASSET_LABELS[k],"value_irr":v,"share_tenths":ten(class_shares,k),
                               "share_label":label(class_shares,k)} for k,v in sorted(class_totals.items())],
@@ -70,6 +88,9 @@ def performance_summary(current,previous=None,benchmarks=None):
     missing={"status":"UNAVAILABLE","label":"دو ثبت کامل و نرخ هم‌مبنای دلار و طلا لازم است؛ بازده سرمایه‌گذاری از اختلاف مبلغ مشخص نمی‌شود.",
              "value_change_irr":None,"start_irr":None,"end_irr":current["total_value_known_irr"],"comparators":[],"start_at":None,"end_at":current["as_of"],
              "return_percent":None}
+    if any(row.get("asset_class") in {"EQUITY","ETF","OPEN_END_FUND"} for snap in (current,previous or {}) for row in snap.get("holdings",[])):
+        missing["label"]="برای سهام و صندوق‌ها، ثبت رویدادهای شرکتی، سود نقدی، جریان وجه و تغییر تعداد واحد باید بررسی شود؛ مقایسه عملکرد هنوز معتبر نیست."
+        missing["reason"]="SECURITY_EVENT_AND_CASHFLOW_HISTORY_UNVERIFIED";return missing
     if not previous or not _complete_observed(current) or not _complete_observed(previous):return missing
     if not utc(previous["as_of"])<utc(current["as_of"]):return missing
     a,b=previous["total_value_known_irr"],current["total_value_known_irr"];out=[]

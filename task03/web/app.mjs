@@ -29,7 +29,15 @@ function bar(parent,label,tenths,detail){
 }
 let entries=[],sampleEntries=[],expandedEntries=[],sampleMode=true,state="FRESH",busy=false,sequence=0;
 function normalizeDigits(value){return value.trim().replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-0x6f0)).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x660)).replace(/٫/g,".").replace(/٬/g,"");}
-function updateAmount(){const type=$("asset").value;txt("amount-label",manualTypes.has(type)?"مبلغ به تومان":"مقدار به "+units[type]);$("amount").placeholder=manualTypes.has(type)?"مثلاً ۱۰۰۰۰۰۰":type==="coin"?"مثلاً ۱":"مثلاً ۲";}
+function toggleAdvancedAssets(){
+  const select=$("asset"),toggle=$("advanced-assets-toggle"),open=toggle.getAttribute("aria-expanded")==="true";
+  if(open){
+    if(select.selectedOptions[0]?.closest("optgroup")){select.value="deposit";$("amount").value="";}
+    for(const group of select.querySelectorAll("optgroup"))group.remove();
+  }else select.append($("advanced-assets").content.cloneNode(true));
+  toggle.setAttribute("aria-expanded",String(!open));toggle.textContent=open?"سایر دارایی‌ها":"نمایش فقط دارایی‌های اصلی";updateAmount();
+}
+function updateAmount(){const type=$("asset").value;txt("amount-label",manualTypes.has(type)?"مبلغ به تومان":"مقدار به "+units[type]);$("amount").placeholder=manualTypes.has(type)?"مثلاً ۱۰۰۰۰۰۰":integerTypes.has(type)?"مثلاً ۱":"مثلاً ۲";}
 function amountInput(type,input){
   if(!Object.hasOwn(assetNames,type))throw new Error("نوع دارایی نامعتبر است.");
   const v=normalizeDigits(input);
@@ -38,7 +46,7 @@ function amountInput(type,input){
     const n=BigInt(v)*10n;if(n===0n||n>BigInt(Number.MAX_SAFE_INTEGER))throw new Error("مبلغ خارج از محدوده نمونه است.");return String(n);
   }
   if(!/^\d{1,12}(?:\.\d{1,6})?$/.test(v))throw new Error("مقدار مثبت و حداکثر شش رقم اعشار وارد کنید.");
-  if(Number(v)<=0||(integerTypes.has(type)&&v.includes(".")))throw new Error(integerTypes.has(type)?"تعداد سکه باید عدد صحیح مثبت باشد.":"مقدار باید مثبت باشد.");
+  if(Number(v)<=0||(integerTypes.has(type)&&v.includes(".")))throw new Error(integerTypes.has(type)?"تعداد باید عدد صحیح مثبت باشد.":"مقدار باید مثبت باشد.");
   // Normalize leading/trailing zeroes without floating-point multiplication.
   const [whole,fraction=""]=v.split(".");const tail=fraction.replace(/0+$/,"");return String(BigInt(whole))+(tail?"."+tail:"");
 }
@@ -80,12 +88,14 @@ function renderSummary(data){
     add("small",row,[stateText[i.status]?.[0],i.status_label,showDate(i.as_of)].filter(Boolean).join("؛ "));}
   if(!items.children.length)add("p",items,"موقعیت تاریخی قابل نمایش نیست.","muted");
   const extended=clear("extended-market");
-  for(const i of market.extended_items??[]){const node=add("div",extended,null,"market-item");add("strong",node,i.label);add("div",node,Number.isSafeInteger(i.rate_irr)?irrToToman(i.rate_irr)+" تومان":"نرخ نامعلوم");add("small",node,[stateText[i.status]?.[0],i.price_type==="FUND_REDEMPTION"?"مبنای ارزش: نرخ ابطال":i.price_type==="MARKET_CLOSE"?"قیمت پایان جلسه": "نرخ نمونه",showDate(i.as_of)].filter(Boolean).join("؛ "));if(i.position)add("small",node,i.position_label);if(i.note)add("small",node,i.note);if(i.nav_gap&&Number.isSafeInteger(i.nav_gap.gap_basis_points)){add("small",node,"ارزش خالص دارایی هر واحد: "+irrToToman(i.nav_gap.nav_irr)+" تومان؛ فاصله قیمت: "+fmt.format(i.nav_gap.gap_basis_points/100)+"٪؛ بدون توصیه خرید یا فروش.");if(i.nav_gap.historical_gap_available){const position={LOWER:"بخش پایین",MIDDLE:"بخش میانی",UPPER:"بخش بالا"}[i.nav_gap.gap_position];if(position)add("small",node,"فاصله قیمت از ارزش خالص دارایی در "+position+" دامنه ۹۰روزه نمونه است.");}}else if(i.asset_type.startsWith("etf_"))add("small",node,"مقایسه قیمت و ارزش خالص دارایی در دسترس نیست.");}
+  for(const i of market.extended_items??[]){const node=add("div",extended,null,"market-item");add("strong",node,i.label);add("div",node,Number.isSafeInteger(i.rate_irr)?irrToToman(i.rate_irr)+" تومان":"نرخ نامعلوم");add("small",node,[stateText[i.status]?.[0],i.price_type==="FUND_REDEMPTION"?"مبنای ارزش: نرخ ابطال":i.price_type==="MARKET_CLOSE"?"قیمت پایان جلسه": "نرخ نمونه",showDate(i.as_of)].filter(Boolean).join("؛ "));if(i.position)add("small",node,i.position_label);if(i.note)add("small",node,i.note);if(i.nav_status==="RESEARCH_ONLY")add("small",node,"مقایسه با ارزش خالص دارایی هنوز برای نمایش تأیید نشده است.");}
+  const liquidityDetails=clear("liquidity-details");for(const i of risk.liquidity_details??[]){const li=add("li",liquidityDetails);add("strong",li,i.label);add("small",li,i.explanation);}
+
   txt("risk-label",[risk.label,risk.assumption_label].filter(Boolean).join("؛ "));
   for(const [id,rows] of [["concentration",risk.concentration],["liquidity",risk.liquidity]]){const node=clear(id);for(const item of rows??[])bar(node,item.label??classNames[item.asset_class]??"نامعلوم",item.share_tenths,item.share_label??undefined);if(!node.children.length)add("p",node,"برای محاسبه، اطلاعات کافی نیست.","muted");}
 }
 function updateStateExplanation(){const a=stateText[state];txt("data-explanation",a[0]+" — "+a[1]);$("data-state").value=state}
-function setBusy(next){busy=next;$("questions").setAttribute("aria-busy",String(next));for(const id of ["clear-entries","load-sample","load-expanded","data-state","asset","amount"])$(id).disabled=next;$("quick-form").querySelector("button[type=submit]").disabled=next;for(const b of $("entry-list").querySelectorAll("button"))b.disabled=next;}
+function setBusy(next){busy=next;$("questions").setAttribute("aria-busy",String(next));for(const id of ["clear-entries","load-sample","load-expanded","advanced-assets-toggle","data-state","asset","amount"])$(id).disabled=next;$("quick-form").querySelector("button[type=submit]").disabled=next;for(const b of $("entry-list").querySelectorAll("button"))b.disabled=next;}
 async function change(next,isSample,nextState,message){
   if(busy)return false;setBusy(true);
   try{const response=await fetch("/api/summary",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({entries:isSample?null:next,state:nextState}),cache:"no-store"});if(!response.ok)throw new Error("failed");renderSummary(await response.json());entries=next.map(x=>({...x}));sampleMode=isSample;state=nextState;$("request-error").hidden=true;$("questions").classList.remove("unavailable");renderEntries();updateStateExplanation();if(message)txt("entry-status",message);return true;}
@@ -93,7 +103,7 @@ async function change(next,isSample,nextState,message){
   finally{setBusy(false)}
 }
 $("quick-form").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;try{const type=$("asset").value,amount=amountInput(type,$("amount").value);let id;do{id="entry-"+(++sequence)}while(entries.some(x=>x.id===id));if(await change([...entries,{id,asset_type:type,amount}],false,state,"دارایی نمونه ثبت شد؛ خلاصه سرمایه به‌روز شد."))$("amount").value="";}catch(e){txt("entry-status",e.message)}});
-$("start").addEventListener("click",()=>{$("entry").hidden=false;$("asset").focus()});$("hide-entry").addEventListener("click",()=>{$("entry").hidden=true;$("start").focus()});$("asset").addEventListener("change",updateAmount);
+$("start").addEventListener("click",()=>{$("entry").hidden=false;$("asset").focus()});$("hide-entry").addEventListener("click",()=>{$("entry").hidden=true;$("start").focus()});$("advanced-assets-toggle").addEventListener("click",toggleAdvancedAssets);$("asset").addEventListener("change",()=>{$("amount").value="";updateAmount()});
 $("data-state").addEventListener("change",()=>{const next=$("data-state").value;if(Object.hasOwn(stateText,next))change(entries,sampleMode,next)});
 $("load-sample").addEventListener("click",()=>change(sampleEntries,true,state,"سبد نمونه بازگردانده شد."));$("load-expanded").addEventListener("click",()=>change(expandedEntries,false,state,"نمونه کامل دارایی‌ها بارگذاری شد؛ اعداد فرضی هستند."));
 $("clear-entries").addEventListener("click",()=>change([],false,state,"سبد خالی آماده ثبت دارایی فرضی است."));

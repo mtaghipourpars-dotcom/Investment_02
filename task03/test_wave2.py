@@ -1,9 +1,10 @@
 """Wave 2 synthetic regression: explicit oracle, no human/real-data claims."""
 import unittest
 from copy import deepcopy
-from facade import evaluate, expanded_entries, _rate_case, _observation, CUT
+from facade import evaluate, expanded_entries, _rate_case, _observation, _market, CUT, PRIOR, _build
 from market_calendar import load_calendar
-from wave2_market import nav_gap, historical_nav_gap
+from wave2_market import nav_gap, historical_nav_gap, WAVE2_SECURITIES
+from four_questions import performance_summary
 
 # Expected amounts given one unit (or 100 IRR for recorded/manual balances).
 EXPECTED={
@@ -43,15 +44,45 @@ class Wave2Integration(unittest.TestCase):
             self.assertEqual(sum(r["value_irr"] or 0 for r in p["holdings"]),p["total_value_known_irr"])
             self.assertEqual(sum(r["share"]["tenths"] for r in p["asset_allocation"] if r["share"]),1000)
     def test_nav_basis_and_precise_gap(self):
-        r=evaluate()
-        items={x["asset_type"]:x for x in r["market"]["extended_items"]}
+        r=_market("FRESH",CUT,load_calendar(),research=True)
+        items={x["asset_type"]:x for x in r["extended_items"]}
         for kind in ("etf_fixed","etf_gold","etf_equity","etf_leveraged"):
             g=items[kind]["nav_gap"];self.assertIsNotNone(g)
             self.assertEqual(g["price_irr"],EXPECTED[kind]); self.assertEqual(g["gap_basis_points"],300)
-            self.assertTrue(g["historical_gap_available"]); self.assertGreaterEqual(g["gap_samples"],30)
+            if kind=="etf_leveraged":self.assertFalse(g["historical_gap_available"])
+            else:self.assertTrue(g["historical_gap_available"]); self.assertGreaterEqual(g["gap_samples"],30)
         self.assertIsNone(items["equity_sample"]["nav_gap"])
         self.assertIsNone(items["fund_fixed"]["nav_gap"])
         self.assertEqual(items["fund_fixed"]["price_type"],"FUND_REDEMPTION")
+    def test_customer_projection_never_contains_security_rulers(self):
+        for state in STATES:
+            for row in evaluate(state=state)["market"]["extended_items"]:
+                if row["asset_type"] in WAVE2_SECURITIES:
+                    self.assertIsNone(row["nav_gap"])
+                    self.assertNotIn("position",row)
+                    self.assertNotIn("gap_position",row)
+    def test_leverage_gap_history_fail_closed(self):
+        cal=load_calendar();p=_rate_case("etf_leveraged","1","FRESH",CUT,cal)["current"]
+        n=_observation("etf_leveraged",70000,p["effective_at"],CUT,"NAV")
+        self.assertIsNotNone(nav_gap(p,n,CUT))
+        self.assertFalse(historical_nav_gap(p,n,[],cal,"equity_future_inactive",CUT)["historical_gap_available"])
+    def test_redemption_gross_only_and_liquidity_separation(self):
+        r=evaluate(expanded_entries());p=r["portfolio"]
+        for row in p["holdings"]:
+            if row["asset_class"]=="OPEN_END_FUND":
+                self.assertIsNone(row["net_cash_proceeds_irr"])
+                self.assertIn("ناخالص",row["warning"])
+        details=r["risk"]["liquidity_details"]
+        self.assertTrue(any("ابطال" in x["explanation"] for x in details))
+        self.assertTrue(any("توقف نماد" in x["explanation"] for x in details))
+        self.assertTrue(any("اهرم" in x["explanation"] for x in details))
+        self.assertTrue(all(x["settlement_days"] is None for x in details))
+    def test_security_performance_blocked_even_with_two_complete_snapshots(self):
+        cal=load_calendar()
+        e=[{"id":"x","asset_type":"equity_sample","amount":"5"}]
+        r=performance_summary(_build(e,"FRESH",CUT,cal),_build(e,"FRESH",PRIOR,cal,prior=True),{})
+        self.assertEqual(r["reason"],"SECURITY_EVENT_AND_CASHFLOW_HISTORY_UNVERIFIED")
+        self.assertIsNone(r["value_change_irr"]);self.assertEqual(r["comparators"],[])
     def test_nav_invalid_or_future_is_never_used(self):
         c=load_calendar()
         a=_rate_case("etf_gold","1","FRESH",CUT,c)["current"]

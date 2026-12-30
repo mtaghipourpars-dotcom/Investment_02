@@ -37,3 +37,15 @@ class Wave2HTTP(unittest.TestCase):
         for k in ("equity_sample","etf_gold","fund_fixed","coin_half"):
             self.assertIn(f'value="{k}"'.encode(),html)
         self.assertNotIn(b"https://",html)
+        primary=html.split(b'<select id="asset">',1)[1].split(b"</select>",1)[0]
+        self.assertEqual(primary.count(b"<option "),5)
+        self.assertNotIn(b"etf_gold",primary)
+        self.assertIn(b'<template id="advanced-assets">',html)
+        self.assertIn(b'<details id="fixture-tools">',html)
+    def test_nav_research_unreachable_from_http(self):
+        code,data=self.request("POST","/api/summary",json.dumps({"state":"FRESH","entries":None}))
+        self.assertEqual(code,200)
+        for item in json.loads(data)["market"]["extended_items"]:
+            self.assertIsNone(item["nav_gap"])
+        code,_=self.request("POST","/api/summary",json.dumps({"state":"FRESH","entries":None,"research":True}))
+        self.assertEqual(code,400)

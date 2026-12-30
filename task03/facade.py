@@ -129,9 +129,12 @@ def _build(entries,state,cut,calendar,prior=False):
     for row in p["holdings"]:
         row["asset_type"]=kinds[row["holding_id"]];row["label"]=_TYPES[row["asset_type"]][-1]
         if row["holding_id"] in exceptions:row["state_exception"]=exceptions[row["holding_id"]]
+        if row["asset_class"]=="OPEN_END_FUND" and row["value_irr"] is not None:
+            row["warning"]="؛ ".join(filter(None,(row.get("warning"),"ارزش ناخالص بر مبنای نرخ نمونه ابطال/برآورد؛ مبلغ خالص دریافتی و هزینه ابطال نامعلوم است.")))
+            row["net_cash_proceeds_irr"]=None
     return p
 
-def _market(state,cut,calendar):
+def _market(state,cut,calendar,*,research=False):
     items=[]
     for t in ("gold","coin","usd"):
         c=_rate_case(t,"1",state,cut,calendar);rule=decide(c);o=c["current"]
@@ -147,20 +150,24 @@ def _market(state,cut,calendar):
         actual="MISSING" if state=="CLOSED" and _TYPES[t][0]=="OPEN_END_FUND" else "FRESH" if state=="CLOSED" and t=="usdt" else state
         c=_rate_case(t,"1",actual,cut,calendar);rule=decide(c);o=c["current"]
         valid=actual in ("FRESH","CLOSED","STALE")
-        history=historical_ruler(o,_history(t,o,calendar),calendar,_TYPES[t][4],cut,actual) if o and actual in ("FRESH","CLOSED") else {}
+        history=historical_ruler(o,_history(t,o,calendar),calendar,_TYPES[t][4],cut,actual) if o and actual in ("FRESH","CLOSED") and (research or t not in WAVE2_SECURITIES) and t!="etf_leveraged" else {}
         gap=None
-        if t in WAVE2_SECURITIES and _TYPES[t][0]=="ETF" and actual=="FRESH":
+        if research and t in WAVE2_SECURITIES and _TYPES[t][0]=="ETF" and actual=="FRESH":
             nav=_observation(t,_TYPES[t][5]*100//103,o["effective_at"],cut,"NAV")
             gap=nav_gap(o,nav,cut)
-            if gap is not None:
+            if gap is not None and t!="etf_leveraged":
                 pairs=[]
                 for i,past in enumerate(_history(t,o,calendar)):
                     historical_nav=_observation(t,past["value"]*100//(97+(i%7)),past["effective_at"],past["effective_at"],"NAV",rev="nav-h"+str(i))
                     pairs.append((past,historical_nav))
                 gap.update(historical_nav_gap(o,nav,pairs,calendar,_TYPES[t][4],cut))
+        if t in WAVE2_SECURITIES and not research:
+            history={};gap=None  # Customer-facing projection fails closed for securities indicators.
+        if t=="etf_leveraged":
+            history={}  # No historical position pending product-specific evidence.
         if t=="eur":
             history={};valid=False  # EUR real research rejected: never present a shared fixture as a public reference.
-        extended.append({"asset_type":t,"label":_TYPES[t][-1],"rate_irr":rule["value_irr"] if valid else None,"as_of":rule["as_of"] if valid else None,"status":actual,"price_type":_basis(t,actual),"nav_gap":gap,"note":"روش نرخ‌گذاری یورو تأیید نشده است." if t=="eur" else "فقط نرخ نمونه؛ منبع واقعی تأیید نشده است.",**history})
+        extended.append({"asset_type":t,"label":_TYPES[t][-1],"rate_irr":rule["value_irr"] if valid else None,"as_of":rule["as_of"] if valid else None,"status":actual,"price_type":_basis(t,actual),"nav_gap":gap,"nav_status":"RESEARCH_ONLY" if t in WAVE2_SECURITIES and _TYPES[t][0]=="ETF" else "NOT_APPLICABLE","note":"روش نرخ‌گذاری یورو تأیید نشده است." if t=="eur" else "فقط نرخ نمونه؛ منبع واقعی تأیید نشده است.",**history})
     return {"extended_items":extended,"status":"SAMPLE" if state in ("FRESH","CLOSED") else "UNAVAILABLE","label":"دامنه قیمت ۹۰روزه نمونه؛ هیچ داده زنده یا سیگنال خریدوفروش نیست.",
             "publication_enabled":False,"items":items}
 
