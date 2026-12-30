@@ -56,3 +56,6 @@ python acceptance/research_gate.py capture acceptance/new-capture.json
 python acceptance/research_gate.py replay acceptance/new-replay.json
 ```
 Actual archive results are non-production retrospective evidence. No Wave 2/new feature coding.
+
+## Conditional wave 2 sandbox branch
+See [release and evidence](../docs/task03-wave2-conditional.md). 21 fictional entry types; original sample remains. No real data, production, or acceptance claim. Main unchanged.

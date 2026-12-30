@@ -72,3 +72,6 @@ See [critical-path evidence](task03-gate-closure.md). Four gates remain OPEN: br
 
 ## Task03 — customer-first acceptance decision (owner approved)
 P0 A01/A02/A04–A08, P1 A03 (Midrank research only); hysteresis P2 excluded. [Customer-first baseline](task03-customer-first-acceptance.md): 75 fixed rejected; current 30 + 80% sessions fixture preserved, calendar validation pending. Explicit historical coverage and non-advice copy, screenshot capture inventory + oral/interactive formative protocol; no scope expansion. All actual browser/human/data/legal gates remain open.
+
+## Conditional Wave2 sandbox — separate branch
+T03.01/03/04: fictional 21 entry types across both waves; 126 independent expected-value scenarios, 9 supplementary domain tests and 3 loopback integration tests, same four-question facade and progressive disclosure. T03.05/06 real-data storage, G04 official/independent data, G06 participants, G07/08, G09/10, and T04 payment remain OPEN/BLOCKED. No claim that all M01–07 operational scope is closed. [Evidence](task03-wave2-conditional.md).

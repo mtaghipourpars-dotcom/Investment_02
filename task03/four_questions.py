@@ -8,9 +8,9 @@ from contracts.canonical import comparable, validate_observation, utc, total_irr
 from qa.precision import shares, equivalent
 from market_calendar import sessions_for, classify
 
-ASSET_LABELS={"CASH":"وجه نقد","BANK_DEPOSIT":"سپرده بانکی","GOLD_18K":"طلای ۱۸ عیار","GOLD_COIN":"سکه","FOREIGN_CURRENCY":"ارز","USDT":"تتر","PROPERTY":"مسکن","VEHICLE":"خودرو"}
+ASSET_LABELS={"CASH":"وجه نقد","BANK_DEPOSIT":"سپرده بانکی","GOLD_18K":"طلای ۱۸ عیار","GOLD_COIN":"سکه","FOREIGN_CURRENCY":"ارز","USDT":"تتر","PROPERTY":"مسکن","VEHICLE":"خودرو","EQUITY":"سهام","ETF":"صندوق بورسی","OPEN_END_FUND":"صندوق صدور و ابطال"}
 LIQ_LABELS={"FAST":"وجه نقد","CONDITIONAL":"مشروط به امکان فروش","SLOW":"احتمالاً زمان‌بر","UNKNOWN":"نقدشوندگی نامشخص"}
-LIQ_METHOD={"CASH":"FAST","BANK_DEPOSIT":"UNKNOWN","GOLD_18K":"CONDITIONAL","GOLD_COIN":"CONDITIONAL","FOREIGN_CURRENCY":"CONDITIONAL","USDT":"CONDITIONAL","PROPERTY":"SLOW","VEHICLE":"SLOW"}
+LIQ_METHOD={"CASH":"FAST","BANK_DEPOSIT":"UNKNOWN","GOLD_18K":"CONDITIONAL","GOLD_COIN":"CONDITIONAL","FOREIGN_CURRENCY":"CONDITIONAL","USDT":"CONDITIONAL","PROPERTY":"SLOW","VEHICLE":"SLOW","EQUITY":"UNKNOWN","ETF":"UNKNOWN","OPEN_END_FUND":"UNKNOWN"}
 
 def risk_summary(portfolio):
     class_values={};buckets={k:[] for k in LIQ_LABELS}

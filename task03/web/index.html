@@ -15,9 +15,9 @@
     <section class="panel quick-entry" id="entry" hidden aria-labelledby="entry-title">
       <div class="section-head"><h2 id="entry-title">ثبت دارایی فرضی</h2><button class="quiet" id="hide-entry" type="button">بستن</button></div>
       <p class="caption">ثبت مبلغ یا تعداد؛ این اطلاعات موقتی‌اند و ذخیره نمی‌شوند.</p>
-      <div class="form-actions"><button class="outline" id="clear-entries" type="button">شروع با سبد خالی</button><button class="outline" id="load-sample" type="button">نمایش سبد نمونه</button></div>
+      <div class="form-actions"><button class="outline" id="clear-entries" type="button">شروع با سبد خالی</button><button class="outline" id="load-sample" type="button">نمایش سبد نمونه</button><button class="outline" id="load-expanded" type="button">نمونه همه دارایی‌ها</button></div>
       <form id="quick-form" autocomplete="off">
-        <div class="field"><label for="asset">نوع دارایی</label><select id="asset"><option value="deposit">سپرده بانکی</option><option value="gold">طلای ۱۸ عیار</option><option value="usd">دلار</option><option value="coin">سکه امامی</option><option value="cash">وجه نقد</option><option value="eur">یورو</option><option value="usdt">تتر</option><option value="property">ملک (برآورد شخصی)</option><option value="vehicle">خودرو (برآورد شخصی)</option></select></div>
+        <div class="field"><label for="asset">نوع دارایی</label><select id="asset"><option value="deposit">سپرده بانکی</option><option value="gold">طلای ۱۸ عیار</option><option value="usd">دلار</option><option value="coin">سکه امامی</option><option value="cash">وجه نقد</option><option value="eur">یورو</option><option value="usdt">تتر</option><option value="property">ملک (برآورد شخصی)</option><option value="vehicle">خودرو (برآورد شخصی)</option><optgroup label="سپرده و سکه"><option value="deposit_short">سپرده کوتاه‌مدت</option><option value="deposit_long">سپرده بلندمدت</option><option value="coin_bahar">سکه بهار آزادی</option><option value="coin_half">نیم‌سکه</option><option value="coin_quarter">ربع‌سکه</option></optgroup><optgroup label="بورس و صندوق‌ها — نمونه فرضی"><option value="equity_sample">سهام</option><option value="etf_fixed">صندوق بورسی درآمد ثابت</option><option value="etf_gold">صندوق بورسی طلا</option><option value="etf_equity">صندوق بورسی سهامی</option><option value="etf_leveraged">صندوق بورسی اهرمی</option><option value="fund_fixed">صندوق صدور و ابطال درآمد ثابت</option><option value="fund_mixed">صندوق صدور و ابطال مختلط</option></optgroup></select></div>
         <div class="field"><label for="amount" id="amount-label">مبلغ به تومان</label><input id="amount" inputmode="decimal" type="text" autocomplete="off" maxlength="24" required></div>
         <button type="submit" class="primary">افزودن دارایی</button>
       </form>
@@ -33,10 +33,10 @@
         <h2 id="performance-title">ارزش سرمایه‌ام چه تغییری کرده؟</h2><p class="caption">مقایسه ارزش در دو زمان و معادل دلار و طلای ۱۸ عیار</p><div id="performance-value" class="metric">—</div><p id="performance-period" class="caption"></p><p id="performance-label" class="muted"></p><div id="comparators"></div>
       </article>
       <article class="panel" aria-labelledby="market-title">
-        <h2 id="market-title">در بازار چه می‌گذرد؟</h2><p class="caption">موقعیت قیمت نسبت به ۹۰ روز گذشته؛ پایین‌تر یا بالاتر بودن به معنی ارزانی، گرانی یا توصیه معامله نیست.</p><p id="market-label" class="muted"></p><div id="market-items" class="market-items"></div>
+        <h2 id="market-title">در بازار چه می‌گذرد؟</h2><p class="caption">موقعیت قیمت نسبت به ۹۰ روز گذشته؛ پایین‌تر یا بالاتر بودن به معنی ارزانی، گرانی یا توصیه معامله نیست.</p><p id="market-label" class="muted"></p><div id="market-items" class="market-items"></div><details><summary>بورس، صندوق‌ها و سایر سکه‌ها (نمونه)</summary><div id="extended-market"></div></details>
       </article>
       <article class="panel" aria-labelledby="risk-title">
-        <h2 id="risk-title">سرمایه‌ام کجا متمرکز شده؟</h2><p id="risk-label" class="muted"></p><h3>ترکیب دارایی‌ها</h3><div id="concentration"></div><h3>امکان تبدیل به پول</h3><div id="liquidity"></div>
+        <h2 id="risk-title">سرمایه‌ام کجا متمرکز شده؟</h2><p id="risk-label" class="muted"></p><h3>ترکیب دارایی‌ها</h3><div id="concentration"></div><p class="caption">افت قدرت خرید را در بخش تغییر ارزش سرمایه ببینید.</p><h3>امکان تبدیل به پول</h3><div id="liquidity"></div>
       </article>
     </section>
     <section class="panel quality" id="data-quality" aria-labelledby="quality-title">

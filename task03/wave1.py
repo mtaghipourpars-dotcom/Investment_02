@@ -53,7 +53,7 @@ def _case_for(h, case, cut):
             raise ValueError("manual reference must be isolated")
     return case
 
-def summarize_wave1(holdings, cases, cut, owner_scope=OWNER):
+def _summarize(holdings, cases, cut, owner_scope, allowed_classes):
     """Cases keyed by holding_id; per-asset allocation groups holding values.
     No balance inferred from absent data; total_value_known_irr is never net worth.
     """
@@ -65,7 +65,7 @@ def summarize_wave1(holdings, cases, cut, owner_scope=OWNER):
         validate_holding(h)
         hid=h["holding_id"]; a=validate_asset(h["asset"]); aid=a["asset_id"]; cl=a["asset_class"]
         if (h["mode"] != "SYNTHETIC" or h["owner_scope"] != OWNER or
-            utc(h["as_of"]) > now or cl not in WAVE1_CLASSES or hid in seen):
+            utc(h["as_of"]) > now or cl not in allowed_classes or hid in seen):
             raise ValueError("scope, unsupported class, future or duplicate holding")
         seen.add(hid)
         if cl in MANUAL_ONLY:
@@ -120,3 +120,11 @@ def summarize_wave1(holdings, cases, cut, owner_scope=OWNER):
         "estimate_warning":"جمع شامل مبالغ برآوردی است"
         if by_coverage["ESTIMATE"] or by_coverage["STALE_ESTIMATE"] else None,
         "market_history_publication_enabled":False}
+
+
+def summarize_wave1(holdings, cases, cut, owner_scope=OWNER):
+    return _summarize(holdings,cases,cut,owner_scope,WAVE1_CLASSES)
+
+def summarize_portfolio(holdings,cases,cut,owner_scope=OWNER):
+    """Same hardened projection, expanded fixture classes only."""
+    return _summarize(holdings,cases,cut,owner_scope,WAVE1_CLASSES | {"EQUITY","ETF","OPEN_END_FUND"})

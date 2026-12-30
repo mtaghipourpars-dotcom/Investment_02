@@ -8,7 +8,8 @@ from copy import deepcopy
 from contracts.canonical import VERSION, qty, integer, utc, validate_holding
 from contracts.adapter import FixtureAdapter
 from qa.policy import OWNER, STATES, decide
-from wave1 import summarize_wave1
+from wave1 import summarize_portfolio
+from wave2_market import TYPES as EXTRA_TYPES, nav_gap, historical_nav_gap, WAVE2_SECURITIES
 from four_questions import performance_summary, risk_summary, historical_ruler
 from market_calendar import load_calendar, classify, sessions_for, z, _minute
 
@@ -26,10 +27,17 @@ _TYPES={
  "property":("PROPERTY","HOME","ITEM",None,None,None,"مسکن"),
  "vehicle":("VEHICLE","CAR","ITEM",None,None,None,"خودرو"),
 }
+_TYPES.update(EXTRA_TYPES)
+
 def sample_entries():
     return [{"id":"dep","asset_type":"deposit","amount":"1200000000"},
             {"id":"gold","asset_type":"gold","amount":"4"},
             {"id":"usd","asset_type":"usd","amount":"300"}]
+
+def expanded_entries():
+    """Full fictional coverage with no customer information; currency is canonical IRR."""
+    quantities={"gold":"4","usd":"300","eur":"50","usdt":"100","coin":"1","coin_half":"1","coin_quarter":"2","coin_bahar":"1","deposit":"1200000000","cash":"10000000","property":"25000000000","vehicle":"4500000000","deposit_short":"250000000","deposit_long":"400000000"}
+    return [{"id":"demo-"+k,"asset_type":k,"amount":quantities.get(k,"100")} for k in _TYPES]
 
 def _sample_previous():
     return [{"id":"dep","asset_type":"deposit","amount":"1100000000"},
@@ -40,6 +48,7 @@ def _asset(t):
     cl,code,unit,coin,_,_,_=_TYPES[t]
     return {"asset_class":cl,"instrument_code":code,"asset_id":"IR:"+code,"market_id":"IR","unit":unit,"coin_type":coin}
 def _basis(t,state):
+    if _TYPES[t][0]=="OPEN_END_FUND":return "FUND_REDEMPTION"
     return "MARKET_CLOSE" if state=="CLOSED" else "FREE_MARKET" if t in ("usd","eur") else "MARKET_MID"
 
 def _observation(t,price,at,cut,basis,session="OPEN",rev="r1"):
@@ -69,6 +78,7 @@ def _rate_case(t,q,state,cut,calendar,rate=None):
     if market is None or state not in STATES:raise ValueError("asset/state incompatible")
     evidence=classify(calendar,market,cut)
     actual=state
+    if state=="CLOSED" and _TYPES[t][0]=="OPEN_END_FUND":state="MISSING"
     if state=="CLOSED" and evidence["state"]!="CLOSED":raise ValueError("normal closure unproved")
     if state in ("FRESH","STALE","ANOMALY") and evidence["state"]!="OPEN":raise ValueError("open-session fixture required")
     if evidence["state"]=="UNKNOWN" and state!="MISSING":raise ValueError("calendar coverage unknown")
@@ -109,11 +119,13 @@ def _build(entries,state,cut,calendar,prior=False):
         actual=state
         if t=="usdt" and state=="CLOSED":
             actual="FRESH";exceptions[e["id"]]="تتر در این تقویم نمونه باز است؛ وضعیت بازار بسته اعمال نشد."
+        if t in _TYPES and _TYPES[t][0]=="OPEN_END_FUND" and state=="CLOSED":
+            actual="MISSING";exceptions[e["id"]]="نرخ ابطال تأییدشده برای دوره بسته موجود نیست؛ ارزش نامعلوم است."
         h=_entry(e,actual,cut);hs.append(h);kinds[h["holding_id"]]=t
         if _TYPES[t][4] is not None:
             rate=_TYPES[t][5]*85//100 if prior else None
             cases[h["holding_id"]]=_rate_case(t,h["quantity"],actual,cut,calendar,rate=rate)
-    p=summarize_wave1(hs,cases,cut)
+    p=summarize_portfolio(hs,cases,cut)
     for row in p["holdings"]:
         row["asset_type"]=kinds[row["holding_id"]];row["label"]=_TYPES[row["asset_type"]][-1]
         if row["holding_id"] in exceptions:row["state_exception"]=exceptions[row["holding_id"]]
@@ -129,7 +141,27 @@ def _market(state,cut,calendar):
         items.append({"asset_type":t,"label":_TYPES[t][-1],"rate_irr":v,"as_of":rule["as_of"] if v is not None else None,
                       "status":state,"status_label":("داده دستی فقط در پرونده شخصی" if state=="MANUAL" else "منابع ناهماهنگ؛ نرخ معیوب پنهان شد" if state=="ANOMALY" else rule["warning"]),
                       **r})
-    return {"status":"SAMPLE" if state in ("FRESH","CLOSED") else "UNAVAILABLE","label":"دامنه قیمت ۹۰روزه نمونه؛ هیچ داده زنده یا سیگنال خریدوفروش نیست.",
+    extended=[]
+    for t in (*EXTRA_TYPES,"eur","usdt"):
+        if _TYPES[t][4] is None:continue
+        actual="MISSING" if state=="CLOSED" and _TYPES[t][0]=="OPEN_END_FUND" else "FRESH" if state=="CLOSED" and t=="usdt" else state
+        c=_rate_case(t,"1",actual,cut,calendar);rule=decide(c);o=c["current"]
+        valid=actual in ("FRESH","CLOSED","STALE")
+        history=historical_ruler(o,_history(t,o,calendar),calendar,_TYPES[t][4],cut,actual) if o and actual in ("FRESH","CLOSED") else {}
+        gap=None
+        if t in WAVE2_SECURITIES and _TYPES[t][0]=="ETF" and actual=="FRESH":
+            nav=_observation(t,_TYPES[t][5]*100//103,o["effective_at"],cut,"NAV")
+            gap=nav_gap(o,nav,cut)
+            if gap is not None:
+                pairs=[]
+                for i,past in enumerate(_history(t,o,calendar)):
+                    historical_nav=_observation(t,past["value"]*100//(97+(i%7)),past["effective_at"],past["effective_at"],"NAV",rev="nav-h"+str(i))
+                    pairs.append((past,historical_nav))
+                gap.update(historical_nav_gap(o,nav,pairs,calendar,_TYPES[t][4],cut))
+        if t=="eur":
+            history={};valid=False  # EUR real research rejected: never present a shared fixture as a public reference.
+        extended.append({"asset_type":t,"label":_TYPES[t][-1],"rate_irr":rule["value_irr"] if valid else None,"as_of":rule["as_of"] if valid else None,"status":actual,"price_type":_basis(t,actual),"nav_gap":gap,"note":"روش نرخ‌گذاری یورو تأیید نشده است." if t=="eur" else "فقط نرخ نمونه؛ منبع واقعی تأیید نشده است.",**history})
+    return {"extended_items":extended,"status":"SAMPLE" if state in ("FRESH","CLOSED") else "UNAVAILABLE","label":"دامنه قیمت ۹۰روزه نمونه؛ هیچ داده زنده یا سیگنال خریدوفروش نیست.",
             "publication_enabled":False,"items":items}
 
 def evaluate(entries=None,state="FRESH"):

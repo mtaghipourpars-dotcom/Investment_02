@@ -14,3 +14,6 @@ Owner decision after browser slice: freeze all new features and Wave 2. Work onl
 
 ## Customer-first decision
 Owner accepted P0 customer value, data trust, confidentiality and comprehension ahead of percentile optimization. Maintain current 90 calendar day, minimum 30 and 80% expected market-session coverage policy as INTERNAL fixture-only pending validation; reject universal 75/90 and hysteresis, midrank research only. No forward-fill, no historic price category as cheap/expensive/trading advice. Small copy/acceptance evidence changes allowed; no feature expansion or real private data. See docs/task03-customer-first-acceptance.md.
+
+## Conditional Wave 2 sandbox branch (owner direction 2026-12-30)
+Owner explicitly authorized proceeding on the assumption the three prior activities succeed. This is a hypothetical development premise, NOT acceptance evidence, and authorizes only the isolated branch `sandbox/task03-wave2-conditional` and fictional data. Main acceptance freeze stays unchanged. Actual browser (including new Wave2 checks), human, independent source rights/monitoring, official calendar, legal and security gates remain open. No real data, trade, payment, deployment or commercial claim. No automatic merge.

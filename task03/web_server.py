@@ -29,8 +29,8 @@ class Handler(BaseHTTPRequestHandler):
         if not self._host():return self._json(403,{"error":"forbidden"})
         path=urlsplit(self.path).path
         if path=="/api/sample":
-            from facade import sample_entries
-            return self._json(200,{"entries":sample_entries(),"mode":"SYNTHETIC_FIXTURES_ONLY"})
+            from facade import sample_entries,expanded_entries
+            return self._json(200,{"entries":sample_entries(),"expanded_entries":expanded_entries(),"mode":"SYNTHETIC_FIXTURES_ONLY"})
         spec=STATIC.get(path)
         if not spec:return self._json(404,{"error":"not found"})
         p,ctype=spec
