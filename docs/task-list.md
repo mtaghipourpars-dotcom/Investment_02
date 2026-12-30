@@ -8,15 +8,15 @@ No calendar plan or time estimates. Coordinator maintains status and evidence, i
 | T01.4 | coordinator/architecture | T01.3 | module/data/flow/UX constraints | G02, simple and visual, no forced transaction/review | design complete |
 | T01.5 | gate specialist, coordinator | T01.3–4 | acceptance, staged capacity, legal draft | G03–G11 assigned criteria and blockers | design complete; external gates open |
 | T01.6 | independent assurance + coordinator | all T01 | verified active links, exact archive/commit, no schedule | G01–03 | final evidence readback |
-| T02.1 | data specialist | T01; scope | source register and actual samples for gold/coin/USD (two candidates each); bank manual | G04, source permission status | pending |
-| T02.2 | domain/logic specialist | T01; parallel T02.1 | holdings, manual values, aliases, rates, optional flows, profile/audit contracts | G05 typed model and fixtures | pending |
-| T02.3 | data specialist | T02.1 | source ingestion/cache/fallback/freshness/history prototype | G04 observed valid response evidence | pending |
-| T02.4 | logic specialist | T02.2 + data samples | deterministic valuation, comparator, temperature, concentration/liquidity and alerts | G05; synthetic excluded from real results | pending |
-| T02.5 | security specialist | T02.2 and T02.3 | scope isolation, privacy, version/audit controls | G09 before using real private data | pending |
-| T02.6 | customer experience specialist | T02.2–4 | minimal prototype of 3 routes, test script, research recruitment | G06 actual participants/no fabricated evidence | pending |
-| T02.7 | independent acceptance | T02.3–6 | integrated thin slice for manual bank, gold/coins, USD; reports | all M01–07 in slice; G04–06 + G09 relevant | pending |
-| T02.L | owner/qualified legal representative | draft, scope & example copy; parallel | written inquiry and determination; data rights | G07/G08 pending external; no actual request made | blocked external |
-| T02.8 | owner/coordinator + independent assurance | T02.7, T02.L | gate review & scope freeze | empirical evidence, written scope/rights or explicit compliant exclusion | pending |
+| T02.1 | data specialist | T01; scope | source register and actual samples for gold/coin/USD (two candidates each); bank manual | G04, source permission status | partial — candidates + authorized historical files; live source permission/independence and 7-day observation blocked |
+| T02.2 | domain/logic specialist | T01; parallel T02.1 | holdings, manual values, aliases, rates, optional flows, profile/audit contracts | G05 typed model and fixtures | implemented local reference; synthetic scope |
+| T02.3 | data specialist | T02.1 | source ingestion/cache/fallback/freshness/history prototype | G04 observed valid response evidence | local cache/fallback fixture tested; no actual live API |
+| T02.4 | logic specialist | T02.2 + data samples | deterministic valuation, comparator, temperature, concentration/liquidity and alerts | G05; synthetic excluded from real results | implemented; deterministic fixture tested; retrospective actual history separate; point-in-time and flow-aware returns open |
+| T02.5 | security specialist | T02.2 and T02.3 | scope isolation, privacy, version/audit controls | G09 before using real private data | local fixture store and negative tests; security gate OPEN |
+| T02.6 | customer experience specialist | T02.2–4 | minimal prototype of 3 routes, test script, research recruitment | G06 actual participants/no fabricated evidence | protocol and minimal loopback quick-entry ready; real 10 interviews and editable profile/alert usability OPEN |
+| T02.7 | independent acceptance | T02.3–6 | integrated thin slice for manual bank, gold/coins, USD; reports | all M01–07 in slice; G04–06 + G09 relevant | local 57 checks passed; 184-day retrospective; external/real-user gates OPEN |
+| T02.L | owner/qualified legal representative | draft, scope & example copy; parallel | written inquiry and determination; data rights | G07/G08 pending external; no actual request made | BLOCKED external; inquiry draft not sent, live source rights unavailable |
+| T02.8 | owner/coordinator + independent assurance | T02.7, T02.L | gate review & scope freeze | empirical evidence, written scope/rights or explicit compliant exclusion | BLOCKED — G04/G06/G07 live/G08/G09 and G05 residuals; Task03 not authorized |
 | T03.1 | domain/data specialists | T02.8 | expansion to all approved assets, source qualification per class | M01–07, no unsupported data | pending |
 | T03.2 | frontend specialist | T02.8/ T03.1 | three visual routes, RTL, progressive details, profile/history | customer comprehension re-test | pending |
 | T03.3 | security/platform | T03.1–2 | operational identity/DB, scoped logs, backups, alerts | G09 | pending |

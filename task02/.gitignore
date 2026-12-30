@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+demo-output/
+*.sqlite
+*.sqlite-*
+historical-report-rerun.json

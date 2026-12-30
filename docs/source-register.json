@@ -1,0 +1,157 @@
+{
+  "research_date": "2026-12-30",
+  "timezone": "Asia/Tehran",
+  "production_feed_enabled": false,
+  "providers": [
+    {
+      "id": "alanchand",
+      "name": "AlanChand",
+      "status": "HISTORICAL_RESEARCH_AUTHORIZED_LIVE_UNQUALIFIED",
+      "independent_upstream_verified": false,
+      "history_license": "CC-BY-4.0",
+      "license_url": "https://alanchand.com/en/privacy",
+      "license_scope": "daily historical prices only (CSV/charts/quoted figures); attribution and link; live requires licensed API, no automated webpage scraping",
+      "methodology_url": "https://alanchand.com/en/methodology",
+      "historical_acquisition": "Official Full daily history (CSV) download controls clicked in cloud browser; files inspected and hashed",
+      "historical_series": [
+        {
+          "instrument": "GOLD_18K_GRAM",
+          "source_page": "https://alanchand.com/en/gold-price/archive/18ayar",
+          "csv_url": "https://alanchand.com/en/gold-price/archive/18ayar/csv",
+          "filename": "history-gold.csv",
+          "sha256": "f20d837c52fd9f03e7c35f5edf737ca008d24f85acd8437f725e727d0e2a7054",
+          "raw_rows": 5375,
+          "first_date": "2008-01-23",
+          "last_date": "2026-12-29",
+          "calculated_rows": 484,
+          "audit_window": {
+            "start": "2026-03-01",
+            "end": "2026-12-29",
+            "rows": 301,
+            "calculated_rows": 27
+          },
+          "currency": "IRR",
+          "unit": "per_gram_18K"
+        },
+        {
+          "instrument": "COIN_IMAMI",
+          "source_page": "https://alanchand.com/en/gold-price/archive/sekkeh",
+          "csv_url": "https://alanchand.com/en/gold-price/archive/sekkeh/csv",
+          "filename": "history-coin.csv",
+          "sha256": "affbb7086585c5f2d201c67c28ad806d88c3e275e307f1cc1a6648e7d9c3c0ba",
+          "raw_rows": 5663,
+          "first_date": "2008-01-23",
+          "last_date": "2026-12-29",
+          "calculated_rows": 59,
+          "audit_window": {
+            "start": "2026-03-01",
+            "end": "2026-12-29",
+            "rows": 301,
+            "calculated_rows": 31
+          },
+          "currency": "IRR",
+          "unit": "per_full_imami_coin"
+        },
+        {
+          "instrument": "USD_FREE_MARKET",
+          "source_page": "https://alanchand.com/en/currencies-price/archive/usd",
+          "csv_url": "https://alanchand.com/en/currencies-price/archive/usd/csv",
+          "filename": "history-usd.csv",
+          "sha256": "bda827b71519a9b869d173a8412e6104ef9b637804196c0f9a09232ccb1d2dd0",
+          "raw_rows": 5887,
+          "first_date": "2008-01-23",
+          "last_date": "2026-12-29",
+          "calculated_rows": null,
+          "audit_window": {
+            "start": "2026-03-01",
+            "end": "2026-12-29",
+            "rows": 304,
+            "calculated_rows": null
+          },
+          "currency": "IRR",
+          "unit": "per_USD"
+        }
+      ],
+      "live_commercial_permission": "NOT_ESTABLISHED",
+      "data_attribution": "AlanChand (https://alanchand.com/), daily historical price archive, retrieved 2026-12-30, CC BY 4.0, processed/filtered by Investment_02"
+    },
+    {
+      "id": "tgju",
+      "name": "TGJU",
+      "status": "CANDIDATE_PUBLIC_INDEX_ONLY",
+      "independent_upstream_verified": false,
+      "commercial_permission": "UNKNOWN",
+      "markets": {
+        "GOLD_18K_GRAM": "https://www.tgju.org/profile/geram18/history",
+        "COIN_IMAMI": "https://www.tgju.org/profile/sekee",
+        "USD_FREE_MARKET": "https://english.tgju.org/profile/price_dollar_rl/history"
+      },
+      "units": "IRR/g and IRR/USD; coin exact terms pending"
+    },
+    {
+      "id": "bonbast",
+      "name": "Bonbast",
+      "status": "CANDIDATE_PUBLIC_INDEX_ONLY",
+      "independent_upstream_verified": false,
+      "commercial_permission": "NOT_ESTABLISHED_RESTRICTIVE_TERMS",
+      "markets": {
+        "USD_FREE_MARKET": "https://www.bonbast.com/archive"
+      },
+      "units": "toman/USD bid/ask",
+      "terms": "https://www.bonbast.com/disclaimer"
+    },
+    {
+      "id": "navasan",
+      "name": "Navasan",
+      "status": "CANDIDATE_DOCUMENTED_API_NOT_TESTED",
+      "independent_upstream_verified": false,
+      "commercial_permission": "UNKNOWN",
+      "api_key": "NOT_AVAILABLE",
+      "docs": "https://www.navasan.tech/webserviceguide/",
+      "api": "https://www.navasan.tech/en/api",
+      "markets": {
+        "GOLD_18K_GRAM": "18ayar",
+        "COIN_IMAMI": "sekkeh",
+        "USD_FREE_MARKET": "usd_buy/usd_sell"
+      }
+    },
+    {
+      "id": "user_manual",
+      "name": "Owner declaration",
+      "status": "MANUAL_BANK_BALANCE",
+      "markets": {
+        "BANK_DEPOSIT": "owner-entered dated balance"
+      },
+      "requires_market_feed": false
+    }
+  ],
+  "market_candidates": {
+    "GOLD_18K_GRAM": [
+      "alanchand",
+      "tgju",
+      "navasan"
+    ],
+    "COIN_IMAMI": [
+      "alanchand",
+      "tgju",
+      "navasan"
+    ],
+    "USD_FREE_MARKET": [
+      "alanchand",
+      "tgju",
+      "bonbast",
+      "navasan"
+    ],
+    "BANK_DEPOSIT": [
+      "user_manual"
+    ]
+  },
+  "qualification": {
+    "G04": "BLOCKED: live commercial terms, independently qualified observations, actual seven-day eligible polling and fallback tests incomplete",
+    "G05": "historical one-provider dataset obtained; separate backtest evidence required",
+    "G07": "historical AlanChand license only; live permissions blocked",
+    "actual_7day_reliability": null,
+    "qualified_live_sources": 0
+  },
+  "research_samples_status": "PUBLIC_INDEX_RESEARCH_ONLY; not production data, not synchronized, not functional fixture input"
+}
