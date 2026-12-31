@@ -119,3 +119,7 @@ Exact-runtime CI run [53004352647](https://github.com/mtaghipourpars-dotcom/Inve
 
 ## Five-pillar architecture — owner directive
 [SP01–SP05 architecture constitution and WHAT/HOW/PROOF](five-pillar-architecture.md) is now the governing product purpose; preserve all existing evidence and gates. SP-A reuse/gap review, SP-B profile-policy contract, SP-C synthetic integration, SP-D independent acceptance, SP-E progressive UI projection are design tasks pending actual implementation and evidence; no schedule. SP05 target profile mapping is separate from SP04 descriptive assessment and no live allocation authorization is implied.
+
+
+## SA-CR-01 — independent six-role customer review (2027-01-01)
+[Customer-first amendment and CA00–CA07](customer-architecture-review/architecture-amendment.md); [case matrix](customer-architecture-review/scenario-matrix.csv). 414/414 selected regressions, 62 strict empirical synthetic scenarios (38 PASS/24 GAP), 10206 finite model combinations, 25 unexecuted customer/operational scenarios. Proposed corrective tasks pending CA00 decision; no gate waiver, runtime or main change. G04–G11 remain evidence-driven; zero human acceptance new in this cycle.

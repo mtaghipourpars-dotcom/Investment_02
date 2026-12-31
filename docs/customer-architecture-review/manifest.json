@@ -1,0 +1,587 @@
+{
+  "baseline": "5578dee2f906370960aef5a36047296ef196cba7",
+  "verified": 116,
+  "entries": [
+    {
+      "path": "task02/demo.py",
+      "ok": true,
+      "actual": "ab7155cef58390148afc1e0d05cabb92c7af61d6"
+    },
+    {
+      "path": "task02/historical_analysis.py",
+      "ok": true,
+      "actual": "2f94dee8cbc58c50f59655f7dfa7859c942ee974"
+    },
+    {
+      "path": "task02/closure-polls.json",
+      "ok": true,
+      "actual": "a926c60e1ea50095edf2b19c9b3a5bd6c2baf22c"
+    },
+    {
+      "path": "task02/closure-customers.json",
+      "ok": true,
+      "actual": "d0611a88561771f2a54c5f901ac82511d86b9e08"
+    },
+    {
+      "path": "task02/core.py",
+      "ok": true,
+      "actual": "ec4be471481babc968374a7d116987a63e2dd395"
+    },
+    {
+      "path": "task02/historical-data/history-usd.csv",
+      "ok": true,
+      "actual": "d3121da24ec0676b23e7459afd160f247448987d"
+    },
+    {
+      "path": "task02/historical-data/history-gold.csv",
+      "ok": true,
+      "actual": "ff6cdf0b3db4b078139f41057b212324be577fd3"
+    },
+    {
+      "path": "task02/historical-data/history-coin.csv",
+      "ok": true,
+      "actual": "33ce942bae423110b6c342a92f54a1f5dfe1b3aa"
+    },
+    {
+      "path": "task02/store.py",
+      "ok": true,
+      "actual": "311c728e8b864099b491e4256554f7765e2d060b"
+    },
+    {
+      "path": "task02/test_core.py",
+      "ok": true,
+      "actual": "05a7ea6288d9be02ac9fd5ea4b54b2db94964d20"
+    },
+    {
+      "path": "task02/test_market_cache.py",
+      "ok": true,
+      "actual": "417829b65a6fa75da5de9f83196fdc0db481aa3f"
+    },
+    {
+      "path": "task02/test_store.py",
+      "ok": true,
+      "actual": "eac1b4c327c7eef23373f01c0db8a720d2818948"
+    },
+    {
+      "path": "task02/test_prototype.py",
+      "ok": true,
+      "actual": "2e6edba883f99313bd00655b8e0e0d878e0117a1"
+    },
+    {
+      "path": "task02/market_cache.py",
+      "ok": true,
+      "actual": "d7be2d51cf58056affd77d237e3996381402a1b7"
+    },
+    {
+      "path": "task02/prototype_server.py",
+      "ok": true,
+      "actual": "c5339774c702361b761ecbb6090911e07ad9f1b9"
+    },
+    {
+      "path": "task02/test_integration.py",
+      "ok": true,
+      "actual": "211fe3bf2f74a8b16caf65624573ec9676a9ebd8"
+    },
+    {
+      "path": "task03/acceptance/customer_history_coverage.py",
+      "ok": true,
+      "actual": "4fd6a83ef15ff3fc867176228f8637ab1e141377"
+    },
+    {
+      "path": "task03/backend/__init__.py",
+      "ok": true,
+      "actual": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "task02/test_workbench.py",
+      "ok": true,
+      "actual": "8d3c12aa12da77dc651c910a71abde07983b5cb3"
+    },
+    {
+      "path": "task03/acceptance/research_gate.py",
+      "ok": true,
+      "actual": "042dda6d97e778aee789cbee106b071da204b52e"
+    },
+    {
+      "path": "task03/acceptance/repository_fund_audit.py",
+      "ok": true,
+      "actual": "3dcc269ff2d53c8a310af0a632a62cf9e88395e3"
+    },
+    {
+      "path": "task03/acceptance/disagreement_forensics.py",
+      "ok": true,
+      "actual": "4a04c6416e2b92dba3ba3e55f2898162a7312dc7"
+    },
+    {
+      "path": "task02/workbench.py",
+      "ok": true,
+      "actual": "00d1b05330e1c0794679692cdb11ac00f655935b"
+    },
+    {
+      "path": "task03/acceptance/run_browser_gate.py",
+      "ok": true,
+      "actual": "ffe15889494348a7461e48a43bafebbf96bfc2f9"
+    },
+    {
+      "path": "task03/backend/ledger_load.py",
+      "ok": true,
+      "actual": "ae55a4b3f1795d22ec5c4e3110e5b5e1b3e08abc"
+    },
+    {
+      "path": "task03/backend/ledger_valuation.py",
+      "ok": true,
+      "actual": "3a9f97ec74254488f577f3bbcf25b67b27e4f023"
+    },
+    {
+      "path": "task03/backend/api.py",
+      "ok": true,
+      "actual": "750ccfc1e1963c3ca16119d57dbae468cde8720e"
+    },
+    {
+      "path": "task03/backend/instrument_master.py",
+      "ok": true,
+      "actual": "8b6dcb63f1bf9a95167b80008964b408638ee697"
+    },
+    {
+      "path": "task03/backend/investment_ledger.py",
+      "ok": true,
+      "actual": "dfe273ac8eaadbf5d2cb782c66cc821eee311ef6"
+    },
+    {
+      "path": "task03/backend/ledger_store.py",
+      "ok": true,
+      "actual": "d5e1fd005c040579e7e518f225a7cc1911235005"
+    },
+    {
+      "path": "task03/backend/engine.mjs",
+      "ok": true,
+      "actual": "91ff80ec7a41ac3a514f5ce3da7af787c36422a7"
+    },
+    {
+      "path": "task03/backend/load_test.py",
+      "ok": true,
+      "actual": "ac8bb032da45f6554980d993c67128dda4e745ff"
+    },
+    {
+      "path": "task03/backend/store.py",
+      "ok": true,
+      "actual": "7ad9bc432cf48dd947157683a97859160f6b6d4a"
+    },
+    {
+      "path": "task03/backend/test_backend.py",
+      "ok": true,
+      "actual": "3363d6033278210feece3a2aa77b20cc2750838c"
+    },
+    {
+      "path": "task03/backend/test_ledger.py",
+      "ok": true,
+      "actual": "2da84ffc1b1ae1541a16c2b2cffaefcb893cb6e3"
+    },
+    {
+      "path": "task03/backend/test_ledger_browser.py",
+      "ok": true,
+      "actual": "3b56651b64d51f1a6b9681f20fa5acfbd7ad1fd7"
+    },
+    {
+      "path": "task03/backend/requirements.txt",
+      "ok": true,
+      "actual": "5ccceb87a0460cae73f9b7bb89e4ad3c7a074a14"
+    },
+    {
+      "path": "task03/backend/test_browser.py",
+      "ok": true,
+      "actual": "8c08682f6ad90ad437ddf38b4d78548acaf1d637"
+    },
+    {
+      "path": "task03/backend/source_transport.py",
+      "ok": true,
+      "actual": "aa313f6f57f71a886c0109f47d105e960a6d16de"
+    },
+    {
+      "path": "task03/backend/research_solver.py",
+      "ok": true,
+      "actual": "9457dc1155aadb95d7e6fa3f8ade82c67cac6ecb"
+    },
+    {
+      "path": "task03/contracts/__init__.py",
+      "ok": true,
+      "actual": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "task03/contracts/contract-manifest.json",
+      "ok": true,
+      "actual": "d2617a34382a285884c5b5e779b51d7b1a283093"
+    },
+    {
+      "path": "task03/contracts/adapter.py",
+      "ok": true,
+      "actual": "55cbdd2132c1de13556c17981e58b6bd6180f4b7"
+    },
+    {
+      "path": "task03/backend/test_source_transport.py",
+      "ok": true,
+      "actual": "c37bb9ac1a6702b62d0f983a52045a5a3ab58e04"
+    },
+    {
+      "path": "task03/contracts/canonical.py",
+      "ok": true,
+      "actual": "f95b5a9500c6c72127d99b19528e8ad8b205c260"
+    },
+    {
+      "path": "task03/backend/test_research_solver.py",
+      "ok": true,
+      "actual": "51acd4cea05989a0b28926a2d9361ee3e7702737"
+    },
+    {
+      "path": "task03/chaos.py",
+      "ok": true,
+      "actual": "c47c3862d0b86889bd07907e547887bfeda02eaa"
+    },
+    {
+      "path": "task03/contracts/canonical-v1.schema.json",
+      "ok": true,
+      "actual": "170c25b144f0e8128cc4e4dea9430c25e1086eed"
+    },
+    {
+      "path": "task03/market_calendar.py",
+      "ok": true,
+      "actual": "111cd837e50f241eb18ff62e10963c1cff9e36c8"
+    },
+    {
+      "path": "task03/facade.py",
+      "ok": true,
+      "actual": "39c2cd2ea8f8d7456d33e3161f448cb640fa73e5"
+    },
+    {
+      "path": "task03/contracts/nerkhara_replay.py",
+      "ok": true,
+      "actual": "883c46c8c7b574f694f4ee740f2480ccdd507a1a"
+    },
+    {
+      "path": "task03/market-calendar-fixture.json",
+      "ok": true,
+      "actual": "1f0d193c6076fb8cef3bb185d80773c98a8ba5a1"
+    },
+    {
+      "path": "task03/contracts/tsetmc_replay.py",
+      "ok": true,
+      "actual": "1e0a7f77cade61be07fa21be2a3e29b9f4ff72e4"
+    },
+    {
+      "path": "task03/contracts/schema.py",
+      "ok": true,
+      "actual": "2eaf7bb87141914edc5c15904696302232c4f28c"
+    },
+    {
+      "path": "task03/contracts/presentation.mjs",
+      "ok": true,
+      "actual": "1acfcf6ba22d249277b5a7ca2c64ed7a4bc2906a"
+    },
+    {
+      "path": "task03/four_questions.py",
+      "ok": true,
+      "actual": "c8c66dd2a4ac07fd80beceb2c39a7e042272db07"
+    },
+    {
+      "path": "task03/qa/__init__.py",
+      "ok": true,
+      "actual": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "task03/qa/build_fixtures.py",
+      "ok": true,
+      "actual": "87bd56ecdbc1f58c1f79db1715a43622df4a8ab6"
+    },
+    {
+      "path": "task03/qa/vault-port.mjs",
+      "ok": true,
+      "actual": "820b31f183c327e46c23565395edb6ce2160e3fc"
+    },
+    {
+      "path": "task03/qa/qa-manifest.json",
+      "ok": true,
+      "actual": "7a1bf729f245bb2de974455cdca301523501ad31"
+    },
+    {
+      "path": "task03/qa/precision.py",
+      "ok": true,
+      "actual": "913bde089709aa92bb34f9155235e40508ea4c36"
+    },
+    {
+      "path": "task03/qa/six-state-fixtures.json",
+      "ok": true,
+      "actual": "e35d6960f1ef710ffb84fd5fbf3606756a4e8026"
+    },
+    {
+      "path": "task03/qa/policy.py",
+      "ok": true,
+      "actual": "78fbb63b5e83083138574388b5d4286be2360f28"
+    },
+    {
+      "path": "task03/qa/migration.py",
+      "ok": true,
+      "actual": "681e7b523781981670292e8739df102b2ea12e8f"
+    },
+    {
+      "path": "task03/test_browser_vault_model.mjs",
+      "ok": true,
+      "actual": "7ef011b79f3e9e880ae559d0c1edb553dd6a7232"
+    },
+    {
+      "path": "task03/test_chaos.py",
+      "ok": true,
+      "actual": "a53c12ff14473b176951e67b9716d4ba19882a5e"
+    },
+    {
+      "path": "task03/test_contract.py",
+      "ok": true,
+      "actual": "162b0e3fa76a9524fcc85661c4d6d749223bc5d7"
+    },
+    {
+      "path": "task03/requirements-test.txt",
+      "ok": true,
+      "actual": "3ee1ea1a4270a73d0a83859fefca415177450121"
+    },
+    {
+      "path": "task03/test_assessment_integration.mjs",
+      "ok": true,
+      "actual": "b2261f80d4ddae3302598c947b0f6255fdbbe758"
+    },
+    {
+      "path": "task03/test_assessment.mjs",
+      "ok": true,
+      "actual": "e59fdd413178058911ab5cdea8ebfcf995d30a88"
+    },
+    {
+      "path": "task03/test_browser_vault.py",
+      "ok": true,
+      "actual": "8cc92628586f2e42e14c60016a01e3157f83244b"
+    },
+    {
+      "path": "task03/test_customer_ui.py",
+      "ok": true,
+      "actual": "755ffe26a61d8b4232fc18a64bae92d80a852997"
+    },
+    {
+      "path": "task03/test_market_overview.py",
+      "ok": true,
+      "actual": "c36e48d81128ae8aaec259496dd908b4a208fdc2"
+    },
+    {
+      "path": "task03/test_presentation.mjs",
+      "ok": true,
+      "actual": "222d9c9a3f2f8e5c2dd3bc6ba4f73ef9cb5dd34c"
+    },
+    {
+      "path": "task03/test_fit_model.mjs",
+      "ok": true,
+      "actual": "3e4dcd6cde14b9812107fef4e83221558a540b2e"
+    },
+    {
+      "path": "task03/test_dossier_browser.py",
+      "ok": true,
+      "actual": "8b3ed8ea35dc734406ec9304acec875e98b9d536"
+    },
+    {
+      "path": "task03/test_dossier_fixture.py",
+      "ok": true,
+      "actual": "f5adc68febc231104dd78121a2b5bd0e7af759f6"
+    },
+    {
+      "path": "task03/test_experience.py",
+      "ok": true,
+      "actual": "26f911f1c7507d53a90b656866b8ab2b3542552a"
+    },
+    {
+      "path": "task03/test_dossier.mjs",
+      "ok": true,
+      "actual": "cee0114f7a77688610d351891b302756a2b54f66"
+    },
+    {
+      "path": "task03/test_four_questions.py",
+      "ok": true,
+      "actual": "e0caf7760a5751bb8e3d717fa81eb7dcfafcd98e"
+    },
+    {
+      "path": "task03/test_qa_presentation.mjs",
+      "ok": true,
+      "actual": "a51106fe5d645241f2db3daa8660397e4f3a5117"
+    },
+    {
+      "path": "task03/test_qa.py",
+      "ok": true,
+      "actual": "cbf27a1033d9d75d670540df4bbefd1f4db019e1"
+    },
+    {
+      "path": "task03/test_wave1.py",
+      "ok": true,
+      "actual": "bdacd445e50a268a971680cc64b5b53e00d21a70"
+    },
+    {
+      "path": "task03/test_visual_projection.mjs",
+      "ok": true,
+      "actual": "4ebe6679bbb610d10263fd74a9c410b43b6715fa"
+    },
+    {
+      "path": "task03/test_tsetmc_replay.py",
+      "ok": true,
+      "actual": "80f3c29c64904058ebdc0c06c27efbf6ee8999ab"
+    },
+    {
+      "path": "task03/test_repository_fund_audit.py",
+      "ok": true,
+      "actual": "57ef630d5f14e975c7563b90d535daf26f6db29b"
+    },
+    {
+      "path": "task03/test_release_boundary.py",
+      "ok": true,
+      "actual": "5c0ccec24dcc414c118d39801c37d7b0cde68d95"
+    },
+    {
+      "path": "task03/test_vault_crypto.mjs",
+      "ok": true,
+      "actual": "d21988c58c0c59ef19887235b18f26008bd895f8"
+    },
+    {
+      "path": "task03/vault/browser-test.mjs",
+      "ok": true,
+      "actual": "a126aad741bd970e2ee8cb46c386ec487d830589"
+    },
+    {
+      "path": "task03/vault/browser-test.html",
+      "ok": true,
+      "actual": "68abc92d9a2d0dfa97c027f30da361396e17f23b"
+    },
+    {
+      "path": "task03/test_wave2_browser.py",
+      "ok": true,
+      "actual": "fb033d671d193113adbc5978a13e498ab46c6143"
+    },
+    {
+      "path": "task03/vault/browser-vault.mjs",
+      "ok": true,
+      "actual": "56a9e7789f2af70550f0ce39ffa7dbf1cc583075"
+    },
+    {
+      "path": "task03/test_wave2.py",
+      "ok": true,
+      "actual": "b0bdccb0679851d12cd46470770219ac6df824d5"
+    },
+    {
+      "path": "task03/vault/crypto.mjs",
+      "ok": true,
+      "actual": "e8db0b2358cab1db66b859ee7328ce63856e2580"
+    },
+    {
+      "path": "task03/test_web_server.py",
+      "ok": true,
+      "actual": "260b9eabb1c0d55ceb10be211274f123e4cf20eb"
+    },
+    {
+      "path": "task03/test_wave2_http.py",
+      "ok": true,
+      "actual": "525a02e02c6a0332727e62ee11adde5cd75e5a87"
+    },
+    {
+      "path": "task03/vault/dossier.mjs",
+      "ok": true,
+      "actual": "97998762605aa17d93b1a7f491fe3f8b7e78c8f3"
+    },
+    {
+      "path": "task03/wave2_market.py",
+      "ok": true,
+      "actual": "889a956ee1aa9e066b2393b1703600af42a5e989"
+    },
+    {
+      "path": "task03/web/app.mjs",
+      "ok": true,
+      "actual": "9363befd15e42b1f596dab1d8f6757a12856dfee"
+    },
+    {
+      "path": "task03/web/dossier-ui.mjs",
+      "ok": true,
+      "actual": "d3bc5803e2b32b0bf43b7199a3deea293573235e"
+    },
+    {
+      "path": "task03/vault/dossier-fixtures.mjs",
+      "ok": true,
+      "actual": "7c6e3d4ea9418879231db76c7752f55210b343f3"
+    },
+    {
+      "path": "task03/web/assessment-model.mjs",
+      "ok": true,
+      "actual": "a70073662fb49635319d41562a06b1e221c59d70"
+    },
+    {
+      "path": "task03/web/backend-ui.mjs",
+      "ok": true,
+      "actual": "3e5211698814987f3d0160612b372e44cddebb6c"
+    },
+    {
+      "path": "task03/wave1.py",
+      "ok": true,
+      "actual": "517743ab114027b993dc37bf088a33a20801c1cb"
+    },
+    {
+      "path": "task03/web/fonts/LICENSE-NOTO.txt",
+      "ok": true,
+      "actual": "e9dbd010263dc0310e027d02e898786966995c5b"
+    },
+    {
+      "path": "task03/web/experience.mjs",
+      "ok": true,
+      "actual": "deea0c3c7ffd069753ec064bb2583c5e280ad6c1"
+    },
+    {
+      "path": "task03/web/styles.css",
+      "ok": true,
+      "actual": "4765b2c61925d0e1ecec7f42ec108aaffa971e45"
+    },
+    {
+      "path": "task03/web/ledger-ui.mjs",
+      "ok": true,
+      "actual": "88214468a0eb6736fb88623b7671d35408268f28"
+    },
+    {
+      "path": "task03/web/experience.css",
+      "ok": true,
+      "actual": "baa40f0b2ca959ea8c86b8c1387bbbf8bc606be4"
+    },
+    {
+      "path": "task03/web/fit-model.mjs",
+      "ok": true,
+      "actual": "dca733e6dc5750a7422de36e4a2f6648fbd8f3a9"
+    },
+    {
+      "path": "task03/web/fit-ui.mjs",
+      "ok": true,
+      "actual": "009dd1af36c6df8205fdb19a2c9abbe35fe0eb42"
+    },
+    {
+      "path": "task03/web/index.html",
+      "ok": true,
+      "actual": "665b018dd84176fda59bea70b37713baca475448"
+    },
+    {
+      "path": "task03/web/usability-oracle.json",
+      "ok": true,
+      "actual": "1cdd161aa82efb1fc382a6c9349e5a3122f0905b"
+    },
+    {
+      "path": "task03/web_server.py",
+      "ok": true,
+      "actual": "a8a00023f6b9c1fb957d3fd4ab1ab9dad920b126"
+    },
+    {
+      "path": "task03/web/theme.mjs",
+      "ok": true,
+      "actual": "4cc316f1a95e56d8e4773b03ffd688e3df441ccd"
+    },
+    {
+      "path": "task02/research-evidence/initial-capture.json",
+      "ok": true,
+      "actual": "672744a4ef601425a0a86b5c739a230ab4534983"
+    }
+  ],
+  "scope": "Subset of source and fixtures; not full repository clone"
+}

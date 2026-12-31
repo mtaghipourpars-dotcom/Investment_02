@@ -1,0 +1,72 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_M01_private_manual_is_not_shared (__main__.StrictMarket.test_M01_private_manual_is_not_shared) ... ok
+test_M02_no_public_value_on_anomaly (__main__.StrictMarket.test_M02_no_public_value_on_anomaly) ... ok
+test_M03_shared_quote_return_cannot_poison_cache (__main__.StrictMarket.test_M03_shared_quote_return_cannot_poison_cache) ... ok
+test_M04_closed_fund_missing_not_fake_close (__main__.StrictMarket.test_M04_closed_fund_missing_not_fake_close) ... ok
+test_M05_digital_not_closed_on_equity_holiday (__main__.StrictMarket.test_M05_digital_not_closed_on_equity_holiday) ... ok
+test_M06_euro_no_fresh_badge_without_value (__main__.StrictMarket.test_M06_euro_no_fresh_badge_without_value) ... FAIL
+test_M07_mixed_private_manual_and_other_automatic_quotes (__main__.StrictMarket.test_M07_mixed_private_manual_and_other_automatic_quotes) ... FAIL
+test_M08_old_quote_separated_from_current_estimate_when_bound_passed (__main__.StrictMarket.test_M08_old_quote_separated_from_current_estimate_when_bound_passed) ... FAIL
+test_M09_unproven_calendar_returns_unknown (__main__.StrictMarket.test_M09_unproven_calendar_returns_unknown) ... ok
+test_M10_almost_tenfold_error_requires_quarantine_not_pass (__main__.StrictMarket.test_M10_almost_tenfold_error_requires_quarantine_not_pass) ... FAIL
+test_M11_disallowed_live_customer_admission (__main__.StrictMarket.test_M11_disallowed_live_customer_admission) ... ok
+test_M12_public_provenance_complete_for_live_candidate (__main__.StrictMarket.test_M12_public_provenance_complete_for_live_candidate) ... FAIL
+test_M13_fixture_cut_is_not_today (__main__.StrictMarket.test_M13_fixture_cut_is_not_today) ... FAIL
+
+======================================================================
+FAIL: test_M06_euro_no_fresh_badge_without_value (__main__.StrictMarket.test_M06_euro_no_fresh_badge_without_value)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/64b0444d6db1/six-audit-pinned/task03/adversarial_market.py", line 39, in test_M06_euro_no_fresh_badge_without_value
+    self.assertIsNone(a["rate_irr"]);self.assertNotEqual(a["status"],"FRESH")
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FRESH' == 'FRESH'
+
+======================================================================
+FAIL: test_M07_mixed_private_manual_and_other_automatic_quotes (__main__.StrictMarket.test_M07_mixed_private_manual_and_other_automatic_quotes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/64b0444d6db1/six-audit-pinned/task03/adversarial_market.py", line 47, in test_M07_mixed_private_manual_and_other_automatic_quotes
+    self.assertEqual(p["stock-b"]["status"],"FRESH")
+AssertionError: 'MISSING' != 'FRESH'
+- MISSING
++ FRESH
+
+
+======================================================================
+FAIL: test_M08_old_quote_separated_from_current_estimate_when_bound_passed (__main__.StrictMarket.test_M08_old_quote_separated_from_current_estimate_when_bound_passed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/64b0444d6db1/six-audit-pinned/task03/adversarial_market.py", line 54, in test_M08_old_quote_separated_from_current_estimate_when_bound_passed
+    self.assertIsNone(result["value_irr"],"separate expired rate from current valuation; do not silently substitute")
+AssertionError: 27500 is not None : separate expired rate from current valuation; do not silently substitute
+
+======================================================================
+FAIL: test_M10_almost_tenfold_error_requires_quarantine_not_pass (__main__.StrictMarket.test_M10_almost_tenfold_error_requires_quarantine_not_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/64b0444d6db1/six-audit-pinned/task03/adversarial_market.py", line 64, in test_M10_almost_tenfold_error_requires_quarantine_not_pass
+    self.assertNotEqual(r["state"],"FRESH_FIXTURE")
+AssertionError: 'FRESH_FIXTURE' == 'FRESH_FIXTURE'
+
+======================================================================
+FAIL: test_M12_public_provenance_complete_for_live_candidate (__main__.StrictMarket.test_M12_public_provenance_complete_for_live_candidate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/64b0444d6db1/six-audit-pinned/task03/adversarial_market.py", line 71, in test_M12_public_provenance_complete_for_live_candidate
+    self.assertTrue({"source_id","rights_reference","receipt_sha256","effective_at","received_at","known_at"}.issubset(x.keys()))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_M13_fixture_cut_is_not_today (__main__.StrictMarket.test_M13_fixture_cut_is_not_today)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/64b0444d6db1/six-audit-pinned/task03/adversarial_market.py", line 78, in test_M13_fixture_cut_is_not_today
+    self.assertLess((datetime(2027,1,1,tzinfo=timezone.utc)-at).total_seconds(),259200)
+AssertionError: 31163700.0 not less than 259200
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.142s
+
+FAILED (failures=6)

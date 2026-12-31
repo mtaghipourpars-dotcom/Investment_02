@@ -1,0 +1,29 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_authoritative_fit_and_assessment (backend.test_ledger.API.test_authoritative_fit_and_assessment) ... ok
+test_catalog_market_and_rules (backend.test_ledger.API.test_catalog_market_and_rules) ... ok
+test_consent_invalid_and_race (backend.test_ledger.API.test_consent_invalid_and_race) ... ok
+test_persistence_audit_tamper_and_erase (backend.test_ledger.API.test_persistence_audit_tamper_and_erase) ... ok
+test_roundtrip_replay_and_snapshot (backend.test_ledger.API.test_roundtrip_replay_and_snapshot) ... ok
+test_bad_input_precision (backend.test_ledger.Domain.test_bad_input_precision) ... ok
+test_cash_reconciliation_and_flows (backend.test_ledger.Domain.test_cash_reconciliation_and_flows) ... ok
+test_distinct_quote_ids (backend.test_ledger.Domain.test_distinct_quote_ids) ... ok
+test_external_income_expense (backend.test_ledger.Domain.test_external_income_expense) ... ok
+test_fifo_partial_sale (backend.test_ledger.Domain.test_fifo_partial_sale) ... ok
+test_fund_basis (backend.test_ledger.Domain.test_fund_basis) ... ok
+test_instruments (backend.test_ledger.Domain.test_instruments) ... ok
+test_manual_private_and_missing_estimate (backend.test_ledger.Domain.test_manual_private_and_missing_estimate) ... ok
+test_multiple_lots_exact (backend.test_ledger.Domain.test_multiple_lots_exact) ... ok
+test_oversell_and_insufficient_cash (backend.test_ledger.Domain.test_oversell_and_insufficient_cash) ... ok
+test_period_flow_and_benchmark (backend.test_ledger.Domain.test_period_flow_and_benchmark) ... ok
+test_six_states_all_instruments (backend.test_ledger.Domain.test_six_states_all_instruments) ... ok
+test_split_pending_and_preserved_cost (backend.test_ledger.Domain.test_split_pending_and_preserved_cost) ... ok
+test_transfer_preserves_cost (backend.test_ledger.Domain.test_transfer_preserves_cost) ... ok
+test_unknown_cost_or_fee (backend.test_ledger.Domain.test_unknown_cost_or_fee) ... ok
+test_unknown_sale_no_fake_cost (backend.test_ledger.Domain.test_unknown_sale_no_fake_cost) ... ok
+test_void_only_append (backend.test_ledger.Domain.test_void_only_append) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 4.573s
+
+OK

@@ -1,0 +1,106 @@
+fixture CUT 2026-01-05T07:30:00Z PRIOR 2025-12-01T07:30:00Z
+[
+  [
+    "A23-01",
+    "FAIL",
+    "Two distinct properties with independent cost/estimate",
+    "opening only once per position"
+  ],
+  [
+    "A23-02",
+    "FAIL",
+    "Two independent term deposits/contract identities",
+    "opening only once per position"
+  ],
+  [
+    "A23-03",
+    "PASS",
+    "Personal rate changes isolated from fixture price",
+    "True"
+  ],
+  [
+    "A23-04",
+    "PASS",
+    "Fully sold position retains realized P&L",
+    "True"
+  ],
+  [
+    "A23-05",
+    "FAIL",
+    "Rights subscription requires verified entitlement",
+    "False"
+  ],
+  [
+    "A23-06",
+    "FAIL",
+    "USDT blocked from brokerage-compatible model till explicit custody support",
+    "False"
+  ],
+  [
+    "A23-07",
+    "FAIL",
+    "Equity blocked from crypto wallet by default",
+    "False"
+  ],
+  [
+    "A23-08",
+    "PASS",
+    "Expense on absent position rejected",
+    "True"
+  ],
+  [
+    "A23-09",
+    "PASS",
+    "Quantity change invalidates full property estimate",
+    "True"
+  ],
+  [
+    "A23-10",
+    "PASS",
+    "One unknown valuation clearly excludes from total/gain",
+    "True"
+  ],
+  [
+    "A23-11",
+    "PASS",
+    "External flows block TWR without intermediate marks",
+    "True"
+  ],
+  [
+    "A23-12",
+    "PASS",
+    "Acquisition and current valuation as-of distinct",
+    "True"
+  ],
+  [
+    "A23-13",
+    "PASS",
+    "Income and expenses contribute to economic P&L",
+    "True"
+  ],
+  [
+    "A23-14",
+    "PASS",
+    "Invalid precision rejected",
+    "True"
+  ],
+  [
+    "A23-15",
+    "PASS",
+    "Future date rejected (fixture only)",
+    "True"
+  ],
+  [
+    "A23-16",
+    "PASS",
+    "Internal cash settlement not double-counted as external flow",
+    "True"
+  ],
+  [
+    "A23-17",
+    "PASS",
+    "Purchase after prior mark cannot appear historically",
+    "True"
+  ]
+]
+PASSED 12 FAILED 5 TOTAL 17

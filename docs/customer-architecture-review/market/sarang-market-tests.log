@@ -1,0 +1,56 @@
+test_roundtrip (backend.test_source_transport.Transport.test_roundtrip) ... ok
+test_chronology (test_tsetmc_replay.Replay.test_chronology) ... ok
+test_conflicting_closes (test_tsetmc_replay.Replay.test_conflicting_closes) ... ok
+test_digest_tamper (test_tsetmc_replay.Replay.test_digest_tamper) ... ok
+test_duplicate_row (test_tsetmc_replay.Replay.test_duplicate_row) ... ok
+test_envelope_extra_rejected (test_tsetmc_replay.Replay.test_envelope_extra_rejected) ... ok
+test_etf_distinct_mapping (test_tsetmc_replay.Replay.test_etf_distinct_mapping) ... ok
+test_exact_canonical_mapping_and_receipt (test_tsetmc_replay.Replay.test_exact_canonical_mapping_and_receipt) ... ok
+test_future_only (test_tsetmc_replay.Replay.test_future_only) ... ok
+test_future_row_does_not_replace_past (test_tsetmc_replay.Replay.test_future_row_does_not_replace_past) ... ok
+test_invalid_identity (test_tsetmc_replay.Replay.test_invalid_identity) ... ok
+test_latest_by_effective_not_input_order (test_tsetmc_replay.Replay.test_latest_by_effective_not_input_order) ... ok
+test_missing_page (test_tsetmc_replay.Replay.test_missing_page) ... ok
+test_no_customer_route_import (test_tsetmc_replay.Replay.test_no_customer_route_import) ... ok
+test_page_copy (test_tsetmc_replay.Replay.test_page_copy) ... ok
+test_partial_page (test_tsetmc_replay.Replay.test_partial_page) ... ok
+test_price_invalid_vectors (test_tsetmc_replay.Replay.test_price_invalid_vectors) ... ok
+test_provider_real_symbol_rejected (test_tsetmc_replay.Replay.test_provider_real_symbol_rejected) ... ok
+test_recorded_without_timezone (test_tsetmc_replay.Replay.test_recorded_without_timezone) ... ok
+test_report_never_exposes_price (test_tsetmc_replay.Replay.test_report_never_exposes_price) ... ok
+test_source_quality_flag (test_tsetmc_replay.Replay.test_source_quality_flag) ... ok
+test_stale_not_fresh (test_tsetmc_replay.Replay.test_stale_not_fresh) ... ok
+test_unknown_asset (test_tsetmc_replay.Replay.test_unknown_asset) ... ok
+test_utc_conversion (test_tsetmc_replay.Replay.test_utc_conversion) ... ok
+test_wrong_date_pair (test_tsetmc_replay.Replay.test_wrong_date_pair) ... ok
+test_wrong_time_pair (test_tsetmc_replay.Replay.test_wrong_time_pair) ... ok
+test_digital_open_and_fund_redemption_missing_closed (test_market_overview.MarketOverview.test_digital_open_and_fund_redemption_missing_closed) ... ok
+test_duplicate_rejected (test_market_overview.MarketOverview.test_duplicate_rejected) ... ok
+test_eur_missing_even_when_fresh (test_market_overview.MarketOverview.test_eur_missing_even_when_fresh) ... ok
+test_exact_counts_all_states (test_market_overview.MarketOverview.test_exact_counts_all_states) ... ok
+test_no_portfolio_dependence (test_market_overview.MarketOverview.test_no_portfolio_dependence) ... ok
+test_unknown_not_zero (test_market_overview.MarketOverview.test_unknown_not_zero) ... ok
+test_bad_values (test_chaos.Chaos.test_bad_values) ... ok
+test_basis_not_comparable (test_chaos.Chaos.test_basis_not_comparable) ... ok
+test_bound (test_chaos.Chaos.test_bound) ... ok
+test_delay (test_chaos.Chaos.test_delay) ... ok
+test_duplicate_revision (test_chaos.Chaos.test_duplicate_revision) ... ok
+test_explicit_units (test_chaos.Chaos.test_explicit_units) ... ok
+test_failed_probe_reopens (test_chaos.Chaos.test_failed_probe_reopens) ... ok
+test_future_rejected (test_chaos.Chaos.test_future_rejected) ... ok
+test_missing_no_history (test_chaos.Chaos.test_missing_no_history) ... ok
+test_out_of_order (test_chaos.Chaos.test_out_of_order) ... ok
+test_revision_conflict (test_chaos.Chaos.test_revision_conflict) ... ok
+test_rewind (test_chaos.Chaos.test_rewind) ... ok
+test_same_time_diff_revision (test_chaos.Chaos.test_same_time_diff_revision) ... ok
+test_session_requires_evidence (test_chaos.Chaos.test_session_requires_evidence) ... ok
+test_stale (test_chaos.Chaos.test_stale) ... ok
+test_ten_fold_both_directions (test_chaos.Chaos.test_ten_fold_both_directions) ... ok
+test_transport_timeout_then_429_then_open_then_recover (test_chaos.Chaos.test_transport_timeout_then_429_then_open_then_recover) ... ok
+test_triangulation (test_chaos.Chaos.test_triangulation) ... ok
+test_triangulation_zero (test_chaos.Chaos.test_triangulation_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 0.993s
+
+OK

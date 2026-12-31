@@ -59,3 +59,6 @@ Integrated market, investor, assets, fit, encrypted synthetic assessment history
 
 [معماری و تحلیل شکاف](docs/instrument-portfolio-ledger-architecture.md) · [پیاده‌سازی، روش اجرا، شواهد و حدود پذیرش](docs/instrument-ledger-implementation.md).
 هیچ داده واقعی مشتری/بازار، معامله، استقرار یا پذیرش تجاری مجاز نیست.
+
+## ممیزی شش‌نقشی مشتری‌محور (SA-CR-01)
+[اصلاحیه معماری و طراحی](docs/customer-architecture-review/architecture-amendment.md) · [ماتریس سناریوها](docs/customer-architecture-review/scenario-matrix.csv) · [شواهد و روش بازتولید](docs/customer-architecture-review/README.md). 414/414 آزمون منتخب، 62 چالش اجراشده (38 PASS، 24 GAP) و 10206 ترکیب مدل؛ 25 سناریوی برنامه‌ریزی‌شده هنوز اجرا نشده‌اند. هیچ تأیید انسانی، live یا گیت عملیاتی ایجاد نشده؛ پیشنهاد اصلاحیه برای تصمیم مالک، بدون تغییر runtime.

@@ -1,0 +1,72 @@
+{
+  "count": 12,
+  "pass": 7,
+  "gap": 5,
+  "cases": [
+    {
+      "id": "I01",
+      "requirement": "unknown remains unknown and no target",
+      "result": "PASS"
+    },
+    {
+      "id": "I02",
+      "requirement": "zero financial capacity dominates high claimed tolerance",
+      "result": "PASS"
+    },
+    {
+      "id": "I03",
+      "requirement": "invalid capacity 101 must be rejected",
+      "result": "PASS"
+    },
+    {
+      "id": "I04",
+      "requirement": "Persian and Arabic digits, explicit toman conversion",
+      "result": "PASS"
+    },
+    {
+      "id": "I05",
+      "requirement": "unsolicited private field forbidden",
+      "result": "PASS"
+    },
+    {
+      "id": "I06",
+      "requirement": "policy readiness must not claim complete if all behavior/knowledge/tolerance missing",
+      "result": "GAP",
+      "observed": "Expected \"actual\" to be strictly unequal to:\n\n'DESCRIPTIVE_INPUTS_PRESENT'"
+    },
+    {
+      "id": "I07",
+      "requirement": "no execution access must be explicit class constraint or gap",
+      "result": "GAP",
+      "observed": "The expression evaluated to a falsy value:\n\n  assert.ok(r.readiness.gaps.includes('ACCESS'))\n"
+    },
+    {
+      "id": "I08",
+      "requirement": "support 3 legitimate due obligations",
+      "result": "GAP",
+      "observed": "Got unwanted exception.\nActual message: \"invalid assessment\""
+    },
+    {
+      "id": "I09",
+      "requirement": "separate goal deadline accepted instead of just horizon",
+      "result": "GAP",
+      "observed": "Got unwanted exception.\nActual message: \"invalid assessment\""
+    },
+    {
+      "id": "I10",
+      "requirement": "income reliability and reserve exposed separately to policy",
+      "result": "GAP",
+      "observed": "The expression evaluated to a falsy value:\n\n  assert.ok('income' in profileDimensions(p))\n"
+    },
+    {
+      "id": "I11",
+      "requirement": "high tolerance cannot bypass target gate",
+      "result": "PASS"
+    },
+    {
+      "id": "I12",
+      "requirement": "frequency alone never generates a psychological score",
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{"id": "P01", "name": "Weights and hard bounds", "kind": "current", "status": "PASS", "observed": {"state": "SYNTHETIC_SCENARIO_RESULT", "weights": [4000, 3000, 0, 3000], "objective_bp2": 6950000, "candidate_count": 458}}
+{"id": "P02", "name": "Missing data no weights", "kind": "current", "status": "PASS", "observed": {"state": "NO_RESULT_MISSING_DATA", "weights": null}}
+{"id": "P03", "name": "No change remains valid", "kind": "current", "status": "PASS", "observed": {"state": "NO_CHANGE_DOMINANT", "weights": [10000, 0, 0, 0], "candidate_count": 729}}
+{"id": "P04", "name": "No live output", "kind": "current", "status": "PASS", "observed": "BLOCKED_BY_GATE"}
+{"id": "P05", "name": "Discretization must not claim global infeasible", "kind": "future", "status": "GAP/FAIL", "observed": "grid returned INFEASIBLE; explicitly feasible weight (3333, 6667, 0, 0): turnover=1, cost=1000, budget=10000; require GRID_NO_SOLUTION or exact proof"}
+{"id": "P06", "name": "Invalid grid validation", "kind": "current", "status": "PASS", "observed": "invalid grid rejected"}

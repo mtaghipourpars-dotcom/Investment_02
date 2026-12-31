@@ -1,0 +1,42 @@
+{
+  "executed_adversarial": {
+    "PASS": 38,
+    "GAP": 24
+  },
+  "planned": {
+    "BLOCKED": 21,
+    "NOT_RUN": 4
+  },
+  "total_catalogue_cases": 87,
+  "existing_regression_python": {
+    "executed": 357,
+    "pass": 357
+  },
+  "existing_regression_node": {
+    "executed": 57,
+    "pass": 57
+  },
+  "model_combinations": {
+    "type": "model-only synthetic finite Cartesian challenge",
+    "dimensions": {
+      "types": 21,
+      "states": 6,
+      "capacity": 3,
+      "tolerance": 3,
+      "knowledge": 3,
+      "access": 3
+    },
+    "total": 10206,
+    "passed": 10206,
+    "failed": [],
+    "noPersonalTarget": 10206,
+    "unknownNotZero": 3402,
+    "nonFreshBlocked": 6804,
+    "zeroCapacityChecked": 486,
+    "limits": "Not 10206 distinct human journeys, not market integration; fixture-level global state only, no policy engine or behavioral validation."
+  },
+  "human_participants": 0,
+  "new_browser_tests_executed": 0,
+  "prior_browser_runtime_pass": 26,
+  "baseline": "5578dee2f906370960aef5a36047296ef196cba7"
+}
