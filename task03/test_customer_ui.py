@@ -26,11 +26,11 @@ class CustomerBrowserTests(unittest.TestCase):
                 if candidate and subprocess.run([candidate,"--version"],capture_output=True,timeout=5).returncode==0:
                     path=candidate;break
             except (OSError,subprocess.TimeoutExpired):pass
-        if not path:raise unittest.SkipTest("BLOCKED: Chromium binary unavailable; five planned cases not executed")
+        if not path:raise unittest.SkipTest("BLOCKED: Chromium binary unavailable; customer cases not executed")
         cls.p=sync_playwright().start()
         try:cls.browser=cls.p.chromium.launch(executable_path=path,args=["--no-sandbox"])
         except Exception as exc:
-            cls.p.stop();raise unittest.SkipTest("BLOCKED: Chromium could not launch; five planned cases not executed") from exc
+            cls.p.stop();raise unittest.SkipTest("BLOCKED: Chromium could not launch; customer cases not executed") from exc
         cls.server=make_server(0);cls.thread=threading.Thread(target=cls.server.serve_forever,daemon=True);cls.thread.start();cls.base=f"http://127.0.0.1:{cls.server.server_port}"
     @classmethod
     def tearDownClass(cls):
@@ -56,13 +56,53 @@ class CustomerBrowserTests(unittest.TestCase):
         self.assertEqual(self.page.locator("#questions article h2").count(),4)
         expect(self.page.locator("#allocation-chart")).to_be_visible()
         expect(self.page.locator("#value-comparison progress")).to_have_count(2)
-        self.assertTrue(self.page.evaluate("getComputedStyle(document.body).backgroundColor === 'rgb(11, 14, 20)'"))
+        self.assertTrue(self.page.evaluate("getComputedStyle(document.body).backgroundColor === 'rgb(245, 247, 250)'"))
         self.page.locator("#dossier-link").click();expect(self.page.locator("#dossier")).to_have_attribute("open","")
         self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
         self.assertTrue(all(u.startswith(self.base) for u in self.requests));self.assertEqual(self.errors,[])
         expect(self.page.locator(".history-coverage").first).to_contain_text("۷۶ روز دارای نرخ نمونه از ۷۶ روز مورد انتظار در ۹۰ روز گذشته")
         expect(self.page.locator("#market-title + p")).to_contain_text("به معنی ارزانی، گرانی یا توصیه معامله نیست")
         self.screenshot_pair("four-questions")
+    def test_theme_switch_preserves_values_and_preferences(self):
+        p=self.page;theme=p.locator("#theme-select")
+        expect(theme).to_have_value("light")
+        self.assertEqual(p.locator("html").get_attribute("data-theme"),"light")
+        self.assertEqual(p.evaluate("localStorage.length"),0)
+        total=p.locator("#total").inner_text()
+        before=p.locator("#allocation-chart").evaluate("(c)=>c.toDataURL()")
+        n=len(self.requests)
+        p.locator("#start").click();p.locator("#asset").select_option("gold");p.locator("#amount").fill("۲")
+        theme.select_option("dark")
+        expect(theme).to_have_value("dark")
+        self.assertEqual(p.locator("html").get_attribute("data-theme"),"dark")
+        self.assertEqual(p.evaluate("getComputedStyle(document.body).backgroundColor"),"rgb(11, 14, 20)")
+        self.assertEqual(p.locator("#total").inner_text(),total)
+        expect(p.locator("#amount")).to_have_value("۲")
+        self.assertNotEqual(p.locator("#allocation-chart").evaluate("(c)=>c.toDataURL()"),before)
+        self.assertEqual(len(self.requests),n)
+        self.assertEqual(p.evaluate("Object.entries(localStorage)"),[["sarang.theme.v1","dark"]])
+        p.locator("#hide-entry").click();self.screenshot_pair("theme-dark")
+        p.reload();expect(theme).to_have_value("dark")
+        expect(p.locator("#questions")).to_have_attribute("aria-busy","false")
+        expect(p.locator("#total")).to_have_text(total)
+        theme.select_option("light");self.screenshot_pair("theme-light")
+        self.assertEqual(p.evaluate("getComputedStyle(document.body).backgroundColor"),"rgb(245, 247, 250)")
+        for mode in ("light","dark"):
+            theme.select_option(mode)
+            for width in (320,390,1280):
+                p.set_viewport_size({"width":width,"height":844})
+                self.assertTrue(p.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        self.assertTrue(all(u.startswith(self.base) for u in self.requests));self.assertEqual(self.errors,[])
+    def test_theme_invalid_and_blocked_storage_fallback(self):
+        p=self.page;p.evaluate("localStorage.setItem('sarang.theme.v1','invalid')")
+        p.reload();expect(p.locator("#theme-select")).to_have_value("light")
+        p.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new DOMException('blocked','SecurityError')}})")
+        p.reload();expect(p.locator("#theme-select")).to_have_value("light")
+        p.locator("#theme-select").select_option("dark")
+        self.assertEqual(p.locator("html").get_attribute("data-theme"),"dark")
+        expect(p.locator("#questions")).to_have_attribute("aria-busy","false")
+        expect(p.locator("#total")).to_have_text("۲۲۸٬۰۰۰٬۰۰۰")
+        self.assertEqual(self.errors,[])
     def test_actual_quick_entry_clear_create_delete(self):
         self.page.locator("#start").click();self.page.locator("#clear-entries").click();expect(self.page.locator("#entry-status")).to_contain_text("سبد خالی");expect(self.page.locator("#total")).to_have_text("نامعلوم");expect(self.page.locator("#allocation-chart")).to_be_hidden();expect(self.page.locator("#value-comparison")).to_be_hidden()
         for asset,amount in [("deposit","۱۰۰۰۰۰۰"),("gold","۲"),("usd","۱۰")]:

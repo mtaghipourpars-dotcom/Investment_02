@@ -1,4 +1,5 @@
 import "./dossier-ui.mjs";
+import "./theme.mjs";
 // Presentation adapter only. All valuation and classification comes from the facade.
 // This sandbox contains invented fixture data; no personal records may be entered.
 const $=id=>document.getElementById(id);
@@ -36,8 +37,9 @@ function renderAllocationChart(allocations,available){
   const weights=allocations.map(a=>a.share?.tenths);
   if(weights.some(x=>!Number.isInteger(x)||x<0||x>1000)||weights.reduce((a,b)=>a+b,0)!==1000)return;
   const ctx=canvas.getContext("2d");if(!ctx)return;
+  const colors=typeof getComputedStyle==="function"?chartColors.map((fallback,i)=>getComputedStyle(document.documentElement).getPropertyValue("--color-"+i).trim()||fallback):chartColors;
   ctx.clearRect(0,0,300,300);let start=-Math.PI/2;
-  weights.forEach((weight,i)=>{if(!weight)return;const end=start+Math.PI*2*weight/1000;ctx.beginPath();ctx.arc(150,150,112,start,end);ctx.strokeStyle=chartColors[i%chartColors.length];ctx.lineWidth=37;ctx.stroke();start=end;});
+  weights.forEach((weight,i)=>{if(!weight)return;const end=start+Math.PI*2*weight/1000;ctx.beginPath();ctx.arc(150,150,112,start,end);ctx.strokeStyle=colors[i%colors.length];ctx.lineWidth=37;ctx.stroke();start=end;});
   canvas.setAttribute("aria-label","سهم دارایی‌های دارای ارزش معلوم؛ شرح دقیق در فهرست کنار نمودار");
   canvas.hidden=false;
 }
@@ -87,6 +89,8 @@ function renderEntries(){
   }
   if(!entries.length)add("li",parent,"سبد خالی است؛ دارایی فرضی اضافه کنید.");
 }
+let lastAllocation=null;
+document.addEventListener("sarang-theme-change",()=>{if(lastAllocation)renderAllocationChart(...lastAllocation)});
 function renderSummary(data){
   if(data.mode!=="SYNTHETIC_FIXTURES_ONLY"||!data.portfolio||!data.performance||!data.market||!data.risk)throw new Error("unexpected response");
   const {portfolio:p,performance:perf,market,risk}=data;
@@ -95,7 +99,8 @@ function renderSummary(data){
   txt("wealth-info",[p.coverage_warning,p.estimate_warning,showDate(p.as_of)?"زمان محاسبه نمونه: "+showDate(p.as_of):null].filter(Boolean).join("؛ "));
   const groups=clear("allocation");for(const [index,a] of (p.asset_allocation??[]).entries()){const h=p.holdings?.find(v=>v.asset_id===a.asset_id),label=h?.label??assetNames[h?.asset_type]??classNames[h?.asset_class]??"دارایی نمونه";bar(groups,label,a.share?.tenths,a.share?.label_fa??percentage(a.share?.tenths),index);}
   if(!p.allocation_available){groups.replaceChildren();add("p",groups,p.allocation_empty_label??"سهم دارایی‌ها هنوز مشخص نیست.","muted")}
-  renderAllocationChart(p.asset_allocation,p.allocation_available);
+  lastAllocation=[p.asset_allocation,p.allocation_available];
+  renderAllocationChart(...lastAllocation);
   const details=clear("holding-details");for(const item of p.holdings??[]){const li=add("li",details);add("strong",li,(item.label??assetNames[item.asset_type]??classNames[item.asset_class]??"دارایی نمونه")+" — "+irrToToman(item.value_irr)+(Number.isSafeInteger(item.value_irr)?" تومان":""));add("small",li,[item.status_label,item.warning,item.state_exception,showDate(item.as_of)].filter(Boolean).join("؛ "));}
   if(!details.children.length)add("li",details,"دارایی وارد نشده.");
   txt("performance-value",Number.isSafeInteger(perf.value_change_irr)?irrToToman(perf.value_change_irr)+" تومان تغییر ارزش":"داده کافی نیست");

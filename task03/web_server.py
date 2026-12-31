@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parent
 LIMIT=32768
 STATIC={"/":("web/index.html","text/html"),"/web/index.html":("web/index.html","text/html"),
 "/web/styles.css":("web/styles.css","text/css"),"/web/app.mjs":("web/app.mjs","text/javascript"),
-"/web/dossier-ui.mjs":("web/dossier-ui.mjs","text/javascript"),"/vault/dossier.mjs":("vault/dossier.mjs","text/javascript"),"/vault/dossier-fixtures.mjs":("vault/dossier-fixtures.mjs","text/javascript"),
+"/web/theme.mjs":("web/theme.mjs","text/javascript"),"/web/dossier-ui.mjs":("web/dossier-ui.mjs","text/javascript"),"/vault/dossier.mjs":("vault/dossier.mjs","text/javascript"),"/vault/dossier-fixtures.mjs":("vault/dossier-fixtures.mjs","text/javascript"),
 "/vault/browser-vault.mjs":("vault/browser-vault.mjs","text/javascript"),
 "/vault/crypto.mjs":("vault/crypto.mjs","text/javascript"),"/qa/vault-port.mjs":("qa/vault-port.mjs","text/javascript")}
 CSP="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; worker-src 'none'"
