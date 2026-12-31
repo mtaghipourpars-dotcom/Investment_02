@@ -18,7 +18,7 @@ class DossierBrowser(unittest.TestCase):
         original.expect(page.locator("#dossier-open")).to_be_visible()
     def test_profile_portfolio_alert_reload(self):
         e=original.expect;p=self.page;self.open_dossier(p)
-        p.locator("#dossier-create").click();e(p.locator("#dossier-content")).to_be_visible()
+        p.locator("#dossier-create").click();e(p.locator("#dossier-content")).to_be_visible();p.locator("#dossier-legacy > summary").click()
         p.locator("#dossier-horizon").select_option("long");p.locator("#dossier-profile").click()
         e(p.locator("#dossier-status")).to_contain_text("ثبت شد")
         p.locator("#dossier-basic").click();e(p.locator("#dossier-portfolio")).to_contain_text("۲۲۸٬۰۰۰٬۰۰۰")
@@ -31,7 +31,7 @@ class DossierBrowser(unittest.TestCase):
         self.assertEqual(self.errors,[]);self.screenshot_pair("dossier")
     def test_backup_in_fresh_context(self):
         e=original.expect;p=self.page;self.open_dossier(p)
-        p.locator("#dossier-create").click();e(p.locator("#dossier-content")).to_be_visible()
+        p.locator("#dossier-create").click();e(p.locator("#dossier-content")).to_be_visible();p.locator("#dossier-legacy > summary").click()
         p.locator("#dossier-basic").click();e(p.locator("#dossier-portfolio")).to_contain_text("۲۲۸٬۰۰۰٬۰۰۰")
         p.locator("#theme-select").select_option("dark")
         # The theme must not write an encrypted record, or enter an export.

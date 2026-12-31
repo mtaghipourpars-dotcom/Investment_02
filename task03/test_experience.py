@@ -105,7 +105,7 @@ class ExperienceTests(unittest.TestCase):
     def test_dossier_and_profile(self):
         p=self.page;self.go("investor");p.locator("#dossier summary").first.click()
         p.locator("#dossier-pass").fill("synthetic-experience-test-pass");p.locator("#dossier-unlock").click();e(p.locator("#dossier-open")).to_be_visible()
-        p.locator("#dossier-create").click();e(p.locator("#dossier-content")).to_be_visible()
+        p.locator("#dossier-create").click();e(p.locator("#dossier-content")).to_be_visible();p.locator("#dossier-legacy > summary").click()
         p.locator("#dossier-horizon").select_option("long");p.locator("#dossier-profile").click();e(p.locator("#dossier-status")).to_contain_text("ثبت شد")
         p.locator("#dossier-basic").click();e(p.locator("#dossier-portfolio")).to_contain_text("۲۲۸٬۰۰۰٬۰۰۰")
         p.locator("#dossier-lock").click();e(p.locator("#dossier-content")).to_be_hidden()
@@ -148,7 +148,7 @@ class ExperienceTests(unittest.TestCase):
             q.locator("#dossier-open details").first.locator("summary").click();q.locator("#dossier-file").set_input_files(str(path));q.locator("#dossier-backup-pass").fill(pw);q.locator("#dossier-restore").click();e(q.locator("#dossier-assessment-status")).to_contain_text("یک نسخه فعال")
             q.locator("#dossier-assessment-details > summary").click();e(q.locator("#dossier-assessment-rows")).to_contain_text("۲۲۸٬۰۰۰٬۰۰۰");e(q.locator("#dossier-assessment-rows")).to_contain_text("ظرفیت افت (٪): ۲۲")
             self.assertEqual(q.evaluate("localStorage.length"),0)
-        self.shot("assessment-versioned",390,844);self.assertEqual(self.errors,[])
+        p.locator("#dossier-assessment-details > summary").click();p.locator("#dossier-assessment-status").scroll_into_view_if_needed();self.shot("assessment-versioned",390,844);self.assertEqual(self.errors,[])
 class ExperienceDossierTests(DossierBrowser):
     # Run original backup and audit tests with only the new navigation adapter.
     def open_dossier(self,page):

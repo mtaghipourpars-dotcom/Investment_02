@@ -13,6 +13,7 @@ window.addEventListener('hashchange',()=>route(location.hash.slice(1)));route(lo
 $('start').addEventListener('click',()=>{go('assets');$('entry').hidden=false;$('asset').focus()});
 $('assets-add').addEventListener('click',()=>{$('entry').hidden=false;$('asset').focus()});
 $('hide-entry').addEventListener('click',()=>{$('assets-add').focus()});
+for(const id of ['open-dossier-save','fit-dossier-save'])$(id).addEventListener('click',()=>{go('investor');$('dossier').open=true;requestAnimationFrame(()=>$('dossier').scrollIntoView({block:'start'}))});
 const fmt=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:1});
 function text(id,value){$(id).textContent=value}
 function element(tag,parent,value,cls){const el=document.createElement(tag);if(value!==undefined)el.textContent=value;if(cls)el.className=cls;parent.append(el);return el}
