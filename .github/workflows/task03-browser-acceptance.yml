@@ -1,12 +1,14 @@
 name: Task03 browser acceptance (synthetic fixtures only)
 on:
   push:
-    branches: [main]
+    branches: [sandbox/task03-wave2-conditional]
     paths:
       - '.github/workflows/task03-browser-acceptance.yml'
       - 'task03/acceptance/run_browser_gate.py'
       - 'task03/test_browser_vault.py'
       - 'task03/test_customer_ui.py'
+      - 'task03/test_wave2_browser.py'
+      - 'task03/test_dossier_browser.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,7 +31,7 @@ jobs:
           echo "CHROMIUM_PATH=$chrome" >> "$GITHUB_ENV"
           python3 -m venv "$RUNNER_TEMP/task03-venv"
           "$RUNNER_TEMP/task03-venv/bin/python" -m pip install -r task03/requirements-test.txt playwright==1.62.0
-      - name: Run 15 actual browser cases, fail on anything skipped
+      - name: Run 19 actual browser cases, fail on anything skipped
         run: |
           cd task03
           "$RUNNER_TEMP/task03-venv/bin/python" acceptance/run_browser_gate.py --output "$RUNNER_TEMP/task03-browser-evidence"

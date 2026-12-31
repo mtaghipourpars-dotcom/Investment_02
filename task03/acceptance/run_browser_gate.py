@@ -12,6 +12,8 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from test_browser_vault import BrowserVaultTests
 from test_customer_ui import CustomerBrowserTests
+from test_wave2_browser import Wave2Browser
+from test_dossier_browser import DossierBrowser
 
 class Result(unittest.TextTestResult):
     def __init__(self,*args,**kwargs):
@@ -28,9 +30,9 @@ def main():
     out=args.output.resolve()
     out.mkdir(parents=True,exist_ok=True)
     os.environ["INVESTMENT02_BROWSER_EVIDENCE"]=str(out)
-    suite=unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(c) for c in (BrowserVaultTests,CustomerBrowserTests))
+    suite=unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(c) for c in (BrowserVaultTests,CustomerBrowserTests,Wave2Browser,DossierBrowser))
     expected=sorted(t.id() for group in suite for t in group)
-    if len(expected)!=15:raise RuntimeError("unexpected acceptance inventory")
+    if len(expected)!=19:raise RuntimeError("unexpected acceptance inventory")
     chrome=os.environ.get("CHROMIUM_PATH")
     version=None
     if chrome:
