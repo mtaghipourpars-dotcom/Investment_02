@@ -117,7 +117,7 @@ function renderSummary(data){
       for(const [key,label] of [["LOWER","بخش پایین"],["MIDDLE","بخش میانی"],["UPPER","بخش بالا"]])add("span",ruler,(i.position===key?"● ":"")+label,i.position===key?"ruler-active":"ruler-part");
     }
     if(hasHistoryCoverage){
-      add("small",row,"بر اساس "+fmt.format(i.sample_count)+" روز دارای نرخ نمونه از "+fmt.format(i.expected_days)+" روز مورد انتظار در ۹۰ روز گذشته.","history-coverage");
+      const detail=add("details",row,null,"history-detail");add("summary",detail,"پوشش داده تاریخی");add("small",detail,"بر اساس "+fmt.format(i.sample_count)+" روز دارای نرخ نمونه از "+fmt.format(i.expected_days)+" روز مورد انتظار در ۹۰ روز گذشته.","history-coverage");
     }
     const status=add("small",row,[stateText[i.status]?.[0],i.status_label,showDate(i.as_of)].filter(Boolean).join("؛ "),"rate-status");if(Object.hasOwn(stateText,i.status))status.classList.add("rate-"+i.status.toLowerCase());}
   if(!items.children.length)add("p",items,"موقعیت تاریخی قابل نمایش نیست.","muted");

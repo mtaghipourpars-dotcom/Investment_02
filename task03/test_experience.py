@@ -24,7 +24,7 @@ class ExperienceTests(unittest.TestCase):
         e(p.locator("#home-chart")).to_be_visible()
         self.assertEqual(p.locator(".pillar-grid .pillar").count(),3)
         self.assertEqual(p.locator('[data-view]:not([hidden])').count(),1)
-        self.shot("home-light");self.shot("home-light",390,844);self.shot("home-light",320,740)
+        self.shot("home-light");self.shot("home-light",390,844);self.assertTrue(p.evaluate("document.querySelector('.pillar-grid').getBoundingClientRect().top<document.querySelector('.movement-card').getBoundingClientRect().top"));self.shot("home-light",320,740)
         p.set_viewport_size({"width":1440,"height":960})
         for name in ("market","investor","assets","fit","quality"):
             self.go(name);self.shot(name)
@@ -55,6 +55,7 @@ class ExperienceTests(unittest.TestCase):
             if state=="CLOSED":e(p.locator("#coverage")).to_contain_text("۱۹ از ۲۱")
         self.go("market");p.locator("#extended-market").locator("..").locator("summary").click()
         e(p.locator("#extended-market")).to_contain_text("مقایسه با ارزش خالص دارایی هنوز برای نمایش تأیید نشده است")
+        history=p.locator(".history-detail").first; e(history.locator(".history-coverage")).to_be_hidden();history.locator("summary").click();e(history.locator(".history-coverage")).to_be_visible()
         self.assertEqual(self.errors,[])
     def test_theme_mobile_and_no_fake_fit(self):
         p=self.page;e(p.locator("#theme-select")).to_have_value("light")
@@ -68,6 +69,7 @@ class ExperienceTests(unittest.TestCase):
         p.locator("#data-state").select_option("MISSING");e(p.locator("#request-error")).to_be_visible()
         self.assertEqual(p.locator("#home-total").text_content(),"نامعلوم")
         self.assertTrue(p.locator("#home-chart").evaluate("(x)=>x.hidden"))
+        p.unroute("**/api/summary");p.locator("#data-state").select_option("CLOSED");e(p.locator("#request-error")).to_be_hidden();e(p.locator("#home-total")).to_have_text("۲۲۸٬۰۰۰٬۰۰۰")
     def test_dossier_and_profile(self):
         p=self.page;self.go("investor");p.locator("#dossier summary").first.click()
         p.locator("#dossier-pass").fill("synthetic-experience-test-pass");p.locator("#dossier-unlock").click();e(p.locator("#dossier-open")).to_be_visible()
