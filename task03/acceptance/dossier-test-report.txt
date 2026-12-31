@@ -1,0 +1,367 @@
+Conditional M06/M07 internal evidence — 2026-12-31 Tehran
+Python Task03: 307 individual cases PASS; 4 browser setup skips (19 planned browser cases, 0 executed).
+Python Task02: 85 PASS. Node test runner: 10 PASS (5 existing + 5 dossier), legacy Node groups: 12 PASS separately.
+No independent acceptance, no human participants, no real market or legal/security approvals, no production load.
+--- Task03 ---
+setUpClass (test_browser_vault.BrowserVaultTests) ... skipped 'Chromium launch failed; 10 real-browser cases NOT EXECUTED: BrowserType.launch: Target page, context or browser has been closed'
+test_bad_values (test_chaos.Chaos.test_bad_values) ... ok
+test_basis_not_comparable (test_chaos.Chaos.test_basis_not_comparable) ... ok
+test_bound (test_chaos.Chaos.test_bound) ... ok
+test_delay (test_chaos.Chaos.test_delay) ... ok
+test_duplicate_revision (test_chaos.Chaos.test_duplicate_revision) ... ok
+test_explicit_units (test_chaos.Chaos.test_explicit_units) ... ok
+test_failed_probe_reopens (test_chaos.Chaos.test_failed_probe_reopens) ... ok
+test_future_rejected (test_chaos.Chaos.test_future_rejected) ... ok
+test_missing_no_history (test_chaos.Chaos.test_missing_no_history) ... ok
+test_out_of_order (test_chaos.Chaos.test_out_of_order) ... ok
+test_revision_conflict (test_chaos.Chaos.test_revision_conflict) ... ok
+test_rewind (test_chaos.Chaos.test_rewind) ... ok
+test_same_time_diff_revision (test_chaos.Chaos.test_same_time_diff_revision) ... ok
+test_session_requires_evidence (test_chaos.Chaos.test_session_requires_evidence) ... ok
+test_stale (test_chaos.Chaos.test_stale) ... ok
+test_ten_fold_both_directions (test_chaos.Chaos.test_ten_fold_both_directions) ... ok
+test_transport_timeout_then_429_then_open_then_recover (test_chaos.Chaos.test_transport_timeout_then_429_then_open_then_recover) ... ok
+test_triangulation (test_chaos.Chaos.test_triangulation) ... ok
+test_triangulation_zero (test_chaos.Chaos.test_triangulation_zero) ... ok
+test_anomaly_fail_closed (test_contract.ContractTests.test_anomaly_fail_closed) ... ok
+test_asset_categories (test_contract.ContractTests.test_asset_categories) ... ok
+test_backup_envelope_structure_only (test_contract.ContractTests.test_backup_envelope_structure_only) ... ok
+test_comparability (test_contract.ContractTests.test_comparability) ... ok
+test_double_count_and_unknown_liquidity (test_contract.ContractTests.test_double_count_and_unknown_liquidity) ... ok
+test_exact_toman (test_contract.ContractTests.test_exact_toman) ... ok
+test_field_and_version_strict (test_contract.ContractTests.test_field_and_version_strict) ... ok
+test_frozen_schema (test_contract.ContractTests.test_frozen_schema) ... ok
+test_half_even_exact (test_contract.ContractTests.test_half_even_exact) ... ok
+test_holiday_not_fresh_override (test_contract.ContractTests.test_holiday_not_fresh_override) ... ok
+test_identity_registry (test_contract.ContractTests.test_identity_registry) ... ok
+test_manual_scopes (test_contract.ContractTests.test_manual_scopes) ... ok
+test_mode_rights_scope (test_contract.ContractTests.test_mode_rights_scope) ... ok
+test_no_fractional_irr_or_float (test_contract.ContractTests.test_no_fractional_irr_or_float) ... ok
+test_no_nav_equity_and_no_open_end_market (test_contract.ContractTests.test_no_nav_equity_and_no_open_end_market) ... ok
+test_port_typed_failure (test_contract.ContractTests.test_port_typed_failure) ... ok
+test_quantity_format (test_contract.ContractTests.test_quantity_format) ... ok
+test_real_dated_research_replay (test_contract.ContractTests.test_real_dated_research_replay) ... ok
+test_safe_boundary (test_contract.ContractTests.test_safe_boundary) ... ok
+test_source_revision_idempotency (test_contract.ContractTests.test_source_revision_idempotency) ... ok
+test_time_and_future (test_contract.ContractTests.test_time_and_future) ... ok
+test_unknown_not_zero (test_contract.ContractTests.test_unknown_not_zero) ... ok
+test_version_dispatch_no_guess (test_contract.ContractTests.test_version_dispatch_no_guess) ... ok
+test_wave1_value (test_contract.ContractTests.test_wave1_value) ... ok
+test_wave2_prices (test_contract.ContractTests.test_wave2_prices) ... ok
+test_wrong_unit_and_coin (test_contract.ContractTests.test_wrong_unit_and_coin) ... ok
+setUpClass (test_customer_ui.CustomerBrowserTests) ... skipped 'BLOCKED: Chromium binary unavailable; five planned cases not executed'
+test_dom_references_unique (test_customer_ui.UiSourceTests.test_dom_references_unique) ... ok
+test_local_style_script_and_safe_dom (test_customer_ui.UiSourceTests.test_local_style_script_and_safe_dom) ... ok
+test_module_syntax (test_customer_ui.UiSourceTests.test_module_syntax) ... ok
+test_mutation_observed_revision_not_latest (test_customer_ui.UiSourceTests.test_mutation_observed_revision_not_latest) ... ok
+test_six_fixture_states_nine_entry_options (test_customer_ui.UiSourceTests.test_six_fixture_states_nine_entry_options) ... ok
+setUpClass (test_dossier_browser.DossierBrowser) ... skipped 'Dossier: real Chromium unavailable; two cases not executed'
+test_all_pinned_snapshots_match_facade (test_dossier_fixture.DossierFixture.test_all_pinned_snapshots_match_facade) ... ok
+test_dossier_ui_no_plaintext_storage_or_network (test_dossier_fixture.DossierFixture.test_dossier_ui_no_plaintext_storage_or_network) ... ok
+test_modules_are_allowlisted_with_javascript_type (test_dossier_fixture.DossierFixture.test_modules_are_allowlisted_with_javascript_type) ... ok
+test_asset_cash_anomaly (test_four_questions.AssetStateMatrix.test_asset_cash_anomaly) ... ok
+test_asset_cash_closed (test_four_questions.AssetStateMatrix.test_asset_cash_closed) ... ok
+test_asset_cash_fresh (test_four_questions.AssetStateMatrix.test_asset_cash_fresh) ... ok
+test_asset_cash_manual (test_four_questions.AssetStateMatrix.test_asset_cash_manual) ... ok
+test_asset_cash_missing (test_four_questions.AssetStateMatrix.test_asset_cash_missing) ... ok
+test_asset_cash_stale (test_four_questions.AssetStateMatrix.test_asset_cash_stale) ... ok
+test_asset_coin_anomaly (test_four_questions.AssetStateMatrix.test_asset_coin_anomaly) ... ok
+test_asset_coin_closed (test_four_questions.AssetStateMatrix.test_asset_coin_closed) ... ok
+test_asset_coin_fresh (test_four_questions.AssetStateMatrix.test_asset_coin_fresh) ... ok
+test_asset_coin_manual (test_four_questions.AssetStateMatrix.test_asset_coin_manual) ... ok
+test_asset_coin_missing (test_four_questions.AssetStateMatrix.test_asset_coin_missing) ... ok
+test_asset_coin_stale (test_four_questions.AssetStateMatrix.test_asset_coin_stale) ... ok
+test_asset_deposit_anomaly (test_four_questions.AssetStateMatrix.test_asset_deposit_anomaly) ... ok
+test_asset_deposit_closed (test_four_questions.AssetStateMatrix.test_asset_deposit_closed) ... ok
+test_asset_deposit_fresh (test_four_questions.AssetStateMatrix.test_asset_deposit_fresh) ... ok
+test_asset_deposit_manual (test_four_questions.AssetStateMatrix.test_asset_deposit_manual) ... ok
+test_asset_deposit_missing (test_four_questions.AssetStateMatrix.test_asset_deposit_missing) ... ok
+test_asset_deposit_stale (test_four_questions.AssetStateMatrix.test_asset_deposit_stale) ... ok
+test_asset_eur_anomaly (test_four_questions.AssetStateMatrix.test_asset_eur_anomaly) ... ok
+test_asset_eur_closed (test_four_questions.AssetStateMatrix.test_asset_eur_closed) ... ok
+test_asset_eur_fresh (test_four_questions.AssetStateMatrix.test_asset_eur_fresh) ... ok
+test_asset_eur_manual (test_four_questions.AssetStateMatrix.test_asset_eur_manual) ... ok
+test_asset_eur_missing (test_four_questions.AssetStateMatrix.test_asset_eur_missing) ... ok
+test_asset_eur_stale (test_four_questions.AssetStateMatrix.test_asset_eur_stale) ... ok
+test_asset_gold_anomaly (test_four_questions.AssetStateMatrix.test_asset_gold_anomaly) ... ok
+test_asset_gold_closed (test_four_questions.AssetStateMatrix.test_asset_gold_closed) ... ok
+test_asset_gold_fresh (test_four_questions.AssetStateMatrix.test_asset_gold_fresh) ... ok
+test_asset_gold_manual (test_four_questions.AssetStateMatrix.test_asset_gold_manual) ... ok
+test_asset_gold_missing (test_four_questions.AssetStateMatrix.test_asset_gold_missing) ... ok
+test_asset_gold_stale (test_four_questions.AssetStateMatrix.test_asset_gold_stale) ... ok
+test_asset_property_anomaly (test_four_questions.AssetStateMatrix.test_asset_property_anomaly) ... ok
+test_asset_property_closed (test_four_questions.AssetStateMatrix.test_asset_property_closed) ... ok
+test_asset_property_fresh (test_four_questions.AssetStateMatrix.test_asset_property_fresh) ... ok
+test_asset_property_manual (test_four_questions.AssetStateMatrix.test_asset_property_manual) ... ok
+test_asset_property_missing (test_four_questions.AssetStateMatrix.test_asset_property_missing) ... ok
+test_asset_property_stale (test_four_questions.AssetStateMatrix.test_asset_property_stale) ... ok
+test_asset_usd_anomaly (test_four_questions.AssetStateMatrix.test_asset_usd_anomaly) ... ok
+test_asset_usd_closed (test_four_questions.AssetStateMatrix.test_asset_usd_closed) ... ok
+test_asset_usd_fresh (test_four_questions.AssetStateMatrix.test_asset_usd_fresh) ... ok
+test_asset_usd_manual (test_four_questions.AssetStateMatrix.test_asset_usd_manual) ... ok
+test_asset_usd_missing (test_four_questions.AssetStateMatrix.test_asset_usd_missing) ... ok
+test_asset_usd_stale (test_four_questions.AssetStateMatrix.test_asset_usd_stale) ... ok
+test_asset_usdt_anomaly (test_four_questions.AssetStateMatrix.test_asset_usdt_anomaly) ... ok
+test_asset_usdt_closed (test_four_questions.AssetStateMatrix.test_asset_usdt_closed) ... ok
+test_asset_usdt_fresh (test_four_questions.AssetStateMatrix.test_asset_usdt_fresh) ... ok
+test_asset_usdt_manual (test_four_questions.AssetStateMatrix.test_asset_usdt_manual) ... ok
+test_asset_usdt_missing (test_four_questions.AssetStateMatrix.test_asset_usdt_missing) ... ok
+test_asset_usdt_stale (test_four_questions.AssetStateMatrix.test_asset_usdt_stale) ... ok
+test_asset_vehicle_anomaly (test_four_questions.AssetStateMatrix.test_asset_vehicle_anomaly) ... ok
+test_asset_vehicle_closed (test_four_questions.AssetStateMatrix.test_asset_vehicle_closed) ... ok
+test_asset_vehicle_fresh (test_four_questions.AssetStateMatrix.test_asset_vehicle_fresh) ... ok
+test_asset_vehicle_manual (test_four_questions.AssetStateMatrix.test_asset_vehicle_manual) ... ok
+test_asset_vehicle_missing (test_four_questions.AssetStateMatrix.test_asset_vehicle_missing) ... ok
+test_asset_vehicle_stale (test_four_questions.AssetStateMatrix.test_asset_vehicle_stale) ... ok
+test_api_boundary (test_four_questions.FourQuestionTests.test_api_boundary) ... ok
+test_calendar_exception_and_short_session (test_four_questions.FourQuestionTests.test_calendar_exception_and_short_session) ... ok
+test_calendar_friday_distinct_markets (test_four_questions.FourQuestionTests.test_calendar_friday_distinct_markets) ... ok
+test_calendar_unknown (test_four_questions.FourQuestionTests.test_calendar_unknown) ... ok
+test_custom_baseline_absent (test_four_questions.FourQuestionTests.test_custom_baseline_absent) ... ok
+test_digital_impossible_normal_close (test_four_questions.FourQuestionTests.test_digital_impossible_normal_close) ... ok
+test_exact_demo (test_four_questions.FourQuestionTests.test_exact_demo) ... ok
+test_explicit_identical_entries_no_fabricated_history (test_four_questions.FourQuestionTests.test_explicit_identical_entries_no_fabricated_history) ... ok
+test_fractional_coin_rejected (test_four_questions.FourQuestionTests.test_fractional_coin_rejected) ... ok
+test_history_duplicate_and_future (test_four_questions.FourQuestionTests.test_history_duplicate_and_future) ... ok
+test_history_exact_expected_session_coverage_boundary (test_four_questions.FourQuestionTests.test_history_exact_expected_session_coverage_boundary) ... ok
+test_history_missing_coverage (test_four_questions.FourQuestionTests.test_history_missing_coverage) ... ok
+test_history_private_not_published (test_four_questions.FourQuestionTests.test_history_private_not_published) ... ok
+test_history_qualified (test_four_questions.FourQuestionTests.test_history_qualified) ... ok
+test_history_unqualified_market_state_does_not_claim_coverage (test_four_questions.FourQuestionTests.test_history_unqualified_market_state_does_not_claim_coverage) ... ok
+test_manual_impossible_market_quote (test_four_questions.FourQuestionTests.test_manual_impossible_market_quote) ... ok
+test_mixed_private_and_unknown (test_four_questions.FourQuestionTests.test_mixed_private_and_unknown) ... ok
+test_non_18k_out_of_scope (test_four_questions.FourQuestionTests.test_non_18k_out_of_scope) ... ok
+test_official_usd_not_free_market (test_four_questions.FourQuestionTests.test_official_usd_not_free_market) ... ok
+test_performance_bad_benchmark (test_four_questions.FourQuestionTests.test_performance_bad_benchmark) ... ok
+test_performance_no_future_or_unknown (test_four_questions.FourQuestionTests.test_performance_no_future_or_unknown) ... ok
+test_performance_wrong_gold_basis_or_identity (test_four_questions.FourQuestionTests.test_performance_wrong_gold_basis_or_identity) ... ok
+test_risk_known_denominator (test_four_questions.FourQuestionTests.test_risk_known_denominator) ... ok
+test_risk_partial_missing_not_zero (test_four_questions.FourQuestionTests.test_risk_partial_missing_not_zero) ... ok
+test_serialization_and_state_rejection (test_four_questions.FourQuestionTests.test_serialization_and_state_rejection) ... ok
+test_stale_not_calendar_closure (test_four_questions.FourQuestionTests.test_stale_not_calendar_closure) ... ok
+test_tie_breaker_and_tiny_share (test_four_questions.FourQuestionTests.test_tie_breaker_and_tiny_share) ... ok
+test_wave2_not_allowed (test_four_questions.FourQuestionTests.test_wave2_not_allowed) ... ok
+test_zero_market_asset_rejected (test_four_questions.FourQuestionTests.test_zero_market_asset_rejected) ... ok
+test_zero_no_chart (test_four_questions.FourQuestionTests.test_zero_no_chart) ... ok
+test_anomaly_fallback_missing (test_qa.QA.test_anomaly_fallback_missing) ... ok
+test_closed_requires_calendar_receipt (test_qa.QA.test_closed_requires_calendar_receipt) ... ok
+test_exact_intermediate (test_qa.QA.test_exact_intermediate) ... ok
+test_fresh_must_match (test_qa.QA.test_fresh_must_match) ... ok
+test_manual_isolation (test_qa.QA.test_manual_isolation) ... ok
+test_migration_and_downgrade (test_qa.QA.test_migration_and_downgrade) ... ok
+test_no_unknown_to_zero (test_qa.QA.test_no_unknown_to_zero) ... ok
+test_six_states (test_qa.QA.test_six_states) ... ok
+test_tie_stable (test_qa.QA.test_tie_stable) ... ok
+test_tiny_zero_unknown (test_qa.QA.test_tiny_zero_unknown) ... ok
+test_zero_nav_and_unknown (test_qa.QA.test_zero_nav_and_unknown) ... ok
+test_alternative_origin_and_wrong_port_rejected (test_release_boundary.ReleaseBoundary.test_alternative_origin_and_wrong_port_rejected) ... ok
+test_every_production_slice_route_mime_and_security (test_release_boundary.ReleaseBoundary.test_every_production_slice_route_mime_and_security) ... ok
+test_fixed_loopback_default_and_collision (test_release_boundary.ReleaseBoundary.test_fixed_loopback_default_and_collision) ... ok
+test_aggregate_overflow_rejected (test_wave1.Wave1Tests.test_aggregate_overflow_rejected) ... ok
+test_all_six_quality_states_and_manual_reference (test_wave1.Wave1Tests.test_all_six_quality_states_and_manual_reference) ... ok
+test_anomaly_without_verified_fallback (test_wave1.Wave1Tests.test_anomaly_without_verified_fallback) ... ok
+test_deterministic_tie_and_tiny_share (test_wave1.Wave1Tests.test_deterministic_tie_and_tiny_share) ... ok
+test_fail_closed_scope_mismatch_and_duplicates (test_wave1.Wave1Tests.test_fail_closed_scope_mismatch_and_duplicates) ... ok
+test_partial_same_asset_no_zero (test_wave1.Wave1Tests.test_partial_same_asset_no_zero) ... ok
+test_wave1_integrated_all_classes (test_wave1.Wave1Tests.test_wave1_integrated_all_classes) ... ok
+test_zero_known_and_empty (test_wave1.Wave1Tests.test_zero_known_and_empty) ... ok
+test_bad_instrument_no_guess (test_wave2.Wave2Integration.test_bad_instrument_no_guess) ... ok
+test_complete_portfolio_and_exact_allocation (test_wave2.Wave2Integration.test_complete_portfolio_and_exact_allocation) ... ok
+test_customer_projection_never_contains_security_rulers (test_wave2.Wave2Integration.test_customer_projection_never_contains_security_rulers) ... ok
+test_edited_portfolio_never_invents_history (test_wave2.Wave2Integration.test_edited_portfolio_never_invents_history) ... ok
+test_fractional_coin_and_share_rejected (test_wave2.Wave2Integration.test_fractional_coin_and_share_rejected) ... ok
+test_fund_redemption_never_used_as_etf_market_price (test_wave2.Wave2Integration.test_fund_redemption_never_used_as_etf_market_price) ... ok
+test_leverage_gap_history_fail_closed (test_wave2.Wave2Integration.test_leverage_gap_history_fail_closed) ... ok
+test_market_preview_has_no_private_manual_value (test_wave2.Wave2Integration.test_market_preview_has_no_private_manual_value) ... ok
+test_nav_basis_and_precise_gap (test_wave2.Wave2Integration.test_nav_basis_and_precise_gap) ... ok
+test_nav_historical_insufficient_and_no_future (test_wave2.Wave2Integration.test_nav_historical_insufficient_and_no_future) ... ok
+test_nav_invalid_or_future_is_never_used (test_wave2.Wave2Integration.test_nav_invalid_or_future_is_never_used) ... ok
+test_redemption_gross_only_and_liquidity_separation (test_wave2.Wave2Integration.test_redemption_gross_only_and_liquidity_separation) ... ok
+test_security_performance_blocked_even_with_two_complete_snapshots (test_wave2.Wave2Integration.test_security_performance_blocked_even_with_two_complete_snapshots) ... ok
+test_cash_anomaly (test_wave2.Wave2Matrix.test_cash_anomaly) ... ok
+test_cash_closed (test_wave2.Wave2Matrix.test_cash_closed) ... ok
+test_cash_fresh (test_wave2.Wave2Matrix.test_cash_fresh) ... ok
+test_cash_manual (test_wave2.Wave2Matrix.test_cash_manual) ... ok
+test_cash_missing (test_wave2.Wave2Matrix.test_cash_missing) ... ok
+test_cash_stale (test_wave2.Wave2Matrix.test_cash_stale) ... ok
+test_coin_anomaly (test_wave2.Wave2Matrix.test_coin_anomaly) ... ok
+test_coin_bahar_anomaly (test_wave2.Wave2Matrix.test_coin_bahar_anomaly) ... ok
+test_coin_bahar_closed (test_wave2.Wave2Matrix.test_coin_bahar_closed) ... ok
+test_coin_bahar_fresh (test_wave2.Wave2Matrix.test_coin_bahar_fresh) ... ok
+test_coin_bahar_manual (test_wave2.Wave2Matrix.test_coin_bahar_manual) ... ok
+test_coin_bahar_missing (test_wave2.Wave2Matrix.test_coin_bahar_missing) ... ok
+test_coin_bahar_stale (test_wave2.Wave2Matrix.test_coin_bahar_stale) ... ok
+test_coin_closed (test_wave2.Wave2Matrix.test_coin_closed) ... ok
+test_coin_fresh (test_wave2.Wave2Matrix.test_coin_fresh) ... ok
+test_coin_half_anomaly (test_wave2.Wave2Matrix.test_coin_half_anomaly) ... ok
+test_coin_half_closed (test_wave2.Wave2Matrix.test_coin_half_closed) ... ok
+test_coin_half_fresh (test_wave2.Wave2Matrix.test_coin_half_fresh) ... ok
+test_coin_half_manual (test_wave2.Wave2Matrix.test_coin_half_manual) ... ok
+test_coin_half_missing (test_wave2.Wave2Matrix.test_coin_half_missing) ... ok
+test_coin_half_stale (test_wave2.Wave2Matrix.test_coin_half_stale) ... ok
+test_coin_manual (test_wave2.Wave2Matrix.test_coin_manual) ... ok
+test_coin_missing (test_wave2.Wave2Matrix.test_coin_missing) ... ok
+test_coin_quarter_anomaly (test_wave2.Wave2Matrix.test_coin_quarter_anomaly) ... ok
+test_coin_quarter_closed (test_wave2.Wave2Matrix.test_coin_quarter_closed) ... ok
+test_coin_quarter_fresh (test_wave2.Wave2Matrix.test_coin_quarter_fresh) ... ok
+test_coin_quarter_manual (test_wave2.Wave2Matrix.test_coin_quarter_manual) ... ok
+test_coin_quarter_missing (test_wave2.Wave2Matrix.test_coin_quarter_missing) ... ok
+test_coin_quarter_stale (test_wave2.Wave2Matrix.test_coin_quarter_stale) ... ok
+test_coin_stale (test_wave2.Wave2Matrix.test_coin_stale) ... ok
+test_deposit_anomaly (test_wave2.Wave2Matrix.test_deposit_anomaly) ... ok
+test_deposit_closed (test_wave2.Wave2Matrix.test_deposit_closed) ... ok
+test_deposit_fresh (test_wave2.Wave2Matrix.test_deposit_fresh) ... ok
+test_deposit_long_anomaly (test_wave2.Wave2Matrix.test_deposit_long_anomaly) ... ok
+test_deposit_long_closed (test_wave2.Wave2Matrix.test_deposit_long_closed) ... ok
+test_deposit_long_fresh (test_wave2.Wave2Matrix.test_deposit_long_fresh) ... ok
+test_deposit_long_manual (test_wave2.Wave2Matrix.test_deposit_long_manual) ... ok
+test_deposit_long_missing (test_wave2.Wave2Matrix.test_deposit_long_missing) ... ok
+test_deposit_long_stale (test_wave2.Wave2Matrix.test_deposit_long_stale) ... ok
+test_deposit_manual (test_wave2.Wave2Matrix.test_deposit_manual) ... ok
+test_deposit_missing (test_wave2.Wave2Matrix.test_deposit_missing) ... ok
+test_deposit_short_anomaly (test_wave2.Wave2Matrix.test_deposit_short_anomaly) ... ok
+test_deposit_short_closed (test_wave2.Wave2Matrix.test_deposit_short_closed) ... ok
+test_deposit_short_fresh (test_wave2.Wave2Matrix.test_deposit_short_fresh) ... ok
+test_deposit_short_manual (test_wave2.Wave2Matrix.test_deposit_short_manual) ... ok
+test_deposit_short_missing (test_wave2.Wave2Matrix.test_deposit_short_missing) ... ok
+test_deposit_short_stale (test_wave2.Wave2Matrix.test_deposit_short_stale) ... ok
+test_deposit_stale (test_wave2.Wave2Matrix.test_deposit_stale) ... ok
+test_equity_sample_anomaly (test_wave2.Wave2Matrix.test_equity_sample_anomaly) ... ok
+test_equity_sample_closed (test_wave2.Wave2Matrix.test_equity_sample_closed) ... ok
+test_equity_sample_fresh (test_wave2.Wave2Matrix.test_equity_sample_fresh) ... ok
+test_equity_sample_manual (test_wave2.Wave2Matrix.test_equity_sample_manual) ... ok
+test_equity_sample_missing (test_wave2.Wave2Matrix.test_equity_sample_missing) ... ok
+test_equity_sample_stale (test_wave2.Wave2Matrix.test_equity_sample_stale) ... ok
+test_etf_equity_anomaly (test_wave2.Wave2Matrix.test_etf_equity_anomaly) ... ok
+test_etf_equity_closed (test_wave2.Wave2Matrix.test_etf_equity_closed) ... ok
+test_etf_equity_fresh (test_wave2.Wave2Matrix.test_etf_equity_fresh) ... ok
+test_etf_equity_manual (test_wave2.Wave2Matrix.test_etf_equity_manual) ... ok
+test_etf_equity_missing (test_wave2.Wave2Matrix.test_etf_equity_missing) ... ok
+test_etf_equity_stale (test_wave2.Wave2Matrix.test_etf_equity_stale) ... ok
+test_etf_fixed_anomaly (test_wave2.Wave2Matrix.test_etf_fixed_anomaly) ... ok
+test_etf_fixed_closed (test_wave2.Wave2Matrix.test_etf_fixed_closed) ... ok
+test_etf_fixed_fresh (test_wave2.Wave2Matrix.test_etf_fixed_fresh) ... ok
+test_etf_fixed_manual (test_wave2.Wave2Matrix.test_etf_fixed_manual) ... ok
+test_etf_fixed_missing (test_wave2.Wave2Matrix.test_etf_fixed_missing) ... ok
+test_etf_fixed_stale (test_wave2.Wave2Matrix.test_etf_fixed_stale) ... ok
+test_etf_gold_anomaly (test_wave2.Wave2Matrix.test_etf_gold_anomaly) ... ok
+test_etf_gold_closed (test_wave2.Wave2Matrix.test_etf_gold_closed) ... ok
+test_etf_gold_fresh (test_wave2.Wave2Matrix.test_etf_gold_fresh) ... ok
+test_etf_gold_manual (test_wave2.Wave2Matrix.test_etf_gold_manual) ... ok
+test_etf_gold_missing (test_wave2.Wave2Matrix.test_etf_gold_missing) ... ok
+test_etf_gold_stale (test_wave2.Wave2Matrix.test_etf_gold_stale) ... ok
+test_etf_leveraged_anomaly (test_wave2.Wave2Matrix.test_etf_leveraged_anomaly) ... ok
+test_etf_leveraged_closed (test_wave2.Wave2Matrix.test_etf_leveraged_closed) ... ok
+test_etf_leveraged_fresh (test_wave2.Wave2Matrix.test_etf_leveraged_fresh) ... ok
+test_etf_leveraged_manual (test_wave2.Wave2Matrix.test_etf_leveraged_manual) ... ok
+test_etf_leveraged_missing (test_wave2.Wave2Matrix.test_etf_leveraged_missing) ... ok
+test_etf_leveraged_stale (test_wave2.Wave2Matrix.test_etf_leveraged_stale) ... ok
+test_eur_anomaly (test_wave2.Wave2Matrix.test_eur_anomaly) ... ok
+test_eur_closed (test_wave2.Wave2Matrix.test_eur_closed) ... ok
+test_eur_fresh (test_wave2.Wave2Matrix.test_eur_fresh) ... ok
+test_eur_manual (test_wave2.Wave2Matrix.test_eur_manual) ... ok
+test_eur_missing (test_wave2.Wave2Matrix.test_eur_missing) ... ok
+test_eur_stale (test_wave2.Wave2Matrix.test_eur_stale) ... ok
+test_fund_fixed_anomaly (test_wave2.Wave2Matrix.test_fund_fixed_anomaly) ... ok
+test_fund_fixed_closed (test_wave2.Wave2Matrix.test_fund_fixed_closed) ... ok
+test_fund_fixed_fresh (test_wave2.Wave2Matrix.test_fund_fixed_fresh) ... ok
+test_fund_fixed_manual (test_wave2.Wave2Matrix.test_fund_fixed_manual) ... ok
+test_fund_fixed_missing (test_wave2.Wave2Matrix.test_fund_fixed_missing) ... ok
+test_fund_fixed_stale (test_wave2.Wave2Matrix.test_fund_fixed_stale) ... ok
+test_fund_mixed_anomaly (test_wave2.Wave2Matrix.test_fund_mixed_anomaly) ... ok
+test_fund_mixed_closed (test_wave2.Wave2Matrix.test_fund_mixed_closed) ... ok
+test_fund_mixed_fresh (test_wave2.Wave2Matrix.test_fund_mixed_fresh) ... ok
+test_fund_mixed_manual (test_wave2.Wave2Matrix.test_fund_mixed_manual) ... ok
+test_fund_mixed_missing (test_wave2.Wave2Matrix.test_fund_mixed_missing) ... ok
+test_fund_mixed_stale (test_wave2.Wave2Matrix.test_fund_mixed_stale) ... ok
+test_gold_anomaly (test_wave2.Wave2Matrix.test_gold_anomaly) ... ok
+test_gold_closed (test_wave2.Wave2Matrix.test_gold_closed) ... ok
+test_gold_fresh (test_wave2.Wave2Matrix.test_gold_fresh) ... ok
+test_gold_manual (test_wave2.Wave2Matrix.test_gold_manual) ... ok
+test_gold_missing (test_wave2.Wave2Matrix.test_gold_missing) ... ok
+test_gold_stale (test_wave2.Wave2Matrix.test_gold_stale) ... ok
+test_property_anomaly (test_wave2.Wave2Matrix.test_property_anomaly) ... ok
+test_property_closed (test_wave2.Wave2Matrix.test_property_closed) ... ok
+test_property_fresh (test_wave2.Wave2Matrix.test_property_fresh) ... ok
+test_property_manual (test_wave2.Wave2Matrix.test_property_manual) ... ok
+test_property_missing (test_wave2.Wave2Matrix.test_property_missing) ... ok
+test_property_stale (test_wave2.Wave2Matrix.test_property_stale) ... ok
+test_usd_anomaly (test_wave2.Wave2Matrix.test_usd_anomaly) ... ok
+test_usd_closed (test_wave2.Wave2Matrix.test_usd_closed) ... ok
+test_usd_fresh (test_wave2.Wave2Matrix.test_usd_fresh) ... ok
+test_usd_manual (test_wave2.Wave2Matrix.test_usd_manual) ... ok
+test_usd_missing (test_wave2.Wave2Matrix.test_usd_missing) ... ok
+test_usd_stale (test_wave2.Wave2Matrix.test_usd_stale) ... ok
+test_usdt_anomaly (test_wave2.Wave2Matrix.test_usdt_anomaly) ... ok
+test_usdt_closed (test_wave2.Wave2Matrix.test_usdt_closed) ... ok
+test_usdt_fresh (test_wave2.Wave2Matrix.test_usdt_fresh) ... ok
+test_usdt_manual (test_wave2.Wave2Matrix.test_usdt_manual) ... ok
+test_usdt_missing (test_wave2.Wave2Matrix.test_usdt_missing) ... ok
+test_usdt_stale (test_wave2.Wave2Matrix.test_usdt_stale) ... ok
+test_vehicle_anomaly (test_wave2.Wave2Matrix.test_vehicle_anomaly) ... ok
+test_vehicle_closed (test_wave2.Wave2Matrix.test_vehicle_closed) ... ok
+test_vehicle_fresh (test_wave2.Wave2Matrix.test_vehicle_fresh) ... ok
+test_vehicle_manual (test_wave2.Wave2Matrix.test_vehicle_manual) ... ok
+test_vehicle_missing (test_wave2.Wave2Matrix.test_vehicle_missing) ... ok
+test_vehicle_stale (test_wave2.Wave2Matrix.test_vehicle_stale) ... ok
+setUpClass (test_wave2_browser.Wave2Browser) ... skipped 'Wave2: real Chromium unavailable; two cases not executed'
+test_expanded_entry_and_four_question_projection (test_wave2_http.Wave2HTTP.test_expanded_entry_and_four_question_projection) ... ok
+test_nav_research_unreachable_from_http (test_wave2_http.Wave2HTTP.test_nav_research_unreachable_from_http) ... ok
+test_progressive_disclosure_and_no_external_link (test_wave2_http.Wave2HTTP.test_progressive_disclosure_and_no_external_link) ... ok
+test_unknown_type_and_invalid_quantity_rejected (test_wave2_http.Wave2HTTP.test_unknown_type_and_invalid_quantity_rejected) ... ok
+test_headers (test_web_server.LoopbackBoundary.test_headers) ... ok
+test_host_origin (test_web_server.LoopbackBoundary.test_host_origin) ... ok
+test_private_paths (test_web_server.LoopbackBoundary.test_private_paths) ... ok
+test_shape_limit (test_web_server.LoopbackBoundary.test_shape_limit) ... ok
+test_summary_sample (test_web_server.LoopbackBoundary.test_summary_sample) ... ok
+
+----------------------------------------------------------------------
+Ran 307 tests in 14.287s
+
+OK (skipped=4)
+--- Task02 ---
+----------------------------------------------------------------------
+Ran 85 tests in 6.377s
+
+OK
+--- Node ---
+✔ transaction-model: ciphertext-only write and read from independent instance (421.560448ms)
+✔ transaction-model: one CAS winner, stale revision rejected (427.562708ms)
+✔ transaction-model: fresh nonce for writes and exports, authenticated recovery (818.225671ms)
+✔ transaction-model: errors fail closed, quota leaves committed bytes unchanged (330.872187ms)
+✔ transaction-model: delete tombstone invalidates another unlocked instance (508.149592ms)
+✔ profile revisions are replayable and prior entries immutable (9.063954ms)
+✔ all 12 fixed portfolio snapshots, known sum and unknown not zero (6.630989ms)
+✔ reject personal fields, invalid scenario, event changes and future schema (3.134736ms)
+✔ alert direction, duplicate, stale gap, cooldown and rule replacement (5.209842ms)
+✔ encrypted storage, separate fixture namespace, CAS and clean recovery (1636.721446ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2780.74877
+--- Legacy Node groups ---
+PASS exact toman and remainder
+PASS max safe integer roundtrip
+PASS Tehran Nowruz boundary
+PASS UTC only and invalid calendar
+4 presentation tests passed. Reference only, not UI acceptance.
+PASS historical summer boundary
+PASS leap Esfand
+PASS late UTC rollover
+PASS vault port lifecycle and failure vocabulary (fixture only)
+4 QA presentation/port checks passed.
+PASS actual AES-GCM ciphertext, unique nonce, fixture-only/optimistic revision
+PASS lock/unlock and wrong-passphrase authentication
+PASS actual encrypted export + atomic restore + tamper/truncation/future version rejection
+PASS remove/lock, persistence not claimed
+--- real browser probe ---
+setUpClass (test_wave2_browser.Wave2Browser) ... skipped 'Wave2: real Chromium unavailable; two cases not executed'
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.058s
+
+OK (skipped=1)

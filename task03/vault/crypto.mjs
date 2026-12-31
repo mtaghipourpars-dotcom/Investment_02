@@ -23,7 +23,7 @@ function validateFixture(p){
   if(!p||typeof p!=="object"||Object.keys(p).sort().join(",")!=="fixtureId,mode,revision"||p.mode!=="SYNTHETIC"||typeof p.fixtureId!=="string"||!/^fixture-[a-z0-9-]{1,48}$/.test(p.fixtureId)||!Number.isSafeInteger(p.revision)||p.revision<1)throw new Error("fixture");
 }
 function header(e){return Object.fromEntries(KEYS.filter(k=>k!=="ciphertext_b64").map(k=>[k,e[k]]))}
-function parse(bytes){
+function parse(bytes,kind="INVESTMENT02_ENCRYPTED_VAULT"){
   if(!(bytes instanceof Uint8Array)||!bytes.length||bytes.length>MAX)throw new Error("size");
   const text=dec.decode(bytes),e=JSON.parse(text);
   if(!e||typeof e!=="object"||typeof e.schema_version!=="string")throw new Error("version");
@@ -34,24 +34,25 @@ function parse(bytes){
     return {code:future?"UnsupportedFutureVersion":"MigrationRequired"};
   }
   if(Object.keys(e).sort().join(",")!==[...KEYS].sort().join(",")||canonical(e)!==text)throw new Error("structure");
-  if(e.kind!=="INVESTMENT02_ENCRYPTED_VAULT"||e.cipher!=="AES-256-GCM"||e.kdf!=="PBKDF2-SHA256"||!Number.isSafeInteger(e.kdf_iterations)||e.kdf_iterations<ITER||e.kdf_iterations>5000000||typeof e.created_at!=="string"||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,6})?Z$/.test(e.created_at)||!Number.isFinite(Date.parse(e.created_at)))throw new Error("header");
+  if(e.kind!==kind||e.cipher!=="AES-256-GCM"||e.kdf!=="PBKDF2-SHA256"||!Number.isSafeInteger(e.kdf_iterations)||e.kdf_iterations<ITER||e.kdf_iterations>5000000||typeof e.created_at!=="string"||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,6})?Z$/.test(e.created_at)||!Number.isFinite(Date.parse(e.created_at)))throw new Error("header");
   const salt=from64(e.salt_b64,16,64),nonce=from64(e.nonce_b64,12,12),ciphertext=from64(e.ciphertext_b64,16,MAX);
   return {e,salt,nonce,ciphertext};
 }
-async function sealWithKey(p,key,salt,iterations){
-  validateFixture(p);
+async function sealWithKey(p,key,salt,iterations,validate=validateFixture,kind="INVESTMENT02_ENCRYPTED_VAULT"){
+  validate(p);
   const nonce=random(12);
-  const h={schema_version:VERSION,kind:"INVESTMENT02_ENCRYPTED_VAULT",cipher:"AES-256-GCM",kdf:"PBKDF2-SHA256",kdf_iterations:iterations,salt_b64:to64(salt),nonce_b64:to64(nonce),created_at:new Date().toISOString()};
+  const h={schema_version:VERSION,kind,cipher:"AES-256-GCM",kdf:"PBKDF2-SHA256",kdf_iterations:iterations,salt_b64:to64(salt),nonce_b64:to64(nonce),created_at:new Date().toISOString()};
   const sealed=await crypto.subtle.encrypt({name:"AES-GCM",iv:nonce,additionalData:enc.encode(canonical(h))},key,enc.encode(canonical(p)));
-  return enc.encode(canonical({...h,ciphertext_b64:to64Chunks(new Uint8Array(sealed))}));
+  const bytes=enc.encode(canonical({...h,ciphertext_b64:to64Chunks(new Uint8Array(sealed))}));
+  if(bytes.length>MAX)throw new Error("size");return bytes;
 }
-async function unseal(bytes,pass){
+async function unseal(bytes,pass,validate=validateFixture,kind="INVESTMENT02_ENCRYPTED_VAULT"){
   let r;
-  try{r=parse(bytes);if(r.code)return error(r.code)}catch{return error("CorruptedPayload")}
+  try{r=parse(bytes,kind);if(r.code)return error(r.code)}catch{return error("CorruptedPayload")}
   try{
     const key=await keyFor(pass,r.salt,r.e.kdf_iterations);
     const raw=await crypto.subtle.decrypt({name:"AES-GCM",iv:r.nonce,additionalData:enc.encode(canonical(header(r.e)))},key,r.ciphertext);
-    const p=JSON.parse(dec.decode(raw));validateFixture(p);
+    const p=JSON.parse(dec.decode(raw));validate(p);
     return ok({p,key,salt:r.salt,iterations:r.e.kdf_iterations})
   }catch{return error("AuthenticationFailed")} // AEAD cannot distinguish bad passphrase from tampered ciphertext safely
 }
@@ -97,14 +98,23 @@ export class EncryptedMemoryVault extends VaultStoragePort{
 
 // Browser adapter reuses the frozen fixture envelope and derivation rules.
 // Helpers are for storage adapter use only; no session password persisted.
-async function openWithKey(bytes,key,salt,iterations){
+async function openWithKey(bytes,key,salt,iterations,validate=validateFixture,kind="INVESTMENT02_ENCRYPTED_VAULT"){
   let r;
-  try{r=parse(bytes);if(r.code)return error(r.code)}catch{return error("CorruptedPayload")}
+  try{r=parse(bytes,kind);if(r.code)return error(r.code)}catch{return error("CorruptedPayload")}
   try{
     if(r.e.kdf_iterations!==iterations || r.salt.length!==salt.length || r.salt.some((x,i)=>x!==salt[i]))return error("AuthenticationFailed");
     const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:r.nonce,additionalData:enc.encode(canonical(header(r.e)))},key,r.ciphertext);
-    const p=JSON.parse(dec.decode(plain));validateFixture(p);
+    const p=JSON.parse(dec.decode(plain));validate(p);
     return ok(p);
   }catch{return error("AuthenticationFailed")}
 }
 export const fixtureEnvelope=Object.freeze({iterations:ITER,random,keyFor,validateFixture,sealWithKey,unseal,openWithKey});
+
+// Separate authenticated envelope kind and strict domain validator; old fixture codec unchanged.
+export function makeDossierEnvelope(validate){
+  const kind="INVESTMENT02_SYNTHETIC_DOSSIER";
+  return Object.freeze({iterations:ITER,random,keyFor,validateFixture:validate,
+    sealWithKey:(p,key,salt,i)=>sealWithKey(p,key,salt,i,validate,kind),
+    unseal:(bytes,pass)=>unseal(bytes,pass,validate,kind),
+    openWithKey:(bytes,key,salt,i)=>openWithKey(bytes,key,salt,i,validate,kind)});
+}

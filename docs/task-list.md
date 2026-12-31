@@ -75,3 +75,10 @@ P0 A01/A02/A04–A08, P1 A03 (Midrank research only); hysteresis P2 excluded. [C
 
 ## Conditional Wave2 sandbox — separate branch
 T03.01/03/04: fictional 21 entry types across both waves; 126 independent expected-value scenarios, 9 supplementary domain tests and 3 loopback integration tests, same four-question facade and progressive disclosure. T03.05/06 real-data storage, G04 official/independent data, G06 participants, G07/08, G09/10, and T04 payment remain OPEN/BLOCKED. No claim that all M01–07 operational scope is closed. [Evidence](task03-wave2-conditional.md).
+
+## M06/M07 conditional sandbox continuation — 2026-12-31
+| Work | Internal evidence | Open boundary |
+|---|---|---|
+| M06 / T03.05–06 | Separate encrypted dossier, versioned profile choices, 12 fixed portfolio snapshots, journal replay, export/restore, CAS | Browser and actual human tests, multi-user identity and consent, real holdings, independently anchored audit, security gate |
+| M07 / T03.07 | Explicit opt-in synthetic crossing rule; direction, freshness gap, cooldown, deletion and journal | Real feed and scheduling, custom thresholds, concentration alerts, external delivery, legal and customer acceptance |
+No main merge or operational release. Assumed acceptance is a development premise only. See [continuation evidence](task03-wave2-conditional.md#conditional-dossier-and-alerts).

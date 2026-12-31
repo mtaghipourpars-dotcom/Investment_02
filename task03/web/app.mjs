@@ -1,3 +1,4 @@
+import "./dossier-ui.mjs";
 // Presentation adapter only. All valuation and classification comes from the facade.
 // This sandbox contains invented fixture data; no personal records may be entered.
 const $=id=>document.getElementById(id);

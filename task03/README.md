@@ -59,3 +59,6 @@ Actual archive results are non-production retrospective evidence. No Wave 2/new 
 
 ## Conditional wave 2 sandbox branch
 See [release and evidence](../docs/task03-wave2-conditional.md). 21 fictional entry types; original sample remains. No real data, production, or acceptance claim. Main unchanged.
+
+## Conditional dossier release (synthetic only)
+Open the Persian dossier disclosure, unlock with a new test-only password, create a sample, save profile choices and fixed portfolio snapshots, then simulate an opt-in rate crossing. Inspect the journal and export encrypted backup. Restore into an empty dossier. Never use actual customer information. Separate old fixture vault remains available. Domain and transaction model: `node --test test_dossier.mjs test_browser_vault_model.mjs`; actual browser: `python -m unittest test_dossier_browser -v` (two cases; a skip is not a pass). The new journal is not production identity, immutable external audit, or a live alert system.

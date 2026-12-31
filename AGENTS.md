@@ -17,3 +17,6 @@ Owner accepted P0 customer value, data trust, confidentiality and comprehension 
 
 ## Conditional Wave 2 sandbox branch (owner direction 2026-12-30)
 Owner explicitly authorized proceeding on the assumption the three prior activities succeed. This is a hypothetical development premise, NOT acceptance evidence, and authorizes only the isolated branch `sandbox/task03-wave2-conditional` and fictional data. Main acceptance freeze stays unchanged. Actual browser (including new Wave2 checks), human, independent source rights/monitoring, official calendar, legal and security gates remain open. No real data, trade, payment, deployment or commercial claim. No automatic merge.
+
+## Conditional M06/M07 continuation (owner direction 2026-12-31)
+The assumption of successful user/data/security/legal acceptance permits synthetic development only on the same sandbox branch. The dossier is a separate local encrypted journal with fixed scenario snapshots and opt-in simulated price-crossing rules; no real identity, private holdings or server persistence. No acceptance gate is waived. Preserve the original fixture vault and four-question facade. Do not present the local journal as an independently anchored immutable audit log.
