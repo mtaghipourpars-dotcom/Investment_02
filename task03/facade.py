@@ -53,8 +53,8 @@ def _basis(t,state):
     if _TYPES[t][0]=="OPEN_END_FUND":return "FUND_REDEMPTION"
     return "MARKET_CLOSE" if state=="CLOSED" else "FREE_MARKET" if t in ("usd","eur") else "MARKET_MID"
 
-def _observation(t,price,at,cut,basis,session="OPEN",rev="r1"):
-    a=_asset(t)
+def _observation(t,price,at,cut,basis,session="OPEN",rev="r1",asset=None):
+    a=_asset(t) if asset is None else asset
     raw={"asset_id":a["asset_id"],"raw_value":str(price),"raw_currency":"IRR",
          "effective_at":at,"received_at":at,"known_at":at,"price_type":basis,"revision":rev,"session":session}
     return FixtureAdapter({a["asset_id"]:raw}).normalize(raw,a,cut)
@@ -74,7 +74,7 @@ def _entry(e,state,cut):
        "liquidity":None,"as_of":cut,"revision":1,"mode":"SYNTHETIC"}
     validate_holding(h);return h
 
-def _rate_case(t,q,state,cut,calendar,rate=None):
+def _rate_case(t,q,state,cut,calendar,rate=None,asset=None):
     """Build verified fixture for one instrument. Impossible market states rejected."""
     market=_TYPES[t][4];price=_TYPES[t][5] if rate is None else rate
     if market is None or state not in STATES:raise ValueError("asset/state incompatible")
@@ -84,17 +84,18 @@ def _rate_case(t,q,state,cut,calendar,rate=None):
     if state=="CLOSED" and evidence["state"]!="CLOSED":raise ValueError("normal closure unproved")
     if state in ("FRESH","STALE","ANOMALY") and evidence["state"]!="OPEN":raise ValueError("open-session fixture required")
     if evidence["state"]=="UNKNOWN" and state!="MISSING":raise ValueError("calendar coverage unknown")
+    a=_asset(t) if asset is None else asset
     basis=_basis(t,actual);now=z(utc(cut)-timedelta(minutes=5));old="2026-01-01T10:00:00Z"
-    c={"case_id":t+":"+state,"state":state,"asset":_asset(t),"quantity":q,"price_type":basis,
+    c={"case_id":t+":"+state,"state":state,"asset":a,"quantity":q,"price_type":basis,
        "current":None,"last_valid":None,"manual":None,"cut":cut,"owner_scope":OWNER,"max_valuation_age_seconds":259200}
-    if state=="FRESH":c["current"]=_observation(t,price,now,cut,basis)
-    elif state=="STALE":c["current"]=_observation(t,price,old,cut,basis)
+    if state=="FRESH":c["current"]=_observation(t,price,now,cut,basis,asset=a)
+    elif state=="STALE":c["current"]=_observation(t,price,old,cut,basis,asset=a)
     elif state=="ANOMALY":
-        o=_observation(t,price*10,now,cut,basis,rev="bad")
+        o=_observation(t,price*10,now,cut,basis,rev="bad",asset=a)
         o.update(is_anomaly=True,freshness_status="DISAGREEMENT",quality_reason="UNIT_FACTOR_TEN")
-        c["current"]=o;c["last_valid"]=_observation(t,price,old,cut,basis)
+        c["current"]=o;c["last_valid"]=_observation(t,price,old,cut,basis,asset=a)
     elif state=="CLOSED":
-        c["current"]=_observation(t,price,evidence["last_close_at"],cut,basis,session="CLOSED")
+        c["current"]=_observation(t,price,evidence["last_close_at"],cut,basis,session="CLOSED",asset=a)
         c["session_evidence"]="SYNTHETIC_VERIFIED_LAST_CLOSE";c["next_expected_at"]=evidence["next_expected_at"]
     elif state=="MANUAL":
         c["manual"]={"kind":"REFERENCE_RATE","owner_scope":OWNER,"effective_at":cut,"value_irr":price}

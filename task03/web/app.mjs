@@ -57,6 +57,7 @@ function renderValueComparison(perf){
   }
   parent.hidden=false;
 }
+let ledgerActive=false;
 let entries=[],sampleEntries=[],expandedEntries=[],sampleMode=true,state="FRESH",busy=false,sequence=0;
 function normalizeDigits(value){return value.trim().replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-0x6f0)).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x660)).replace(/٫/g,".").replace(/٬/g,"");}
 function toggleAdvancedAssets(){
@@ -105,10 +106,10 @@ function renderSummary(data){
   renderAllocationChart(...lastAllocation);
   const details=clear("holding-details");for(const item of p.holdings??[]){const li=add("li",details);add("strong",li,(item.label??assetNames[item.asset_type]??classNames[item.asset_class]??"دارایی نمونه")+" — "+irrToToman(item.value_irr)+(Number.isSafeInteger(item.value_irr)?" تومان":""));add("small",li,[item.status_label,item.warning,item.state_exception,showDate(item.as_of)].filter(Boolean).join("؛ "));}
   if(!details.children.length)add("li",details,"دارایی وارد نشده.");
-  txt("performance-value",Number.isSafeInteger(perf.value_change_irr)?irrToToman(perf.value_change_irr)+" تومان تغییر ارزش":"داده کافی نیست");
+  txt("performance-value",perf.status==="LEDGER"?(Number.isSafeInteger(perf.economic_gain_irr)?irrToToman(perf.economic_gain_irr)+" تومان سود / زیان ثبت‌شده":"سود / زیان کامل نامعلوم"):Number.isSafeInteger(perf.value_change_irr)?irrToToman(perf.value_change_irr)+" تومان تغییر ارزش":"داده کافی نیست");
   txt("performance-label",perf.label);txt("performance-period",perf.start_at&&perf.end_at?"از "+showDate(perf.start_at)+" تا "+showDate(perf.end_at):"");
   renderValueComparison(perf);
-  const comps=clear("comparators");for(const c of perf.comparators??[]){const row=add("div",comps,null,"comparison-row");add("strong",row,c.label??assetNames[c.asset_type]??"معیار");const value=Number.isSafeInteger(c.delta_units_scaled)&&Number.isSafeInteger(c.scale)&&c.scale>0?fmt.format(c.delta_units_scaled/c.scale)+(c.asset_type==="gold"?" گرم":" دلار")+" تغییر معادل":"نامعلوم";add("span",row,value);}
+  const comps=clear("comparators");for(const c of perf.comparators??[]){const row=add("div",comps,null,"comparison-row");add("strong",row,c.label??assetNames[c.asset_type]??"معیار");const value=Number.isSafeInteger(c.delta_units_scaled)&&Number.isSafeInteger(c.scale)&&c.scale>0?fmt.format(c.delta_units_scaled/c.scale)+(c.asset_type==="gold"?" گرم":" دلار")+" تغییر معادل":"نامعلوم";add("span",row,perf.status==="LEDGER"&&Number.isSafeInteger(c.current_units_scaled)?fmt.format(c.current_units_scaled/c.scale)+(c.asset_type==="gold"?" گرم":" دلار")+" معادل ارزش فعلی":value);}
   const overview=clear("market-quality-overview");const marketTitles={precious:"طلا و سکه",fx:"ارز و تتر",securities:"بورس و صندوق‌ها"};
   for(const g of market.quality_overview??[]){const tile=add("div",overview,null,"market-quality-tile");add("strong",tile,marketTitles[g.group]);add("b",tile,fmt.format(g.current+g.closed)+" از "+fmt.format(g.total)+" نرخ نمونه");add("small",tile,fmt.format(g.current)+" تازه · "+fmt.format(g.closed)+" بازار بسته · "+fmt.format(g.delayed)+" با تأخیر · "+fmt.format(g.unavailable)+" ناموجود");}
   txt("market-label",market.label);const items=clear("market-items");for(const i of market.items??[]){const row=add("div",items,null,"market-item");add("strong",row,i.label??assetNames[i.asset_type]??"بازار نمونه");add("div",row,Number.isSafeInteger(i.rate_irr)?irrToToman(i.rate_irr)+" تومان / "+(i.asset_type==="gold"?"گرم":i.asset_type==="coin"?"سکه":"واحد"):"نرخ نامعلوم");const hasHistoryCoverage=Number.isSafeInteger(i.expected_days)&&i.expected_days>0&&Number.isSafeInteger(i.sample_count)&&i.sample_count>=0&&i.sample_count<=i.expected_days;
@@ -135,13 +136,13 @@ function renderSummary(data){
 function updateStateExplanation(){const a=stateText[state];txt("data-explanation",a[0]+" — "+a[1]);$("data-state").value=state}
 function setBusy(next){busy=next;$("questions").setAttribute("aria-busy",String(next));for(const id of ["clear-entries","load-sample","load-expanded","advanced-assets-toggle","data-state","asset","amount"])$(id).disabled=next;$("quick-form").querySelector("button[type=submit]").disabled=next;for(const b of $("entry-list").querySelectorAll("button"))b.disabled=next;}
 async function change(next,isSample,nextState,message){
-  if(busy)return false;setBusy(true);
-  try{const response=await fetch("/api/summary",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({entries:isSample?null:next,state:nextState}),cache:"no-store"});if(!response.ok)throw new Error("failed");renderSummary(await response.json());entries=next.map(x=>({...x}));sampleMode=isSample;state=nextState;$("request-error").hidden=true;$("questions").classList.remove("unavailable");renderEntries();updateStateExplanation();if(message)txt("entry-status",message);return true;}
+  if(busy||ledgerActive)return false;setBusy(true);
+  try{const response=await fetch("/api/summary",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({entries:isSample?null:next,state:nextState}),cache:"no-store"});if(!response.ok)throw new Error("failed");const payload=await response.json();if(ledgerActive)return false;renderSummary(payload);entries=next.map(x=>({...x}));sampleMode=isSample;state=nextState;$("request-error").hidden=true;$("questions").classList.remove("unavailable");renderEntries();updateStateExplanation();if(message)txt("entry-status",message);return true;}
   catch{clear("market-quality-overview");document.dispatchEvent(new Event("sarang-summary-error"));$("request-error").hidden=false;$("questions").classList.add("unavailable");updateStateExplanation();txt("entry-status","ثبت یا محاسبه انجام نشد؛ تغییری اعمال نشد.");return false;}
   finally{setBusy(false)}
 }
 $("quick-form").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;try{const type=$("asset").value,amount=amountInput(type,$("amount").value);let id;do{id="entry-"+(++sequence)}while(entries.some(x=>x.id===id));if(await change([...entries,{id,asset_type:type,amount}],false,state,"دارایی نمونه ثبت شد؛ خلاصه سرمایه به‌روز شد."))$("amount").value="";}catch(e){txt("entry-status",e.message)}});
-$("start").addEventListener("click",()=>{$("entry").hidden=false;$("asset").focus()});$("hide-entry").addEventListener("click",()=>{$("entry").hidden=true;$("assets-add").focus()});$("advanced-assets-toggle").addEventListener("click",toggleAdvancedAssets);$("asset").addEventListener("change",()=>{$("amount").value="";updateAmount()});
+$("start").addEventListener("click",()=>{if(!ledgerActive){$("entry").hidden=false;$("asset").focus()}});$("hide-entry").addEventListener("click",()=>{$("entry").hidden=true;$("assets-add").focus()});$("advanced-assets-toggle").addEventListener("click",toggleAdvancedAssets);$("asset").addEventListener("change",()=>{$("amount").value="";updateAmount()});
 $("data-state").addEventListener("change",()=>{const next=$("data-state").value;if(Object.hasOwn(stateText,next))change(entries,sampleMode,next)});
 $("load-sample").addEventListener("click",()=>change(sampleEntries,true,state,"سبد نمونه بازگردانده شد."));$("load-expanded").addEventListener("click",()=>change(expandedEntries,false,state,"نمونه کامل دارایی‌ها بارگذاری شد؛ اعداد فرضی هستند."));
 $("clear-entries").addEventListener("click",()=>change([],false,state,"سبد خالی آماده ثبت دارایی فرضی است."));
@@ -169,4 +170,9 @@ $("vault-persist").addEventListener("click",()=>vaultAction(async v=>{const r=aw
 $("vault-delete").addEventListener("click",()=>{if(confirm("شناسه نمونه رمزدار حذف شود؟"))vaultAction(async v=>{const r=await v.remove(expectedRevision());if(r.ok)observedRevision=null;return message(r,"شناسه نمونه حذف شد.")})});
 
 // Backend adapter receives only a copy of the active synthetic input.
-export function backendEntries(){if(busy)throw Error("busy");return {entries:sampleMode?null:structuredClone(entries),state}}
+export function backendEntries(){if(ledgerActive)throw Error("ledger active");if(busy)throw Error("busy");return {entries:sampleMode?null:structuredClone(entries),state}}
+
+export function isLedgerActive(){return ledgerActive}
+export function showLedger(data){ledgerActive=true;state=data.state;renderSummary(data);updateStateExplanation();$("entry").hidden=true;$("request-error").hidden=true;$("questions").classList.remove("unavailable")}
+export async function showTraining(){ledgerActive=false;await change(sampleEntries,true,"FRESH","سبد آموزشی مستقل بارگذاری شد.")}
+export function clearLedger(){ledgerActive=true;document.dispatchEvent(new Event("sarang-summary-error"));$("holding-details").replaceChildren();$("allocation").replaceChildren();$("allocation-chart").hidden=true;for(const id of ["total","coverage","performance-value","performance-label","wealth-info","risk-label","comparators","concentration","liquidity","liquidity-details","value-comparison"])$(id).replaceChildren();ledgerActive=false;showTraining()}

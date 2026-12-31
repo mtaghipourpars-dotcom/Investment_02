@@ -18,3 +18,13 @@
 @media(max-width:350px){.fit-form-grid,.meta-row .fit-form-grid{grid-template-columns:1fr}.out-results{grid-template-columns:1fr}}
 
 .market-quality-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 20px}.market-quality-tile{padding:14px;border:1px solid var(--border,#bfc9ce);border-radius:14px;display:grid;gap:6px;min-width:0}.market-quality-tile b{font-size:1.04rem}.market-quality-tile small{line-height:1.7}.consent-line{display:flex;align-items:flex-start;gap:8px;line-height:1.8;margin:12px 0}.consent-line input{flex:0 0 auto;margin-top:8px}.market-quality-grid:empty{display:none}#profile-axes{margin-top:16px}#dossier-assessment-rows li{overflow-wrap:anywhere}@media(max-width:600px){.market-quality-grid{grid-template-columns:repeat(1,minmax(0,1fr))}}
+
+/* Investment ledger uses the existing theme tokens and progressive disclosure. */
+#ledger-panel{margin-bottom:1.2rem}#ledger-panel h3{margin-top:1.2rem}
+.ledger-form{display:grid;gap:12px;padding:14px 0;border-bottom:1px solid var(--border,#b5c6cf)}
+.ledger-positions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.ledger-position{border:1px solid var(--border,#b5c6cf);border-radius:14px;padding:15px;min-width:0;display:grid;gap:8px}
+.ledger-position strong{font-size:1.1rem}.ledger-position dl{display:grid;grid-template-columns:1fr auto;gap:7px;margin:0}.ledger-position dd{margin:0;text-align:end;overflow-wrap:anywhere}
+.ledger-position details{margin-top:6px}.ledger-position small{display:block}.ledger-position dt{opacity:.85}
+#ledger-panel .asset-summary{margin:12px 0}#ledger-panel select,#ledger-panel input{max-width:100%;min-width:0}
+#ledger-panel .section-head{flex-wrap:wrap}

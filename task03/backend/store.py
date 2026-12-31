@@ -96,10 +96,15 @@ class Store:
             c.execute('DELETE FROM sessions WHERE owner=? AND hash=?',(owner,digest(t.encode())));self.event(c,owner,'SESSION_REVOKED',0)
     def current(self,c,owner):
         return c.execute('SELECT COALESCE(MAX(revision),0) FROM versions WHERE owner=?',(owner,)).fetchone()[0]
-    def save(self,owner,expected,key,raw,record):
+    def save(self,owner,expected,key,raw,record,*,ledger_revision=None,session_token=None):
         if type(expected) is not int or expected<0 or not isinstance(key,str) or not re.fullmatch(r'[A-Za-z0-9_-]{16,80}',key):raise Fault(400,'INVALID_REVISION_OR_KEY')
         fp=hmac.digest(self.auditkey,canonical(raw),'sha256').hex()
         with self.connect(True) as c:
+            if ledger_revision is not None:
+                from .ledger_store import _auth,_load
+                _auth(self,c,owner,session_token)
+                data,_=_load(self,c,owner)
+                if len(data)!=ledger_revision:raise Fault(409,'REVISION_CONFLICT')
             old=c.execute('SELECT * FROM requests WHERE owner=? AND key=?',(owner,key)).fetchone()
             if old:
                 if not hmac.compare_digest(old['fingerprint'],fp):raise Fault(409,'IDEMPOTENCY_CONFLICT')
@@ -149,7 +154,8 @@ class Store:
     def erase(self,owner):
         with self.connect(True) as c:c.execute('DELETE FROM users WHERE id=?',(owner,))
     def rule(self,owner,instrument,direction,threshold):
-        if instrument not in ('usd','gold','coin') or direction not in ('ABOVE','BELOW') or type(threshold) is not int or not 0<threshold<10**13:raise Fault(400,'INVALID_RULE')
+        from .instrument_master import CATALOG
+        if not isinstance(instrument,str) or instrument not in CATALOG or CATALOG[instrument]['manual'] or instrument=='eur' or direction not in ('ABOVE','BELOW') or type(threshold) is not int or not 0<threshold<10**13:raise Fault(400,'INVALID_RULE')
         rid=secrets.token_hex(16)
         with self.connect(True) as c:
             if c.execute('SELECT COUNT(*) FROM alerts WHERE owner=?',(owner,)).fetchone()[0]>=20:raise Fault(409,'RULE_LIMIT')

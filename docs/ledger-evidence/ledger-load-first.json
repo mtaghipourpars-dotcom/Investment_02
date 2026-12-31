@@ -1,0 +1,134 @@
+{
+  "users": 1000,
+  "peak_client_tasks_in_flight": 1000,
+  "elapsed_seconds": 17.932,
+  "http_status": {
+    "200": 980,
+    "400": 20
+  },
+  "errors": [
+    [
+      0,
+      "sale",
+      400
+    ],
+    [
+      5,
+      "sale",
+      400
+    ],
+    [
+      10,
+      "sale",
+      400
+    ],
+    [
+      8,
+      "sale",
+      400
+    ],
+    [
+      11,
+      "sale",
+      400
+    ],
+    [
+      12,
+      "sale",
+      400
+    ],
+    [
+      6,
+      "sale",
+      400
+    ],
+    [
+      4,
+      "sale",
+      400
+    ],
+    [
+      18,
+      "sale",
+      400
+    ],
+    [
+      15,
+      "sale",
+      400
+    ],
+    [
+      14,
+      "sale",
+      400
+    ],
+    [
+      16,
+      "sale",
+      400
+    ],
+    [
+      13,
+      "sale",
+      400
+    ],
+    [
+      7,
+      "sale",
+      400
+    ],
+    [
+      3,
+      "sale",
+      400
+    ],
+    [
+      9,
+      "sale",
+      400
+    ],
+    [
+      19,
+      "sale",
+      400
+    ],
+    [
+      2,
+      "sale",
+      400
+    ],
+    [
+      17,
+      "sale",
+      400
+    ],
+    [
+      1,
+      "sale",
+      400
+    ]
+  ],
+  "read": {
+    "n": 950,
+    "p50_ms": 9636.2,
+    "p95_ms": 16499.1,
+    "max_ms": 17231.6
+  },
+  "sale": {
+    "n": 20,
+    "p50_ms": 17766.8,
+    "p95_ms": 17903.0,
+    "max_ms": 17911.1
+  },
+  "market": {
+    "n": 30,
+    "p50_ms": 1608.3,
+    "p95_ms": 1658.5,
+    "max_ms": 1683.7
+  },
+  "verified_positions": 980,
+  "verified_audit_chains": 980,
+  "read_slo_2s_pass": false,
+  "functional_pass": false,
+  "workload": "950 ledger reads, 20 partial/full sales, 30 shared market reads; fixture seeded sessions, not simultaneous logins"
+}

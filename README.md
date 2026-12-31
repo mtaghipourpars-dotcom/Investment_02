@@ -51,3 +51,10 @@ Integrated market, investor, assets, fit, encrypted synthetic assessment history
 
 ## Backend integrated (isolated synthetic branch)
 [Run, architecture, API and acceptance evidence](docs/backend-integrated.md). New local server with authenticated per-account history and shared calculations; live/real-data and commercial gates remain OPEN.
+
+## هسته مالی یکپارچه — شاخه داخلی sandbox/backend-integrated
+
+نسخه دفتر سرمایه‌گذاری v2 از اجرای نمونه آموزشی جدا شده است. در حالت سرور محلی، پس از ساخت/ورود حساب **کاملاً فرضی**، در «دارایی‌های من» ابزار مشخص، خرید/فروش، مانده افتتاحیه، ثبت جریان وجه و اصلاحات را ثبت کنید. قیمت‌های ابزارهای آزمایشی مستقل‌اند؛ ارزش و سود/زیان از دفتر رمزنگاری‌شده بازسازی می‌شوند؛ ارزیابی توصیفی و پرونده تاریخچه به نسخه همان دفتر متصل‌اند.
+
+[معماری و تحلیل شکاف](docs/instrument-portfolio-ledger-architecture.md) · [پیاده‌سازی، روش اجرا، شواهد و حدود پذیرش](docs/instrument-ledger-implementation.md).
+هیچ داده واقعی مشتری/بازار، معامله، استقرار یا پذیرش تجاری مجاز نیست.

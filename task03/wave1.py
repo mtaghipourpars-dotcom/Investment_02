@@ -53,7 +53,7 @@ def _case_for(h, case, cut):
             raise ValueError("manual reference must be isolated")
     return case
 
-def _summarize(holdings, cases, cut, owner_scope, allowed_classes):
+def _summarize(holdings, cases, cut, owner_scope, allowed_classes, missing_manual=()):
     """Cases keyed by holding_id; per-asset allocation groups holding values.
     No balance inferred from absent data; total_value_known_irr is never net worth.
     """
@@ -97,6 +97,19 @@ def _summarize(holdings, cases, cut, owner_scope, allowed_classes):
             group["values"].append(amount)
     if set(cases) - seen:
         raise ValueError("case without holding")
+    # New ledger may know ownership without knowing the private estimate. Never
+    # fabricate a zero/manual holding to pass the frozen v1 exactly-one contract.
+    for missing in missing_manual:
+        if set(missing)!={"holding_id","asset"}:raise ValueError("missing manual shape")
+        hid=missing["holding_id"];a=validate_asset(missing["asset"]);aid=a["asset_id"]
+        if hid in seen or a["asset_class"] not in {"PROPERTY","VEHICLE"}:raise ValueError("missing manual scope")
+        seen.add(hid)
+        rows.append({"holding_id":hid,"asset_id":aid,"asset_class":a["asset_class"],"value_irr":None,"unit":a["unit"],"quantity":None,
+          "as_of":None,"status":"MISSING","status_label":LABELS["MISSING"],"coverage":"UNKNOWN","valuation_basis":None,
+          "warning":"برآورد شخصی هنوز ثبت نشده است","market_history":"DISABLED","last_verified":None,"unknown_label":LABELS["MISSING"]})
+        group=assets.setdefault(aid,{"asset":a,"values":[],"holding_count":0,"valued_count":0})
+        if group["asset"]!=a:raise ValueError("inconsistent asset identity")
+        group["holding_count"]+=1
     vals={aid:total_irr(g["values"]) if g["valued_count"] else None for aid,g in assets.items()}
     allocation=shares(vals)
     groups=[]
@@ -125,6 +138,6 @@ def _summarize(holdings, cases, cut, owner_scope, allowed_classes):
 def summarize_wave1(holdings, cases, cut, owner_scope=OWNER):
     return _summarize(holdings,cases,cut,owner_scope,WAVE1_CLASSES)
 
-def summarize_portfolio(holdings,cases,cut,owner_scope=OWNER):
+def summarize_portfolio(holdings,cases,cut,owner_scope=OWNER,*,missing_manual=()):
     """Same hardened projection, expanded fixture classes only."""
-    return _summarize(holdings,cases,cut,owner_scope,WAVE1_CLASSES | {"EQUITY","ETF","OPEN_END_FUND"})
+    return _summarize(holdings,cases,cut,owner_scope,WAVE1_CLASSES | {"EQUITY","ETF","OPEN_END_FUND"},missing_manual)

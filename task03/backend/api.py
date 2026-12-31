@@ -7,6 +7,8 @@ from fastapi import FastAPI,Request
 from fastapi.responses import Response,JSONResponse
 from starlette.concurrency import run_in_threadpool
 from .store import Store,Fault,MODE
+from . import ledger_store
+from .instrument_master import search,ACCOUNTS,ACCOUNT_LABELS,ACTIONS,CATALOG_VERSION,public_quotes
 from facade import evaluate,sample_entries,expanded_entries,public_market
 from web_server import STATIC,CSP,STATES,ROOT
 
@@ -44,7 +46,7 @@ def create_app(directory,port=PORT):
         app.state.read_limiter=anyio.CapacityLimiter(2)
         try:yield
         finally:store.close()
-    app=FastAPI(docs_url=None,redoc_url=None,openapi_url=None,lifespan=lifespan);store=Store(directory);app.state.store=store
+    app=FastAPI(docs_url=None,redoc_url=None,openapi_url=None,lifespan=lifespan);store=Store(directory);app.state.store=store;ledger_store.install(store)
     origin=f'http://127.0.0.1:{port}';host=f'127.0.0.1:{port}'
     headers={'Content-Security-Policy':CSP,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Permissions-Policy':'camera=(), microphone=(), geolocation=(), payment=()','Cross-Origin-Resource-Policy':'same-origin'}
     limit_lock=threading.Lock();attempts={}
@@ -95,8 +97,58 @@ def create_app(directory,port=PORT):
         h=req.headers.get('authorization','')
         return h[7:] if h.startswith('Bearer ') else ''
     def owner(req):return store.authenticate(bearer(req))
+    @app.get('/api/backend/instruments')
+    def instruments(req:Request,q:str=""):
+        owner(req)
+        try:return {"mode":MODE,"catalog_version":CATALOG_VERSION,"instruments":ledger_store.indexed_search(store,q),"accounts":[{"id":a,"label":ACCOUNT_LABELS[a]} for a in ACCOUNTS],"actions":list(ACTIONS.values())}
+        except ValueError:raise Fault(400,"INVALID_QUERY")
+    @app.get('/api/backend/instrument-quotes')
+    def instrument_quotes(req:Request,state:str="FRESH"):
+        owner(req)
+        if state not in STATES:raise Fault(400,'INVALID_STATE')
+        return {'mode':MODE,'quotes':public_quotes(state),'customer_eligible':False}
+    @app.get('/api/backend/ledger/legacy-preview')
+    def legacy_preview(req:Request):
+        u=owner(req);record=store.read(u)['record']
+        if not record or record.get('ledger_revision') is not None:return {'entries':[],'automatic_migration':False}
+        entries=record.get('inputs',{}).get('entries')
+        if entries is None:entries=sample_entries()
+        return {'automatic_migration':False,'entries':[{'legacy_id':e['id'],'asset_type':e['asset_type'],'amount':e['amount'],
+            'status':'UNRESOLVED_LEGACY_ASSET' if e['asset_type']=='equity_sample' or e['asset_type'].startswith(('etf_','fund_')) else 'OPENING_REQUIRES_CONFIRMATION',
+            'cost_irr':None} for e in entries]}
+    @app.get('/api/backend/ledger')
+    async def ledger(req:Request,state:str="FRESH"):
+        return await anyio.to_thread.run_sync(lambda:ledger_store.read_authenticated(store,bearer(req),state),limiter=app.state.read_limiter)
+    @app.get('/api/backend/ledger/versions/{revision}')
+    def ledger_version(req:Request,revision:int):
+        return ledger_store.read(store,owner(req),revision=revision)
+    @app.post('/api/backend/ledger/events')
+    async def ledger_event(req:Request):
+        u=await run_in_threadpool(owner,req);d=await body(req,('expected_revision','request_id','event','synthetic_consent'))
+        if d['synthetic_consent'] is not True:raise Fault(400,'CONSENT_REQUIRED')
+        return await run_in_threadpool(ledger_store.append,store,u,bearer(req),d['expected_revision'],d['request_id'],d['event'])
+    @app.post('/api/backend/ledger/assessment')
+    async def ledger_assessment(req:Request):
+        u=await run_in_threadpool(owner,req)
+        d=await body(req,('expected_revision','ledger_revision','request_id','state','profile','metadata','synthetic_consent'))
+        if d['synthetic_consent'] is not True:raise Fault(400,'CONSENT_REQUIRED')
+        if type(d['ledger_revision']) is not int or type(d['metadata']) is not dict or len(d['metadata'])>100:raise Fault(400,'INVALID_INPUT')
+        def work():
+            r=ledger_store.read(store,u,d['state'])
+            if r['revision']!=d['ledger_revision']:raise Fault(409,'REVISION_CONFLICT')
+            summary=r['summary'];ids={h['holding_id'] for h in summary['portfolio']['holdings']}
+            if not set(d['metadata'])<=ids:raise Fault(400,'INVALID_INPUT')
+            try:
+                p=subprocess.run(['node',str(ENGINE)],input=json.dumps({'summary':summary,'metadata':d['metadata'],'profile':d['profile']},ensure_ascii=False),encoding='utf-8',capture_output=True,timeout=10)
+                if p.returncode!=0:raise ValueError()
+                result=json.loads(p.stdout)
+            except (ValueError,TypeError,KeyError):raise Fault(400,'INVALID_ASSESSMENT')
+            except subprocess.TimeoutExpired:raise Fault(503,'ENGINE_TIMEOUT')
+            record={'mode':MODE,'ledger_revision':r['revision'],'catalog_version':r['catalog_version'],'inputs':{'state':d['state'],'profile':d['profile'],'metadata':d['metadata']},'summary':summary,'assessment':result['assessment'],'fit':result['fit']}
+            return store.save(u,d['expected_revision'],d['request_id'],d,record,ledger_revision=r['revision'],session_token=bearer(req))
+        return await anyio.to_thread.run_sync(work,limiter=app.state.engine_limiter)
     @app.get('/api/backend/health')
-    def health():return {'mode':MODE,'backend':'1.0','live_data':False,'real_payment':False,'personal_allocation':'BLOCKED_BY_GATE'}
+    def health():return {'mode':MODE,'backend':'2.0-ledger','live_data':False,'real_payment':False,'personal_allocation':'BLOCKED_BY_GATE'}
     @app.get('/api/sample')
     def sample():return {'entries':sample_entries(),'expanded_entries':expanded_entries(),'mode':MODE}
     @app.post('/api/summary')
@@ -170,7 +222,7 @@ def create_app(directory,port=PORT):
     def remove(req:Request,rid:str):store.remove_rule(owner(req),rid);return {'ok':True}
     @app.post('/api/backend/monitor')
     def monitor(req:Request):
-        u=owner(req);m=market('FRESH');return {'notices':store.poll(u,m['items'],'2026-01-05T07:30:00Z'),'mode':MODE}
+        u=owner(req);m=market('FRESH');return {'notices':store.poll(u,m['items']+public_quotes('FRESH'),'2026-01-05T07:30:00Z'),'mode':MODE}
     @app.post('/api/backend/checkout')
     async def checkout(req:Request):
         u=await run_in_threadpool(owner,req);d=await body(req,('plan',));return await run_in_threadpool(store.checkout,u,d['plan'])

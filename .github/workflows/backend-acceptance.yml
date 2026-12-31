@@ -25,7 +25,7 @@ jobs:
         run: |
           set -euo pipefail
           py="$RUNNER_TEMP/backend-venv/bin/python"
-          (cd task03 && "$py" -m unittest test_contract test_qa test_wave1 test_chaos test_four_questions test_wave2 test_web_server test_wave2_http test_release_boundary test_dossier_fixture test_repository_fund_audit test_tsetmc_replay test_market_overview backend.test_backend backend.test_research_solver backend.test_source_transport) 2>&1 | tee "$RUNNER_TEMP/backend-evidence/task03.txt"
+          (cd task03 && "$py" -m unittest test_contract test_qa test_wave1 test_chaos test_four_questions test_wave2 test_web_server test_wave2_http test_release_boundary test_dossier_fixture test_repository_fund_audit test_tsetmc_replay test_market_overview backend.test_backend backend.test_research_solver backend.test_source_transport backend.test_ledger) 2>&1 | tee "$RUNNER_TEMP/backend-evidence/task03.txt"
           (cd task02 && "$py" -m unittest discover) 2>&1 | tee "$RUNNER_TEMP/backend-evidence/task02.txt"
           node --test task03/test*.mjs 2>&1 | tee "$RUNNER_TEMP/backend-evidence/node.txt"
       - name: Actual Chrome
@@ -35,7 +35,7 @@ jobs:
           export INVESTMENT02_BROWSER_EVIDENCE="$RUNNER_TEMP/backend-evidence"
           cd task03
           "$RUNNER_TEMP/backend-venv/bin/python" test_experience.py 2>&1 | tee "$RUNNER_TEMP/backend-evidence/browser-old.txt"
-          "$RUNNER_TEMP/backend-venv/bin/python" -m unittest backend.test_browser -v 2>&1 | tee "$RUNNER_TEMP/backend-evidence/browser-backend.txt"
+          "$RUNNER_TEMP/backend-venv/bin/python" -m unittest backend.test_browser backend.test_ledger_browser -v 2>&1 | tee "$RUNNER_TEMP/backend-evidence/browser-backend.txt"
           ! grep -qi 'skipped' "$RUNNER_TEMP/backend-evidence/browser-old.txt"
       - name: 1000 distinct authenticated sessions
         shell: bash
@@ -43,6 +43,12 @@ jobs:
           set -euo pipefail
           cd task03
           "$RUNNER_TEMP/backend-venv/bin/python" -m backend.load_test > "$RUNNER_TEMP/backend-evidence/load.json"
+      - name: 1000 distinct authenticated ledger sessions
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd task03
+          "$RUNNER_TEMP/backend-venv/bin/python" -m backend.ledger_load > "$RUNNER_TEMP/backend-evidence/ledger-load.json"
       - name: Evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

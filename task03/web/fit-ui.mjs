@@ -54,7 +54,7 @@ function renderMeta(){
 document.addEventListener('sarang-summary',e=>{
  const prior=summary?.portfolio?.holdings??[];summary=e.detail;
  // Drop metadata if a holding ID is removed or its instrument/quantity/value has changed.
- for(const id of Object.keys(metadata)){const before=prior.find(x=>x.holding_id===id),after=summary.portfolio.holdings.find(x=>x.holding_id===id);if(!after||before&&(before.asset_type!==after.asset_type||before.quantity!==after.quantity||before.value_irr!==after.value_irr))delete metadata[id]}
+ for(const id of Object.keys(metadata)){const before=prior.find(x=>x.holding_id===id),after=summary.portfolio.holdings.find(x=>x.holding_id===id);if(!after||before&&(before.asset_type!==after.asset_type||before.instrument_id!==after.instrument_id))delete metadata[id];else if(before&&(before.quantity!==after.quantity||before.value_irr!==after.value_irr)){if(after.instrument_id){metadata[id].proceeds=null;metadata[id].availableMonth=null}else delete metadata[id]}}
  renderMeta();render()
 });
 document.addEventListener('sarang-summary-error',()=>{summary=null;metadata=Object.create(null);renderMeta();render()});
@@ -106,3 +106,19 @@ function drawOutlook(){
 }
 $('outlook-form').addEventListener('submit',e=>{e.preventDefault();drawOutlook()});$('out-real').addEventListener('change',drawOutlook);
 drawOutlook();render();
+
+export function restoreLedgerProfile(a){
+ if(!a||!summary)return;
+ try{
+  profile=validateProfile(structuredClone(a.profile));metadata=Object.create(null);
+  const fields={'fp-horizon':profile.horizon,'fp-access':profile.access,'fp-unit':profile.goalUnit,'fp-goal':profile.goalAmount??'','fp-debt':profile.debt===null?'':String(profile.debt/10),'fp-capacity':profile.capacity??'','fp-tolerance':profile.tolerance,'fp-knowledge':profile.knowledge,'fp-behavior':profile.behavior,'fp-income':profile.income,'fp-ob':profile.obligations===null?'':profile.obligations.length?'has':'none'};
+  for(let i=1;i<=2;i++){const o=profile.obligations?.[i-1];fields['fp-o'+i]=o?String(o.amount/10):'';fields['fp-m'+i]=o?String(o.month):''}
+  for(const [id,value] of Object.entries(fields))$(id).value=String(value);
+  $('fp-ob-fields').hidden=fields['fp-ob']!=='has';
+  for(const {id,...m} of a.metadata??[]){const current=summary.portfolio.holdings.find(h=>h.holding_id===id),old=a.summary?.portfolio?.holdings?.find(h=>h.holding_id===id);if(!current||!old||current.asset_type!==old.asset_type)continue;
+   if(current.quantity!==old.quantity||current.value_irr!==old.value_irr){m.proceeds=null;m.availableMonth=null}
+   metadata[id]=m;
+  }
+  revision++;text('fp-status','پروفایل ثبت‌شده پرونده بازیابی شد؛ فرض‌های نقدشوندگی تغییرکرده نیازمند بررسی مجدد هستند.');renderMeta();render();renderProfileAxes();
+ }catch{clearDraft()}
+}

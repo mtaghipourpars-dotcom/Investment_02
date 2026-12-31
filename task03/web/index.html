@@ -35,7 +35,7 @@
 <article class="fit-preview"><div class="fit-icon icon-fit" aria-hidden="true"></div><div class="fit-text"><h2>تناسب سرمایه با شرایط شما</h2><p id="fit-home-summary">شرایط نمونه را تکمیل کنید تا نقدینگی، ریسک و تمرکز را در کنار هم ببینید.</p></div><a class="outline" href="#fit" data-route="fit">بررسی تناسب <span aria-hidden="true">←</span></a></article>
 </div>
 <div class="view" data-view="market" hidden><div class="page-heading"><div><h1>بازارها</h1><p>قیمت‌ها را با سابقه و کیفیت داده در کنار هم ببینید.</p></div></div>      <article class="panel" aria-labelledby="market-title">
-        <h2 id="market-title">در بازار چه می‌گذرد؟</h2><p class="caption">مقایسه با حدود سه ماه اخیر؛ نه پیش‌بینی قیمت یا پیشنهاد معامله.</p><p id="market-label" class="muted"></p><div id="market-quality-overview" class="market-quality-grid" aria-label="پوشش نرخ‌های نمونه"></div><div id="market-items" class="market-items"></div><details><summary>بورس، صندوق‌ها و سایر سکه‌ها (نمونه)</summary><div id="extended-market"></div></details>
+        <h2 id="market-title">در بازار چه می‌گذرد؟</h2><p class="caption">مقایسه با حدود سه ماه اخیر؛ نه پیش‌بینی قیمت یا پیشنهاد معامله.</p><p id="market-label" class="muted"></p><div id="market-quality-overview" class="market-quality-grid" aria-label="پوشش نرخ‌های نمونه"></div><div id="market-items" class="market-items"></div><details><summary>بورس، صندوق‌ها و سایر سکه‌ها (نمونه)</summary><div id="extended-market"></div></details><details id="ledger-market-details" hidden><summary>نرخ اختصاصی ابزارها و نمادهای نمونه</summary><div id="ledger-market-quotes" class="ledger-positions"></div></details>
       </article>
 <a class="text-link standalone" href="#quality" data-route="quality">چرا بعضی نرخ‌ها قابل استفاده نیستند؟ ←</a></div>
 <div class="view" data-view="investor" hidden><div class="page-heading"><div><h1>شناخت من</h1><p>شرایط سرمایه‌گذاری و پرونده نمونه شما.</p></div></div><div class="profile-intro"><div><span class="pillar-icon icon-person" aria-hidden="true"></span><h2>شناخت اولیه</h2><p>سه پرسش ساده درباره افق زمانی، آشنایی مالی و نیاز نقدی. آزمون کامل ریسک و رفتار مالی هنوز اعتبارسنجی نشده است.</p></div><div class="profile-mini"><span>اهداف زمانی</span><span>دانش مالی</span><span>نیاز به پول نقد</span></div></div>    <article class="panel fit-profile"><div class="section-head"><div><h2>شرایط مالی و هدف من</h2><p class="caption">فقط اطلاعات فرضی؛ فرم موقت است. برای ثبت نسخه و تاریخچه، آن را در پرونده رمزدار ذخیره کنید.</p></div><button id="fit-load-example" class="outline" type="button">بارگذاری شرایط نمونه</button></div>
@@ -89,8 +89,44 @@
       </div>
     </details>
 </div>
-<div class="view" data-view="assets" hidden><div class="page-heading"><div><h1>دارایی‌های من</h1><p>ارزش معلوم، عملکرد و امکان تبدیل دارایی به پول.</p></div><button class="primary" id="assets-add" type="button">＋ ثبت دارایی</button></div>    <section class="panel quick-entry" id="entry" hidden aria-labelledby="entry-title">
-      <div class="section-head"><h2 id="entry-title">ثبت دارایی فرضی</h2><button class="quiet" id="hide-entry" type="button">بستن</button></div>
+<div class="view" data-view="assets" hidden><div class="page-heading"><div><h1>دارایی‌های من</h1><p>ارزش معلوم، عملکرد و امکان تبدیل دارایی به پول.</p></div><button class="primary" id="assets-add" type="button">＋ ثبت دارایی</button></div>    <section class="panel" id="ledger-access" hidden><div class="section-head"><div><h2>دفتر سرمایه‌گذاری من</h2><p class="caption">برای ثبت نماد، قیمت خرید و سوابق، وارد حساب آزمایشی شوید. سبد بدون حساب صرفاً نمونه آموزشی است.</p></div><button id="ledger-signin-link" class="primary" type="button">ورود به پرونده</button></div></section>
+<section class="panel" id="ledger-panel" hidden>
+ <div class="section-head"><div><h2>دفتر سرمایه‌گذاری من</h2><p id="ledger-status" class="feedback" role="status">دریافت پرونده…</p></div><button id="ledger-toggle" class="outline" type="button">نمونه آموزشی جداگانه</button></div>
+ <div id="ledger-workspace">
+  <p class="caption">تمام ابزارها و نرخ‌ها فرضی‌اند. تاریخ نمونه تا ۵ ژانویه ۲۰۲۶ است؛ اطلاعات واقعی وارد نکنید.</p>
+  <div class="asset-summary" id="ledger-totals"></div>
+  <form id="ledger-form" class="ledger-form" autocomplete="off">
+    <div class="field"><label for="ledger-kind">چه کاری می‌خواهید انجام دهید؟</label><select id="ledger-kind"><option value="OPEN">ثبت دارایی موجود</option><option value="BUY">ثبت خرید</option><option value="SELL">ثبت فروش</option><option value="INCOME">ثبت سود دریافتی</option><option value="CONTRIBUTION">واریز وجه به سبد</option><option value="WITHDRAWAL">برداشت وجه از سبد</option><option value="ESTIMATE">بروزرسانی برآورد / نرخ دستی</option><option value="TRANSFER">انتقال دارایی بین حساب‌ها</option><option value="EXPENSE">ثبت هزینه مستقل</option><option value="SPLIT">اعمال رویداد شرکتی نمونه</option><option value="RIGHTS_SUBSCRIPTION">ثبت آورده حق تقدم</option><option value="VOID">اصلاح ثبت قبلی (ابطال رویداد)</option></select></div>
+    <div id="ledger-instrument-fields" class="fit-form-grid">
+      <div class="field"><label for="ledger-search">جست‌وجوی ابزار مالی</label><input id="ledger-search" maxlength="100" placeholder="نام دارایی یا نماد نمونه"></div>
+      <div class="field"><label for="ledger-instrument">انتخاب ابزار دقیق</label><select id="ledger-instrument"><option value="">انتخاب کنید</option></select></div>
+      <div class="field"><label for="ledger-account">محل نگهداری</label><select id="ledger-account"></select></div>
+    </div>
+    <div class="fit-form-grid">
+      <div class="field" id="ledger-qty-field"><label for="ledger-qty" id="ledger-qty-label">تعداد / مقدار</label><input id="ledger-qty" inputmode="decimal" maxlength="24"></div>
+      <div class="field" id="ledger-price-field" hidden><label for="ledger-price">قیمت هر واحد (تومان)</label><input id="ledger-price" inputmode="decimal" maxlength="20"></div>
+      <div class="field" id="ledger-fee-field" hidden><label for="ledger-fee">کارمزد کل (تومان؛ خالی = نامعلوم)</label><input id="ledger-fee" inputmode="decimal" maxlength="20"></div>
+      <div class="field" id="ledger-cost-field"><label for="ledger-cost">بهای تمام‌شده کل (تومان؛ اختیاری)</label><input id="ledger-cost" inputmode="decimal" maxlength="20"></div>
+      <div class="field" id="ledger-estimate-field" hidden><label for="ledger-estimate">ارزش برآوردی کل (تومان؛ اختیاری)</label><input id="ledger-estimate" inputmode="decimal" maxlength="20"></div>
+      <div class="field" id="ledger-amount-field" hidden><label for="ledger-amount" id="ledger-amount-label">مبلغ (تومان)</label><input id="ledger-amount" inputmode="decimal" maxlength="20"></div>
+      <div class="field" id="ledger-flow-field" hidden><label for="ledger-flow" id="ledger-flow-label">منبع / مقصد وجه</label><select id="ledger-flow"><option value="external">بیرون سبد ثبت‌شده</option><option value="cash">از / به وجه نقد ثبت‌شده</option></select></div>
+      <div class="field" id="ledger-transfer-field" hidden><label for="ledger-transfer">حساب مقصد</label><select id="ledger-transfer"></select></div>
+      <div class="field" id="ledger-action-field" hidden><label for="ledger-action">رویداد شرکتی تأییدشده نمونه</label><select id="ledger-action"></select></div>
+      <div class="field" id="ledger-void-field" hidden><label for="ledger-void">ثبت مورد اصلاح</label><select id="ledger-void"></select></div>
+      <div class="field"><label for="ledger-date">تاریخ رویداد (میلادی برای ورود نمونه)</label><input id="ledger-date" type="date" min="1900-01-01" max="2026-01-05" value="2026-01-01" required></div>
+    </div>
+    <label class="consent-line"><input id="ledger-consent" type="checkbox" required> داده‌ها فرضی هستند؛ اجازه ثبت در پرونده را می‌دهم.</label>
+    <div class="form-actions"><button class="primary" id="ledger-submit" type="submit">ثبت در پرونده</button><button class="outline" id="ledger-reload" type="button">بروزرسانی نرخ و پرونده</button></div>
+  </form>
+  <details id="ledger-legacy" hidden><summary>سوابق نمونه قبلی؛ نیازمند تأیید هویت و بهای خرید</summary><p class="caption">این ردیف‌ها خودکار منتقل نمی‌شوند. نمادهای قبلی نامشخص هستند؛ برای ثبت افتتاحیه ابزار دقیق را انتخاب کنید.</p><ul id="ledger-legacy-rows" class="detail-list"></ul></details>
+  <h3>دارایی‌ها و بهای خرید</h3><div id="ledger-positions" class="ledger-positions"></div>
+  <details><summary>یادآور نرخ ابزار انتخاب‌شده (نمونه)</summary><div class="fit-form-grid"><div class="field"><label for="ledger-alert-threshold">آستانه قیمت (تومان)</label><input id="ledger-alert-threshold" inputmode="decimal"></div><div class="field"><label for="ledger-alert-direction">جهت عبور</label><select id="ledger-alert-direction"><option value="ABOVE">بیشتر از</option><option value="BELOW">کمتر از</option></select></div><div class="form-actions"><button type="button" class="outline" id="ledger-alert-add">ثبت یادآور ابزار فرم</button><button type="button" class="outline" id="ledger-alert-monitor">بررسی نمونه</button></div></div><ul id="ledger-alert-notices" class="detail-list"></ul><p class="caption">نرخ‌های نمونه ثابت هستند؛ اعلان عمومی، سیگنال یا پایش زنده نیست.</p></details>
+  <details><summary>تمام رویدادها و سوابق سرمایه‌گذاری</summary><ul id="ledger-events" class="detail-list"></ul></details>
+  <details><summary>تصویر ثبت‌شده هر نسخه پرونده</summary><div class="field"><label for="ledger-version">نسخه دفتر</label><select id="ledger-version"></select></div><ul id="ledger-version-view" class="detail-list"></ul></details>
+ </div>
+</section>
+<section class="panel quick-entry" id="entry" hidden aria-labelledby="entry-title">
+      <div class="section-head"><h2 id="entry-title">ثبت موقت در نمونه آموزشی</h2><button class="quiet" id="hide-entry" type="button">بستن</button></div>
       <p class="caption">مبلغ یا تعداد را وارد کنید. ثبت سریع موقت است؛ وضعیت وام و محدودیت برداشت هنوز مشخص نیست.</p>
       <div class="form-actions"><button class="outline" id="clear-entries" type="button">شروع با سبد خالی</button><button class="outline" id="load-sample" type="button">نمایش سبد نمونه</button></div><details id="fixture-tools"><summary>ابزار آزمایشی نمونه کامل</summary><button class="outline" id="load-expanded" type="button">نمونه همه دارایی‌ها</button></details>
       <form id="quick-form" autocomplete="off">

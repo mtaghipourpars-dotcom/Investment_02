@@ -1,5 +1,5 @@
 # SARANG — Instrument identity & investment ledger architecture
-**وضعیت: PROPOSED — تحلیل شکاف و طرح اصلاح، نه تحویل کد یا تأیید عملیاتی.**
+**وضعیت: طراحی توسط مالک تأیید شده؛ پیاده‌سازی داخلی محدود در شاخه sandbox/backend-integrated.** این سند طرح هدف است؛ برای تفاوت‌های واقعی نسخه اجرایی و شواهد به [سند پیاده‌سازی](instrument-ledger-implementation.md) مراجعه کنید.
 مرجع بررسی: Investment_02، شاخه sandbox/backend-integrated، commit 1cc7e6ec8fc0c59dcff0a9ff596008a1acfb3636، 2026-12-31 (Asia/Tehran). این طرح ادامه IFRM و سه رکن شناخت بازار، سرمایه‌گذار و دارایی است؛ نه تغییر هدف مشتری و نه ایجاد موتور خریدوفروش. قرارداد canonical v1.0.0، شاخه main، مرزهای حقوقی و مجوز منبع، و گیت ورود داده واقعی دست‌نخورده هستند.
 
 ## 1. یافته قطعی از کد، نه فرض درباره تصویر
