@@ -1,0 +1,6 @@
+test_account_dossier_reopen_and_erase (backend.test_browser.BackendBrowser.test_account_dossier_reopen_and_erase) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.451s
+
+OK
