@@ -1,6 +1,5 @@
 """Executable loopback backend. Private synthetic engineering mode, not a deployment."""
 import argparse,asyncio,json,os,subprocess,threading,time
-from functools import lru_cache
 from contextlib import asynccontextmanager
 import anyio
 from pathlib import Path
@@ -8,17 +7,14 @@ from fastapi import FastAPI,Request
 from fastapi.responses import Response,JSONResponse
 from starlette.concurrency import run_in_threadpool
 from .store import Store,Fault,MODE
-from facade import evaluate,sample_entries,expanded_entries
+from facade import evaluate,sample_entries,expanded_entries,public_market
 from web_server import STATIC,CSP,STATES,ROOT
 
 PORT=8765
 MAX_BODY=65536
 ENGINE=Path(__file__).with_name('engine.mjs')
 slots=threading.BoundedSemaphore(4)
-@lru_cache(maxsize=6)
-def market(state):
-    # This cache never contains private inputs. Fixture-only public data.
-    return evaluate([],state)['market']
+def market(state):return public_market(state)
 
 def compute(data):
     if type(data) is not dict or set(data)!={'entries','state','profile','metadata'} or not isinstance(data['state'],str) or data['state'] not in STATES:raise Fault(400,'INVALID_INPUT')

@@ -26,6 +26,11 @@ class Backend(unittest.TestCase):
         self.assertEqual(self.c.post('/api/backend/login',json={}).status_code,403)
         self.assertEqual(self.c.get('/',headers={'Host':'evil.test'}).status_code,403)
         self.assertIn("script-src 'self'",self.c.get('/').headers['Content-Security-Policy'])
+    def test_01b_public_cache_isolated(self):
+        from facade import public_market
+        a=public_market('FRESH');price=a['items'][0]['rate_irr'];a['items'][0]['rate_irr']=1
+        self.assertEqual(public_market('FRESH')['items'][0]['rate_irr'],price)
+        self.assertIsNone(public_market('MISSING')['items'][0]['rate_irr'])
     def test_02_assessment_all_six(self):
         for state in ['FRESH','STALE','CLOSED','ANOMALY','MISSING','MANUAL']:
             with self.subTest(state=state):

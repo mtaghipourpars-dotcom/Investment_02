@@ -5,6 +5,8 @@ No external feeds, personal values or production feature flags.
 from datetime import datetime,time,timedelta
 from zoneinfo import ZoneInfo
 from copy import deepcopy
+from functools import lru_cache
+import json
 from contracts.canonical import VERSION, qty, integer, utc, validate_holding
 from contracts.adapter import FixtureAdapter
 from qa.policy import OWNER, STATES, decide
@@ -191,6 +193,18 @@ def _market_quality(items):
         result.append({"group":key,"total":len(rows),**counts,"public_eligible":False})
     return result
 
+@lru_cache(maxsize=6)
+def _fixture_market_projection(state,cut,calendar_json):
+    # Shared synthetic observations only: no private inputs or real data.
+    return _market(state,cut,json.loads(calendar_json))
+
+def public_market(state,cut=None,calendar=None):
+    if state not in STATES:raise ValueError("invalid fixture state")
+    cut=cut or (CLOSED_CUT if state=="CLOSED" else CUT)
+    calendar=calendar or load_calendar()
+    # Full content key detects calendar changes even if the version was not bumped.
+    return deepcopy(_fixture_market_projection(state,cut,json.dumps(calendar,sort_keys=True,separators=(',',':'))))
+
 def evaluate(entries=None,state="FRESH"):
     """Read-only sandbox public operation. No hidden real-data or execution path."""
     if state not in STATES:raise ValueError("وضعیت نمونه نامعتبر")
@@ -204,5 +218,5 @@ def evaluate(entries=None,state="FRESH"):
         previous=_build(_sample_previous(),"FRESH",PRIOR,calendar,prior=True)
         benchmarks={t:(_rate_case(t,"1","FRESH",PRIOR,calendar,rate=_TYPES[t][5]*85//100)["current"],
                        _rate_case(t,"1","FRESH",cut,calendar)["current"]) for t in ("usd","gold")}
-    return {"portfolio":current,"performance":performance_summary(current,previous,benchmarks),"market":_market(state,cut,calendar),
+    return {"portfolio":current,"performance":performance_summary(current,previous,benchmarks),"market":public_market(state,cut,calendar),
             "risk":risk_summary(current),"mode":MOD,"state":state,"calendar_mode":calendar["mode"],"calendar_version":calendar["calendar_version"]}
