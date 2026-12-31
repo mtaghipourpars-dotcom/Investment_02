@@ -1,5 +1,6 @@
 """Synthetic-only technical UI checks. Actual Chromium cases skip when binary unavailable."""
 import os
+import json
 import shutil
 import subprocess
 import re
@@ -102,6 +103,67 @@ class CustomerBrowserTests(unittest.TestCase):
         self.assertEqual(p.locator("html").get_attribute("data-theme"),"dark")
         expect(p.locator("#questions")).to_have_attribute("aria-busy","false")
         expect(p.locator("#total")).to_have_text("۲۲۸٬۰۰۰٬۰۰۰")
+        self.assertEqual(self.errors,[])
+    def test_theme_audit_dark_system_contrast_and_320_visual(self):
+        p=self.page
+        p.emulate_media(color_scheme="dark")
+        p.reload();expect(p.locator("#theme-select")).to_have_value("light")
+        self.assertTrue(p.evaluate("matchMedia('(prefers-color-scheme: dark)').matches"))
+        expect(p.locator("#questions")).to_have_attribute("aria-busy","false")
+        p.set_viewport_size({"width":320,"height":740})
+        # Text pair audit from the actual computed theme tokens. This is a
+        # representative contrast audit, not a WCAG conformance certification.
+        pairs=[("ink","surface"),("muted","surface"),("muted","bg"),("ink","field"),
+               ("muted","field"),("warning","warn-bg"),("accent-dark","surface"),
+               ("coverage-ink","coverage-bg"),("ruler-ink","ruler-bg"),
+               ("ruler-active-ink","ruler-active"),("error-ink","error-bg"),
+               ("ink","rate-bg"),("ink","state-bg"),("vault-title","surface"),
+               ("wealth-number","wealth-start"),("wealth-number","wealth-end"),
+               ("muted","wealth-start"),("muted","wealth-end"),
+               ("white","accent")]
+        def luminance(hexstr):
+            h=hexstr.lstrip("#");h="".join(c*2 for c in h) if len(h)==3 else h
+            f=[int(h[i:i+2],16)/255 for i in (0,2,4)]
+            f=[x/12.92 if x<=0.04045 else ((x+0.055)/1.055)**2.4 for x in f]
+            return sum(x*y for x,y in zip(f,(0.2126,0.7152,0.0722)))
+        audit={}
+        out=os.environ.get("INVESTMENT02_BROWSER_EVIDENCE")
+        for mode in ("light","dark"):
+            p.locator("#theme-select").select_option(mode)
+            self.assertEqual(p.locator("html").get_attribute("dir"),"rtl")
+            self.assertEqual(p.evaluate("getComputedStyle(document.querySelector('#theme-select')).colorScheme"),mode)
+            layout=p.evaluate("""() => {const nodes=['.brand','.main-nav','.header-tools'].map(s=>document.querySelector(s).getBoundingClientRect());const inside=nodes.every(r=>r.left>=-1&&r.right<=innerWidth+1);const noOverlap=nodes.every((a,i)=>nodes.slice(i+1).every(b=>a.right<=b.left+1||b.right<=a.left+1||a.bottom<=b.top+1||b.bottom<=a.top+1));return {inside,noOverlap,width:document.documentElement.scrollWidth,viewport:innerWidth}}""")
+            self.assertTrue(layout["inside"] and layout["noOverlap"] and layout["width"]<=layout["viewport"],layout)
+            colors=p.evaluate("(names)=>Object.fromEntries(names.map(n=>[n,n==='white'?'#ffffff':getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim()]))",sorted(set(x for pair in pairs for x in pair)))
+            scores={f"{a}/{b}":round((max(luminance(colors[a]),luminance(colors[b]))+.05)/(min(luminance(colors[a]),luminance(colors[b]))+.05),3) for a,b in pairs}
+            audit[mode]={"ratios":scores,"layout":layout,"select_color_scheme":mode}
+            p.evaluate("window.scrollTo(0,0)")
+            if out:p.screenshot(path=str(Path(out)/f"synthetic-theme-{mode}-320.png"),full_page=False)
+        if out:(Path(out)/"theme-audit.json").write_text(json.dumps(audit,indent=2),encoding="utf-8")
+        self.assertTrue(all(v>=4.5 for mode in audit.values() for v in mode["ratios"].values()),audit)
+        self.assertEqual(self.errors,[])
+    def test_theme_audit_delayed_module_first_paint_observation(self):
+        # Diagnostic, not a no-FOUC certification: deliberately hold the
+        # same-origin preference module while CSS and HTML may paint.
+        p=self.page;p.locator("#theme-select").select_option("dark")
+        held=[]
+        p.route("**/web/theme.mjs",lambda route:held.append(route))
+        p.reload(wait_until="commit")
+        p.wait_for_function("document.body && getComputedStyle(document.body).backgroundColor==='rgb(245, 247, 250)'")
+        p.wait_for_timeout(700)
+        self.assertEqual(len(held),1)
+        observed=p.evaluate("""()=>({theme:document.documentElement.dataset.theme||null,body:getComputedStyle(document.body).backgroundColor,paints:performance.getEntriesByType('paint').map(x=>({name:x.name,startTime:x.startTime}))})""")
+        out=os.environ.get("INVESTMENT02_BROWSER_EVIDENCE")
+        if out:p.screenshot(path=str(Path(out)/"synthetic-theme-delayed-module-before.png"))
+        held[0].continue_()
+        expect(p.locator("#theme-select")).to_have_value("dark")
+        expect(p.locator("#questions")).to_have_attribute("aria-busy","false")
+        observed["after"]=p.evaluate("getComputedStyle(document.body).backgroundColor")
+        observed["scope"]="deliberately delayed module; not normal timing benchmark"
+        if out:
+            p.screenshot(path=str(Path(out)/"synthetic-theme-delayed-module-after.png"))
+            (Path(out)/"theme-first-paint-observation.json").write_text(json.dumps(observed,indent=2),encoding="utf-8")
+        self.assertEqual(observed["after"],"rgb(11, 14, 20)")
         self.assertEqual(self.errors,[])
     def test_actual_quick_entry_clear_create_delete(self):
         self.page.locator("#start").click();self.page.locator("#clear-entries").click();expect(self.page.locator("#entry-status")).to_contain_text("سبد خالی");expect(self.page.locator("#total")).to_have_text("نامعلوم");expect(self.page.locator("#allocation-chart")).to_be_hidden();expect(self.page.locator("#value-comparison")).to_be_hidden()

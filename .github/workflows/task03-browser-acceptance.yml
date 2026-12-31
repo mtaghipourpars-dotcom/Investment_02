@@ -33,7 +33,7 @@ jobs:
           echo "CHROMIUM_PATH=$chrome" >> "$GITHUB_ENV"
           python3 -m venv "$RUNNER_TEMP/task03-venv"
           "$RUNNER_TEMP/task03-venv/bin/python" -m pip install -r task03/requirements-test.txt playwright==1.62.0
-      - name: Run 21 actual browser cases, fail on anything skipped
+      - name: Run 23 actual browser cases, fail on anything skipped
         run: |
           cd task03
           "$RUNNER_TEMP/task03-venv/bin/python" acceptance/run_browser_gate.py --output "$RUNNER_TEMP/task03-browser-evidence"

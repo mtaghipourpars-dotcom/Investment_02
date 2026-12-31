@@ -33,7 +33,22 @@ class DossierBrowser(unittest.TestCase):
         e=original.expect;p=self.page;self.open_dossier(p)
         p.locator("#dossier-create").click();e(p.locator("#dossier-content")).to_be_visible()
         p.locator("#dossier-basic").click();e(p.locator("#dossier-portfolio")).to_contain_text("۲۲۸٬۰۰۰٬۰۰۰")
+        p.locator("#theme-select").select_option("dark")
+        # The theme must not write an encrypted record, or enter an export.
+        record_js="""async()=>{const db=await new Promise((res,rej)=>{const r=indexedDB.open('investment-02-synthetic-dossier-v1',1);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});try{return await new Promise((res,rej)=>{const q=db.transaction('encrypted-fixtures','readonly').objectStore('encrypted-fixtures').get('vault');q.onsuccess=()=>{const x=q.result;res({revision:x.revision,epoch:x.epoch,bytes:Array.from(x.bytes)})};q.onerror=()=>rej(q.error)})}finally{db.close()}}"""
+        before=p.evaluate(record_js)
+        p.locator("#theme-select").select_option("light");p.locator("#theme-select").select_option("dark")
+        self.assertEqual(p.evaluate(record_js),before)
+        self.assertEqual(p.evaluate("Object.entries(localStorage)"),[["sarang.theme.v1","dark"]])
         with p.expect_download() as download:p.locator("#dossier-export").click()
+        p.locator("#dossier-lock").click();e(p.locator("#dossier-open")).to_be_hidden()
+        e(p.locator("#theme-select")).to_have_value("dark")
+        p.locator("#dossier-pass").fill("synthetic-dossier-browser-pass")
+        p.locator("#dossier-unlock").click();e(p.locator("#dossier-content")).to_be_visible()
+        p.locator("#dossier-open details").first.locator("summary").click()
+        p.once("dialog",lambda d:d.accept())
+        p.locator("#dossier-delete").click();e(p.locator("#dossier-status")).to_contain_text("حذف شد")
+        e(p.locator("#theme-select")).to_have_value("dark")
         with self.browser.new_context() as clean:
             q=clean.new_page();q.goto(self.base);self.open_dossier(q)
             q.locator("#dossier-open details").first.locator("summary").click()
@@ -42,3 +57,5 @@ class DossierBrowser(unittest.TestCase):
             q.locator("#dossier-restore").click()
             e(q.locator("#dossier-portfolio")).to_contain_text("۲۲۸٬۰۰۰٬۰۰۰")
             e(q.locator("#dossier-history li")).to_have_count(3)
+            e(q.locator("#theme-select")).to_have_value("light")
+            self.assertEqual(q.evaluate("localStorage.length"),0)

@@ -32,7 +32,7 @@ def main():
     os.environ["INVESTMENT02_BROWSER_EVIDENCE"]=str(out)
     suite=unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(c) for c in (BrowserVaultTests,CustomerBrowserTests,Wave2Browser,DossierBrowser))
     expected=sorted(t.id() for group in suite for t in group)
-    if len(expected)!=21:raise RuntimeError("unexpected acceptance inventory")
+    if len(expected)!=23:raise RuntimeError("unexpected acceptance inventory")
     chrome=os.environ.get("CHROMIUM_PATH")
     version=None
     if chrome:
