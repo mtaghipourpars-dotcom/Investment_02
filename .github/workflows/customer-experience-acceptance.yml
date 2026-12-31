@@ -1,0 +1,36 @@
+name: Customer experience acceptance (synthetic only)
+on:
+  push:
+    branches: [sandbox/customer-experience-v2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Chrome and test dependencies
+        run: |
+          set -eu
+          command -v google-chrome
+          google-chrome --version
+          echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          python3 -m venv "$RUNNER_TEMP/experience-venv"
+          "$RUNNER_TEMP/experience-venv/bin/python" -m pip install -r task03/requirements-test.txt playwright==1.62.0
+      - name: Run actual Chrome tests
+        run: |
+          mkdir -p "$RUNNER_TEMP/experience-evidence"
+          export INVESTMENT02_BROWSER_EVIDENCE="$RUNNER_TEMP/experience-evidence"
+          cd task03
+          "$RUNNER_TEMP/experience-venv/bin/python" test_experience.py
+      - name: Evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: experience-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/experience-evidence
+          if-no-files-found: warn

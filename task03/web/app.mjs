@@ -1,5 +1,6 @@
 import "./dossier-ui.mjs";
 import "./theme.mjs";
+import "./experience.mjs";
 // Presentation adapter only. All valuation and classification comes from the facade.
 // This sandbox contains invented fixture data; no personal records may be entered.
 const $=id=>document.getElementById(id);
@@ -126,17 +127,18 @@ function renderSummary(data){
 
   txt("risk-label",[risk.label,risk.assumption_label].filter(Boolean).join("؛ "));
   for(const [id,rows] of [["concentration",risk.concentration],["liquidity",risk.liquidity]]){const node=clear(id);for(const item of rows??[])bar(node,item.label??classNames[item.asset_class]??"نامعلوم",item.share_tenths,item.share_label??undefined);if(!node.children.length)add("p",node,"برای محاسبه، اطلاعات کافی نیست.","muted");}
+  document.dispatchEvent(new CustomEvent('sarang-summary',{detail:data}));
 }
 function updateStateExplanation(){const a=stateText[state];txt("data-explanation",a[0]+" — "+a[1]);$("data-state").value=state}
 function setBusy(next){busy=next;$("questions").setAttribute("aria-busy",String(next));for(const id of ["clear-entries","load-sample","load-expanded","advanced-assets-toggle","data-state","asset","amount"])$(id).disabled=next;$("quick-form").querySelector("button[type=submit]").disabled=next;for(const b of $("entry-list").querySelectorAll("button"))b.disabled=next;}
 async function change(next,isSample,nextState,message){
   if(busy)return false;setBusy(true);
   try{const response=await fetch("/api/summary",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({entries:isSample?null:next,state:nextState}),cache:"no-store"});if(!response.ok)throw new Error("failed");renderSummary(await response.json());entries=next.map(x=>({...x}));sampleMode=isSample;state=nextState;$("request-error").hidden=true;$("questions").classList.remove("unavailable");renderEntries();updateStateExplanation();if(message)txt("entry-status",message);return true;}
-  catch{$("request-error").hidden=false;$("questions").classList.add("unavailable");updateStateExplanation();txt("entry-status","ثبت یا محاسبه انجام نشد؛ تغییری اعمال نشد.");return false;}
+  catch{document.dispatchEvent(new Event("sarang-summary-error"));$("request-error").hidden=false;$("questions").classList.add("unavailable");updateStateExplanation();txt("entry-status","ثبت یا محاسبه انجام نشد؛ تغییری اعمال نشد.");return false;}
   finally{setBusy(false)}
 }
 $("quick-form").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;try{const type=$("asset").value,amount=amountInput(type,$("amount").value);let id;do{id="entry-"+(++sequence)}while(entries.some(x=>x.id===id));if(await change([...entries,{id,asset_type:type,amount}],false,state,"دارایی نمونه ثبت شد؛ خلاصه سرمایه به‌روز شد."))$("amount").value="";}catch(e){txt("entry-status",e.message)}});
-$("start").addEventListener("click",()=>{$("entry").hidden=false;$("asset").focus()});$("hide-entry").addEventListener("click",()=>{$("entry").hidden=true;$("start").focus()});$("advanced-assets-toggle").addEventListener("click",toggleAdvancedAssets);$("asset").addEventListener("change",()=>{$("amount").value="";updateAmount()});
+$("start").addEventListener("click",()=>{$("entry").hidden=false;$("asset").focus()});$("hide-entry").addEventListener("click",()=>{$("entry").hidden=true;$("assets-add").focus()});$("advanced-assets-toggle").addEventListener("click",toggleAdvancedAssets);$("asset").addEventListener("change",()=>{$("amount").value="";updateAmount()});
 $("data-state").addEventListener("change",()=>{const next=$("data-state").value;if(Object.hasOwn(stateText,next))change(entries,sampleMode,next)});
 $("load-sample").addEventListener("click",()=>change(sampleEntries,true,state,"سبد نمونه بازگردانده شد."));$("load-expanded").addEventListener("click",()=>change(expandedEntries,false,state,"نمونه کامل دارایی‌ها بارگذاری شد؛ اعداد فرضی هستند."));
 $("clear-entries").addEventListener("click",()=>change([],false,state,"سبد خالی آماده ثبت دارایی فرضی است."));

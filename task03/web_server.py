@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parent
 LIMIT=32768
 STATIC={"/":("web/index.html","text/html"),"/web/index.html":("web/index.html","text/html"),
-"/web/styles.css":("web/styles.css","text/css"),"/web/app.mjs":("web/app.mjs","text/javascript"),
+"/web/fonts/NotoSansArabic-Regular.woff2":("web/fonts/NotoSansArabic-Regular.woff2","font/woff2"),"/web/fonts/NotoSansArabic-Bold.woff2":("web/fonts/NotoSansArabic-Bold.woff2","font/woff2"),"/web/experience.css":("web/experience.css","text/css"),"/web/experience.mjs":("web/experience.mjs","text/javascript"),"/web/styles.css":("web/styles.css","text/css"),"/web/app.mjs":("web/app.mjs","text/javascript"),
 "/web/theme.mjs":("web/theme.mjs","text/javascript"),"/web/dossier-ui.mjs":("web/dossier-ui.mjs","text/javascript"),"/vault/dossier.mjs":("vault/dossier.mjs","text/javascript"),"/vault/dossier-fixtures.mjs":("vault/dossier-fixtures.mjs","text/javascript"),
 "/vault/browser-vault.mjs":("vault/browser-vault.mjs","text/javascript"),
 "/vault/crypto.mjs":("vault/crypto.mjs","text/javascript"),"/qa/vault-port.mjs":("qa/vault-port.mjs","text/javascript")}
