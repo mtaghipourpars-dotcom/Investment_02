@@ -42,3 +42,6 @@ Task01 تنظیم دامنه و معماری، Task02 هسته داده و بر�
 - [IFRM v1.0 — معماری تثبیت‌شده چهار دانش در سه رکن / Adaptive Fit](docs/three-pillar-adaptive-fit-proposal.md) — تأیید مشروط معماری مالک؛ قواعد V01–V07 در بخش J؛ FIT00 باز، NO-GO_LIVE و بدون تغییر دامنه یا runtime.
 
 - [IFRM integrated customer evaluation v3](docs/ifrm-integrated-v3.md) — isolated synthetic customer prototype, four descriptive fit axes, local temporary assessment and ownership, independent educational outlook. No real data or personal targets; prior scope/gates retained.
+
+### IMP01 (internal only)
+Source-contract replay for preferred candidate `-tsetmc_05`: [design and evidence](docs/imp01-data-core.md). No live integration or qualification claim.
