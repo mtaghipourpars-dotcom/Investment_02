@@ -20,3 +20,6 @@ Owner explicitly authorized proceeding on the assumption the three prior activit
 
 ## Conditional M06/M07 continuation (owner direction 2026-12-31)
 The assumption of successful user/data/security/legal acceptance permits synthetic development only on the same sandbox branch. The dossier is a separate local encrypted journal with fixed scenario snapshots and opt-in simulated price-crossing rules; no real identity, private holdings or server persistence. No acceptance gate is waived. Preserve the original fixture vault and four-question facade. Do not present the local journal as an independently anchored immutable audit log.
+
+## Visual design reference (owner-approved, 2026-12-31)
+Follow docs/ui-design-standard.md as the visual/UI standard for new work. Investment_04 is the owner’s design reference, not a source of validated market or auth logic. Preserve four customer questions, progressive disclosure, Persian RTL, accessible dark visual language and the single facade. G04/G06/G07/G08/G09 and no-real-data/no-deployment boundaries stay intact.

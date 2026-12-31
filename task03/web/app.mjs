@@ -24,9 +24,34 @@ const txt=(id,value)=>{$(id).textContent=value??""};
 const add=(tag,parent,value,cls)=>{const n=document.createElement(tag);if(value!==undefined&&value!==null)n.textContent=String(value);if(cls)n.className=cls;parent.append(n);return n};
 const clear=id=>{$(id).replaceChildren();return $(id)};
 function percentage(tenths){return Number.isInteger(tenths)?fmt.format(tenths/10)+"٪":"نامعلوم"}
-function bar(parent,label,tenths,detail){
-  const row=add("div",parent,null,"bar-row");add("span",row,label);add("span",row,detail??percentage(tenths),"value");
+function bar(parent,label,tenths,detail,paletteIndex=null){
+  const row=add("div",parent,null,"bar-row");if(paletteIndex!==null)row.classList.add("asset-color-"+(paletteIndex%6));add("span",row,label);add("span",row,detail??percentage(tenths),"value");
   if(Number.isInteger(tenths)&&tenths>=0&&tenths<=1000){const el=add("progress",row);el.max=1000;el.value=tenths;el.setAttribute("aria-label",label+"، "+(detail??percentage(tenths)));}
+}
+// Charts are projections of server-calculated values, never price/prediction engines.
+const chartColors=["#76a5ff","#48cbb7","#e6b064","#b7a1f3","#7dbddd","#d49cc5"];
+function renderAllocationChart(allocations,available){
+  const canvas=$("allocation-chart");canvas.hidden=true;
+  if(!available||!Array.isArray(allocations)||!allocations.length)return;
+  const weights=allocations.map(a=>a.share?.tenths);
+  if(weights.some(x=>!Number.isInteger(x)||x<0||x>1000)||weights.reduce((a,b)=>a+b,0)!==1000)return;
+  const ctx=canvas.getContext("2d");if(!ctx)return;
+  ctx.clearRect(0,0,300,300);let start=-Math.PI/2;
+  weights.forEach((weight,i)=>{if(!weight)return;const end=start+Math.PI*2*weight/1000;ctx.beginPath();ctx.arc(150,150,112,start,end);ctx.strokeStyle=chartColors[i%chartColors.length];ctx.lineWidth=37;ctx.stroke();start=end;});
+  canvas.setAttribute("aria-label","سهم دارایی‌های دارای ارزش معلوم؛ شرح دقیق در فهرست کنار نمودار");
+  canvas.hidden=false;
+}
+function renderValueComparison(perf){
+  const parent=clear("value-comparison");parent.hidden=true;
+  const values=[perf.start_irr,perf.end_irr];
+  if(perf.status!=="SAMPLE"||values.some(x=>!Number.isSafeInteger(x)||x<0)||Math.max(...values)===0)return;
+  const maximum=Math.max(...values);
+  add("p",parent,"ارزش ثبت‌شده در دو زمان (نه روند روزانه)","caption");
+  for(const [i,label] of ["ثبت قبلی","ثبت اخیر"].entries()){
+    const row=add("div",parent,null,"comparison-observation");add("span",row,label);add("strong",row,irrToToman(values[i])+" تومان");
+    const meter=add("progress",row);meter.max=maximum;meter.value=values[i];meter.setAttribute("aria-label",label+"، "+irrToToman(values[i])+" تومان");
+  }
+  parent.hidden=false;
 }
 let entries=[],sampleEntries=[],expandedEntries=[],sampleMode=true,state="FRESH",busy=false,sequence=0;
 function normalizeDigits(value){return value.trim().replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-0x6f0)).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x660)).replace(/٫/g,".").replace(/٬/g,"");}
@@ -68,12 +93,14 @@ function renderSummary(data){
   txt("total",irrToToman(p.total_value_known_irr));
   const cov=p.holding_coverage??{};txt("coverage",Number.isInteger(cov.valued)&&Number.isInteger(cov.total)?fmt.format(cov.valued)+" از "+fmt.format(cov.total)+" دارایی دارای ارزش معلوم":"پوشش نامعلوم");
   txt("wealth-info",[p.coverage_warning,p.estimate_warning,showDate(p.as_of)?"زمان محاسبه نمونه: "+showDate(p.as_of):null].filter(Boolean).join("؛ "));
-  const groups=clear("allocation");for(const a of p.asset_allocation??[]){const h=p.holdings?.find(v=>v.asset_id===a.asset_id),label=h?.label??assetNames[h?.asset_type]??classNames[h?.asset_class]??"دارایی نمونه";bar(groups,label,a.share?.tenths,a.share?.label_fa??percentage(a.share?.tenths));}
+  const groups=clear("allocation");for(const [index,a] of (p.asset_allocation??[]).entries()){const h=p.holdings?.find(v=>v.asset_id===a.asset_id),label=h?.label??assetNames[h?.asset_type]??classNames[h?.asset_class]??"دارایی نمونه";bar(groups,label,a.share?.tenths,a.share?.label_fa??percentage(a.share?.tenths),index);}
   if(!p.allocation_available){groups.replaceChildren();add("p",groups,p.allocation_empty_label??"سهم دارایی‌ها هنوز مشخص نیست.","muted")}
+  renderAllocationChart(p.asset_allocation,p.allocation_available);
   const details=clear("holding-details");for(const item of p.holdings??[]){const li=add("li",details);add("strong",li,(item.label??assetNames[item.asset_type]??classNames[item.asset_class]??"دارایی نمونه")+" — "+irrToToman(item.value_irr)+(Number.isSafeInteger(item.value_irr)?" تومان":""));add("small",li,[item.status_label,item.warning,item.state_exception,showDate(item.as_of)].filter(Boolean).join("؛ "));}
   if(!details.children.length)add("li",details,"دارایی وارد نشده.");
   txt("performance-value",Number.isSafeInteger(perf.value_change_irr)?irrToToman(perf.value_change_irr)+" تومان تغییر ارزش":"داده کافی نیست");
   txt("performance-label",perf.label);txt("performance-period",perf.start_at&&perf.end_at?"از "+showDate(perf.start_at)+" تا "+showDate(perf.end_at):"");
+  renderValueComparison(perf);
   const comps=clear("comparators");for(const c of perf.comparators??[]){const row=add("div",comps,null,"comparison-row");add("strong",row,c.label??assetNames[c.asset_type]??"معیار");const value=Number.isSafeInteger(c.delta_units_scaled)&&Number.isSafeInteger(c.scale)&&c.scale>0?fmt.format(c.delta_units_scaled/c.scale)+(c.asset_type==="gold"?" گرم":" دلار")+" تغییر معادل":"نامعلوم";add("span",row,value);}
   txt("market-label",market.label);const items=clear("market-items");for(const i of market.items??[]){const row=add("div",items,null,"market-item");add("strong",row,i.label??assetNames[i.asset_type]??"بازار نمونه");add("div",row,Number.isSafeInteger(i.rate_irr)?irrToToman(i.rate_irr)+" تومان / "+(i.asset_type==="gold"?"گرم":i.asset_type==="coin"?"سکه":"واحد"):"نرخ نامعلوم");const hasHistoryCoverage=Number.isSafeInteger(i.expected_days)&&i.expected_days>0&&Number.isSafeInteger(i.sample_count)&&i.sample_count>=0&&i.sample_count<=i.expected_days;
     const validPosition=hasHistoryCoverage&&["LOWER","MIDDLE","UPPER"].includes(i.position);
@@ -86,7 +113,7 @@ function renderSummary(data){
     if(hasHistoryCoverage){
       add("small",row,"بر اساس "+fmt.format(i.sample_count)+" روز دارای نرخ نمونه از "+fmt.format(i.expected_days)+" روز مورد انتظار در ۹۰ روز گذشته.","history-coverage");
     }
-    add("small",row,[stateText[i.status]?.[0],i.status_label,showDate(i.as_of)].filter(Boolean).join("؛ "));}
+    const status=add("small",row,[stateText[i.status]?.[0],i.status_label,showDate(i.as_of)].filter(Boolean).join("؛ "),"rate-status");if(Object.hasOwn(stateText,i.status))status.classList.add("rate-"+i.status.toLowerCase());}
   if(!items.children.length)add("p",items,"موقعیت تاریخی قابل نمایش نیست.","muted");
   const extended=clear("extended-market");
   for(const i of market.extended_items??[]){const node=add("div",extended,null,"market-item");add("strong",node,i.label);add("div",node,Number.isSafeInteger(i.rate_irr)?irrToToman(i.rate_irr)+" تومان":"نرخ نامعلوم");add("small",node,[stateText[i.status]?.[0],i.price_type==="FUND_REDEMPTION"?"مبنای ارزش: نرخ ابطال":i.price_type==="MARKET_CLOSE"?"قیمت پایان جلسه": "نرخ نمونه",showDate(i.as_of)].filter(Boolean).join("؛ "));if(i.position)add("small",node,i.position_label);if(i.note)add("small",node,i.note);if(i.nav_status==="RESEARCH_ONLY")add("small",node,"مقایسه با ارزش خالص دارایی هنوز برای نمایش تأیید نشده است.");}
@@ -110,6 +137,7 @@ $("load-sample").addEventListener("click",()=>change(sampleEntries,true,state,"�
 $("clear-entries").addEventListener("click",()=>change([],false,state,"سبد خالی آماده ثبت دارایی فرضی است."));
 for(const [heading,description] of Object.values(stateText)){add("dt",$("state-guide"),heading);add("dd",$("state-guide"),description)}updateAmount();updateStateExplanation();
 async function initialize(){setBusy(true);try{const response=await fetch("/api/sample",{cache:"no-store"});if(!response.ok)throw new Error("sample unavailable");const data=await response.json();if(data.mode!=="SYNTHETIC_FIXTURES_ONLY"||!Array.isArray(data.entries))throw new Error("not synthetic");sampleEntries=data.entries;expandedEntries=Array.isArray(data.expanded_entries)?data.expanded_entries:[];setBusy(false);await change(sampleEntries,true,state);}catch{setBusy(false);await change([],false,state,"سبد نمونه در دسترس نیست.");}}
+$("dossier-link").addEventListener("click",()=>{$("dossier").open=true});
 initialize();
 // Vault proof is deliberately separate: ONLY a fixed synthetic identifier persists.
 // Expected revision is the one read by this tab (not the latest, unseen status).

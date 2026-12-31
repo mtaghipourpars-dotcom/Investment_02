@@ -1,0 +1,37 @@
+Visual standard verification — 2026-12-31
+Scope: sandbox only, no live customer or data provider connection.
+Python Task03 full regression:
+----------------------------------------------------------------------
+Ran 314 tests in 11.436s
+
+OK (skipped=4)
+Node local journal and memory transaction model:
+✔ encrypted storage, separate fixture namespace, CAS and clean recovery (802.540149ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1477.226894
+Node visual projection (DOM/canvas doubles; not a browser):
+✔ known allocation uses exactly approved shares, no synthetic segments (5.253552ms)
+✔ empty, invalid and unavailable shares clear the visual (2.201886ms)
+✔ two observations have common absolute scale, unavailable data hides them (3.650315ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 190.988677
+Python Task02 regression:
+----------------------------------------------------------------------
+Ran 85 tests in 5.684s
+
+OK
+Browser: four browser suite setup skips; 19 planned browser cases NOT executed, actual Chromium binary unavailable.
+Human target user: no new participant evidence.
+Main unchanged; no production, rights, legal, load or security acceptance claim.

@@ -54,13 +54,17 @@ class CustomerBrowserTests(unittest.TestCase):
         self.assertEqual(self.page.locator("html").get_attribute("dir"),"rtl")
         expect(self.page.locator("#total")).to_have_text("۲۲۸٬۰۰۰٬۰۰۰")
         self.assertEqual(self.page.locator("#questions article h2").count(),4)
+        expect(self.page.locator("#allocation-chart")).to_be_visible()
+        expect(self.page.locator("#value-comparison progress")).to_have_count(2)
+        self.assertTrue(self.page.evaluate("getComputedStyle(document.body).backgroundColor === 'rgb(11, 14, 20)'"))
+        self.page.locator("#dossier-link").click();expect(self.page.locator("#dossier")).to_have_attribute("open","")
         self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
         self.assertTrue(all(u.startswith(self.base) for u in self.requests));self.assertEqual(self.errors,[])
         expect(self.page.locator(".history-coverage").first).to_contain_text("۷۶ روز دارای نرخ نمونه از ۷۶ روز مورد انتظار در ۹۰ روز گذشته")
         expect(self.page.locator("#market-title + p")).to_contain_text("به معنی ارزانی، گرانی یا توصیه معامله نیست")
         self.screenshot_pair("four-questions")
     def test_actual_quick_entry_clear_create_delete(self):
-        self.page.locator("#start").click();self.page.locator("#clear-entries").click();expect(self.page.locator("#entry-status")).to_contain_text("سبد خالی");expect(self.page.locator("#total")).to_have_text("نامعلوم")
+        self.page.locator("#start").click();self.page.locator("#clear-entries").click();expect(self.page.locator("#entry-status")).to_contain_text("سبد خالی");expect(self.page.locator("#total")).to_have_text("نامعلوم");expect(self.page.locator("#allocation-chart")).to_be_hidden();expect(self.page.locator("#value-comparison")).to_be_hidden()
         for asset,amount in [("deposit","۱۰۰۰۰۰۰"),("gold","۲"),("usd","۱۰")]:
             with self.subTest(asset=asset):
                 self.page.locator("#asset").select_option(asset);self.page.locator("#amount").fill(amount)
@@ -121,6 +125,19 @@ class UiSourceTests(unittest.TestCase):
         p=Parser();p.feed(self.html);self.assertTrue(all(not any(k.startswith("on") or k=="style" for k in attrs) for _,attrs in p.tags));self.assertEqual([a.get("src") for t,a in p.tags if t=="script"],["/web/app.mjs"]);self.assertEqual([a.get("href") for t,a in p.tags if t=="link"],["/web/styles.css"])
         for forbidden in (".innerHTML","localStorage","sessionStorage","console.","eval("):self.assertNotIn(forbidden,self.js)
         self.assertEqual(set(re.findall(r'fetch\("([^"]+)"',self.js)),{"/api/sample","/api/summary"})
+    def test_visual_standard_navigation_and_no_extra_engine(self):
+        self.assertIn('aria-label="بخش‌های اصلی"',self.html)
+        for target in ('wealth-title','performance-title','market-title','risk-title','dossier'):
+            self.assertIn('href="#'+target+'"',self.html)
+        self.assertIn('id="allocation-chart"',self.html)
+        self.assertIn('id="value-comparison"',self.html)
+        self.assertIn('p.asset_allocation,p.allocation_available',self.js)
+        self.assertIn('perf.start_irr,perf.end_irr',self.js)
+        self.assertIn('canvas.hidden=true',self.js)
+        css=(Path(__file__).parent/'web/styles.css').read_text()
+        self.assertIn('--bg:#0b0e14',css)
+        self.assertNotIn('@import',css)
+        self.assertNotIn('url(',css)
     def test_six_fixture_states_nine_entry_options(self):
         for state in ("FRESH","STALE","CLOSED","ANOMALY","MISSING","MANUAL"):
             self.assertIn(f'<option value="{state}">',self.html);self.assertIn(state+":",self.js)

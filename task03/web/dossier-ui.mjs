@@ -22,7 +22,7 @@ function render(){
   list('alerts',m.alerts.slice().reverse().map(a=>date(a.time)+' — عبور نرخ فرضی '+labels[a.asset]+' '+labels[a.direction]+' — '+money(a.value)));
   list('history',m.events.slice().reverse().map(e=>{
     const d=e.data;let detail='';
-    if(e.type==='PROFILE_SET')detail=Object.entries(d).map(([k,x])=>labels[x]).join(' / ');
+    if(e.type==='PROFILE_SET'){const h=m.history.find(x=>x.seq===e.seq);const fields={horizon:'افق زمانی',knowledge:'آشنایی مالی',liquidity:'نیاز به نقدینگی'};detail=Object.entries(d).map(([k,x])=>fields[k]+': '+(h?.before?'قبلی '+labels[h.before[k]]+'، جدید ':'')+labels[x]).join('؛ ');}
     if(e.type==='PORTFOLIO_SET')detail=money(d.snapshot.total)+'؛ '+nf.format(d.snapshot.holdings.length)+' دارایی — '+date(d.snapshot.as_of)+' — '+d.snapshot.holdings.map(h=>(labels[h.asset_type]||h.asset_type)+': '+money(h.value_irr)+' ('+(labels[h.status]||h.status)+')').join('؛ ');
     if(e.type==='RULE_SET')detail=labels[d.asset]+' '+labels[d.direction];
     if(e.type==='OBSERVE')detail=labels[d.asset]+' '+labels[d.state]+' '+labels[d.scenario];
