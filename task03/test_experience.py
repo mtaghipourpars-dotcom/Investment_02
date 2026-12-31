@@ -84,7 +84,7 @@ class ExperienceTests(unittest.TestCase):
         e(p.locator("#goal-result")).to_have_text("نامعلوم")
         self.assertEqual(self.errors,[])
     def test_outlook_independent_scenarios(self):
-        p=self.page;self.go("outlook");e(p.locator("#out-results .mini-stat")).to_have_count(3)
+        p=self.page;self.go("fit");p.locator('[data-view="fit"] a[data-route="outlook"]').first.click();e(p.locator('[data-view="outlook"]')).to_be_visible();e(p.locator("#out-results .mini-stat")).to_have_count(3)
         before=p.locator("#out-results").inner_text()
         p.locator("#out-monthly").fill("۱۰")
         p.locator("#outlook-form button[type=submit]").click()
