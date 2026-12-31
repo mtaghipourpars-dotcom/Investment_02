@@ -107,3 +107,6 @@ Runtime commit `613b3c989e3245093ef56f35cb79d765b4524899`, CI run 52972646869 SU
 
 ## Backend integrated
 [Implementation and evidence](backend-integrated.md): server-side engines, identity, encrypted assessment history, read-only provider seam, simulated service fee, research-only V07 and 1000-session load. External gates remain OPEN.
+
+## Instrument-aware portfolio and ledger — structural gap (PROPOSED)
+[Audited current behavior, target model, relationships, API, precision, migration, access boundaries and IL01–IL07 acceptance](instrument-portfolio-ledger-architecture.md). Owner highlighted absence of actual security identity and purchase price. Reproduced shared fictional quote and blocked personal returns; 249/249 targeted existing regression cases passed. The findings do not establish that actual investment management already works. This proposal refines M01/M02/M05/M06 and related M03/M04/M07 without forcing complex transaction entry on every novice or creating a duplicate market provider. Design only; no runtime, main, user data or external gate changes. Separate access-management work must be accepted on its own tested commit.
