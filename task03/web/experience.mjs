@@ -1,6 +1,6 @@
 // Navigation and projections only. All monetary values originate in the existing facade.
 const $=id=>document.getElementById(id);
-const routes={home:'تصویر روشن سرمایه',market:'بازارها',investor:'شناخت من و پرونده',assets:'دارایی‌های من',fit:'تناسب سرمایه',quality:'اعتماد به داده‌ها'};
+const routes={home:'تصویر روشن سرمایه',market:'بازارها',investor:'شناخت من و پرونده',assets:'دارایی‌های من',fit:'تناسب سرمایه',outlook:'چشم‌انداز سرمایه',quality:'اعتماد به داده‌ها'};
 function route(name){
   if(!Object.hasOwn(routes,name))name='home';
   for(const el of document.querySelectorAll('[data-view]'))el.hidden=el.dataset.view!==name;

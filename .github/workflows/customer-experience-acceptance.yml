@@ -1,7 +1,7 @@
 name: Customer experience acceptance (synthetic only)
 on:
   push:
-    branches: [sandbox/customer-experience-v2]
+    branches: [sandbox/customer-experience-v2, sandbox/ifrm-integrated-v3]
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,6 +21,8 @@ jobs:
           echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
           python3 -m venv "$RUNNER_TEMP/experience-venv"
           "$RUNNER_TEMP/experience-venv/bin/python" -m pip install -r task03/requirements-test.txt playwright==1.62.0
+      - name: IFRM model tests
+        run: node --test task03/test_fit_model.mjs
       - name: Run actual Chrome tests
         run: |
           mkdir -p "$RUNNER_TEMP/experience-evidence"
