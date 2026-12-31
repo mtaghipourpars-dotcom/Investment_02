@@ -82,3 +82,6 @@ T03.01/03/04: fictional 21 entry types across both waves; 126 independent expect
 | M06 / T03.05–06 | Separate encrypted dossier, versioned profile choices, 12 fixed portfolio snapshots, journal replay, export/restore, CAS | Browser and actual human tests, multi-user identity and consent, real holdings, independently anchored audit, security gate |
 | M07 / T03.07 | Explicit opt-in synthetic crossing rule; direction, freshness gap, cooldown, deletion and journal | Real feed and scheduling, custom thresholds, concentration alerts, external delivery, legal and customer acceptance |
 No main merge or operational release. Assumed acceptance is a development premise only. See [continuation evidence](task03-wave2-conditional.md#conditional-dossier-and-alerts).
+
+## Pre-Task04 cross-repository reuse audit — 2026-12-31
+Six pinned trees reviewed; 33 existing scope decisions unchanged. See [full findings and reuse packages R01–R06](sibling-repository-audit-2026-12-31.md) and [traceability](sibling-reuse-traceability.json). R01 actual offline archive audit complete (18 Git-verified files; 10,227 daily records + 22,869 market snapshot rows; anomalies retained). R02–R06 remain conditional on rights, data, security, human, legal and scale acceptance. No customer-facing source integration, no auth bypass import, no public release. Main remains unchanged.
