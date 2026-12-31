@@ -1,0 +1,31 @@
+test_assessment_encrypted_export_restore_in_clean_context (__main__.ExperienceTests.test_assessment_encrypted_export_restore_in_clean_context) ... ok
+test_dossier_and_profile (__main__.ExperienceTests.test_dossier_and_profile) ... ok
+test_failed_refresh_never_displays_old_amount (__main__.ExperienceTests.test_failed_refresh_never_displays_old_amount) ... ok
+test_fast_entry_and_live_home_projection (__main__.ExperienceTests.test_fast_entry_and_live_home_projection) ... ok
+test_home_and_architecture_navigation (__main__.ExperienceTests.test_home_and_architecture_navigation) ... ok
+test_integrated_fit_example_and_gate (__main__.ExperienceTests.test_integrated_fit_example_and_gate) ... ok
+test_market_coverage_not_live_or_signal (__main__.ExperienceTests.test_market_coverage_not_live_or_signal) ... ok
+test_outlook_independent_scenarios (__main__.ExperienceTests.test_outlook_independent_scenarios) ... ok
+test_shared_ownership_and_versioned_assessment (__main__.ExperienceTests.test_shared_ownership_and_versioned_assessment) ... ok
+test_six_states_and_21_assets (__main__.ExperienceTests.test_six_states_and_21_assets) ... ok
+test_theme_mobile_and_no_fake_fit (__main__.ExperienceTests.test_theme_mobile_and_no_fake_fit) ... ok
+test_unclassified_and_no_persistence (__main__.ExperienceTests.test_unclassified_and_no_persistence) ... ok
+test_backup_in_fresh_context (__main__.ExperienceDossierTests.test_backup_in_fresh_context) ... ok
+test_profile_portfolio_alert_reload (__main__.ExperienceDossierTests.test_profile_portfolio_alert_reload) ... ok
+test_backup_restore_in_clean_isolated_browser_context (test_browser_vault.BrowserVaultTests.test_backup_restore_in_clean_isolated_browser_context) ... ok
+test_cross_tab_removal_tombstone_and_conflict (test_browser_vault.BrowserVaultTests.test_cross_tab_removal_tombstone_and_conflict) ... ok
+test_csp_blocks_inline_script_and_no_external_network (test_browser_vault.BrowserVaultTests.test_csp_blocks_inline_script_and_no_external_network) ... ok
+test_ephemeral_context_close_discards_fixture (test_browser_vault.BrowserVaultTests.test_ephemeral_context_close_discards_fixture) ... ok
+test_eviction_detection_and_persistence_request (test_browser_vault.BrowserVaultTests.test_eviction_detection_and_persistence_request) ... ok
+test_fresh_nonce_on_every_write_and_new_export_no_cleartext (test_browser_vault.BrowserVaultTests.test_fresh_nonce_on_every_write_and_new_export_no_cleartext) ... ok
+test_invalid_backup_and_future_schema_do_not_replace_record (test_browser_vault.BrowserVaultTests.test_invalid_backup_and_future_schema_do_not_replace_record) ... ok
+test_isolated_contexts_same_passphrase_distinct_salts (test_browser_vault.BrowserVaultTests.test_isolated_contexts_same_passphrase_distinct_salts) ... ok
+test_persistent_real_browser_profile_relaunch (test_browser_vault.BrowserVaultTests.test_persistent_real_browser_profile_relaunch) ... ok
+test_two_tabs_concurrent_conflict_and_no_lost_write (test_browser_vault.BrowserVaultTests.test_two_tabs_concurrent_conflict_and_no_lost_write) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 37.488s
+
+OK
+Chromium desktop persistence request: granted=False, persisted=False (not guaranteed retention)
+Chromium desktop initial PBKDF2 observed 145.5 ms (not mobile benchmark)

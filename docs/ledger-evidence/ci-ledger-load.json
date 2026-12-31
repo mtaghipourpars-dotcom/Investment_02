@@ -1,0 +1,32 @@
+{
+  "users": 1000,
+  "peak_client_tasks_in_flight": 1000,
+  "elapsed_seconds": 2.318,
+  "http_status": {
+    "200": 1000
+  },
+  "errors": [],
+  "read": {
+    "n": 950,
+    "p50_ms": 1431.8,
+    "p95_ms": 2067.9,
+    "max_ms": 2142.3
+  },
+  "sale": {
+    "n": 20,
+    "p50_ms": 740.1,
+    "p95_ms": 945.3,
+    "max_ms": 1049.0
+  },
+  "market": {
+    "n": 30,
+    "p50_ms": 570.8,
+    "p95_ms": 593.8,
+    "max_ms": 597.9
+  },
+  "verified_positions": 1000,
+  "verified_audit_chains": 1000,
+  "read_slo_2s_pass": false,
+  "functional_pass": true,
+  "workload": "950 ledger reads, 20 partial/full sales, 30 shared market reads; fixture seeded sessions, not simultaneous logins"
+}

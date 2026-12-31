@@ -1,0 +1,414 @@
+TAP version 13
+# Subtest: no score, capacity zero distinct from unknown
+ok 1 - no score, capacity zero distinct from unknown
+  ---
+  duration_ms: 6.723465
+  type: 'test'
+  ...
+# Subtest: unknown goal unit and mismatched target invalid
+ok 2 - unknown goal unit and mismatched target invalid
+  ---
+  duration_ms: 0.510405
+  type: 'test'
+  ...
+# Subtest: arbitrary or personal profile fields rejected
+ok 3 - arbitrary or personal profile fields rejected
+  ---
+  duration_ms: 0.28026
+  type: 'test'
+  ...
+# Subtest: obligations and debt strict exact integer toman conversions
+ok 4 - obligations and debt strict exact integer toman conversions
+  ---
+  duration_ms: 0.392138
+  type: 'test'
+  ...
+# Subtest: shared ownership exact personal share separates other owner
+ok 5 - shared ownership exact personal share separates other owner
+  ---
+  duration_ms: 1.049524
+  type: 'test'
+  ...
+# Subtest: invalid share does not assume full ownership
+ok 6 - invalid share does not assume full ownership
+  ---
+  duration_ms: 0.278298
+  type: 'test'
+  ...
+# Subtest: cash proceeds cannot exceed investor share
+ok 7 - cash proceeds cannot exceed investor share
+  ---
+  duration_ms: 2.187631
+  type: 'test'
+  ...
+# Subtest: capture reproduces fit and excludes raw names, no recommendation
+ok 8 - capture reproduces fit and excludes raw names, no recommendation
+  ---
+  duration_ms: 1.4738
+  type: 'test'
+  ...
+# Subtest: invalid mode, duplicate ID and future data denied
+ok 9 - invalid mode, duplicate ID and future data denied
+  ---
+  duration_ms: 0.940651
+  type: 'test'
+  ...
+# Subtest: bad or manual benchmark not admitted
+ok 10 - bad or manual benchmark not admitted
+  ---
+  duration_ms: 0.621082
+  type: 'test'
+  ...
+# Subtest: unknown retained in snapshot, not converted to zero
+ok 11 - unknown retained in snapshot, not converted to zero
+  ---
+  duration_ms: 0.532038
+  type: 'test'
+  ...
+# Subtest: v1 dossier migrates on explicit save, prior events identical
+ok 12 - v1 dossier migrates on explicit save, prior events identical
+  ---
+  duration_ms: 89.331557
+  type: 'test'
+  ...
+# Subtest: assessment repeat, clear, history and restore
+ok 13 - assessment repeat, clear, history and restore
+  ---
+  duration_ms: 2.898999
+  type: 'test'
+  ...
+# Subtest: invalid assessment does not change dossier and downgrade rejected
+ok 14 - invalid assessment does not change dossier and downgrade rejected
+  ---
+  duration_ms: 0.943475
+  type: 'test'
+  ...
+# Subtest: readiness never authorizes allocator even with complete inputs
+ok 15 - readiness never authorizes allocator even with complete inputs
+  ---
+  duration_ms: 0.49992
+  type: 'test'
+  ...
+# Subtest: actual facade → assessment → replay: 3 assets / FRESH
+ok 16 - actual facade → assessment → replay: 3 assets / FRESH
+  ---
+  duration_ms: 5.777185
+  type: 'test'
+  ...
+# Subtest: actual facade → assessment → replay: 3 assets / CLOSED
+ok 17 - actual facade → assessment → replay: 3 assets / CLOSED
+  ---
+  duration_ms: 0.86706
+  type: 'test'
+  ...
+# Subtest: actual facade → assessment → replay: 3 assets / STALE
+ok 18 - actual facade → assessment → replay: 3 assets / STALE
+  ---
+  duration_ms: 0.773651
+  type: 'test'
+  ...
+# Subtest: actual facade → assessment → replay: 3 assets / ANOMALY
+ok 19 - actual facade → assessment → replay: 3 assets / ANOMALY
+  ---
+  duration_ms: 0.434312
+  type: 'test'
+  ...
+# Subtest: actual facade → assessment → replay: 3 assets / MISSING
+ok 20 - actual facade → assessment → replay: 3 assets / MISSING
+  ---
+  duration_ms: 0.550606
+  type: 'test'
+  ...
+# Subtest: actual facade → assessment → replay: 3 assets / MANUAL
+ok 21 - actual facade → assessment → replay: 3 assets / MANUAL
+  ---
+  duration_ms: 1.361613
+  type: 'test'
+  ...
+# Subtest: actual facade → assessment → replay: 21 assets / FRESH
+ok 22 - actual facade → assessment → replay: 21 assets / FRESH
+  ---
+  duration_ms: 1.017116
+  type: 'test'
+  ...
+# Subtest: actual facade → assessment → replay: 21 assets / CLOSED
+ok 23 - actual facade → assessment → replay: 21 assets / CLOSED
+  ---
+  duration_ms: 0.847211
+  type: 'test'
+  ...
+# Subtest: actual facade → assessment → replay: 21 assets / STALE
+ok 24 - actual facade → assessment → replay: 21 assets / STALE
+  ---
+  duration_ms: 1.480571
+  type: 'test'
+  ...
+# Subtest: actual facade → assessment → replay: 21 assets / ANOMALY
+ok 25 - actual facade → assessment → replay: 21 assets / ANOMALY
+  ---
+  duration_ms: 1.534301
+  type: 'test'
+  ...
+# Subtest: actual facade → assessment → replay: 21 assets / MISSING
+ok 26 - actual facade → assessment → replay: 21 assets / MISSING
+  ---
+  duration_ms: 1.247912
+  type: 'test'
+  ...
+# Subtest: actual facade → assessment → replay: 21 assets / MANUAL
+ok 27 - actual facade → assessment → replay: 21 assets / MANUAL
+  ---
+  duration_ms: 0.750216
+  type: 'test'
+  ...
+# Subtest: actual facade → assessment → replay: 0 assets / FRESH
+ok 28 - actual facade → assessment → replay: 0 assets / FRESH
+  ---
+  duration_ms: 0.191277
+  type: 'test'
+  ...
+# Subtest: actual facade → assessment → replay: 0 assets / CLOSED
+ok 29 - actual facade → assessment → replay: 0 assets / CLOSED
+  ---
+  duration_ms: 0.151377
+  type: 'test'
+  ...
+# Subtest: actual facade → assessment → replay: 0 assets / STALE
+ok 30 - actual facade → assessment → replay: 0 assets / STALE
+  ---
+  duration_ms: 0.26685
+  type: 'test'
+  ...
+# Subtest: actual facade → assessment → replay: 0 assets / ANOMALY
+ok 31 - actual facade → assessment → replay: 0 assets / ANOMALY
+  ---
+  duration_ms: 0.142283
+  type: 'test'
+  ...
+# Subtest: actual facade → assessment → replay: 0 assets / MISSING
+ok 32 - actual facade → assessment → replay: 0 assets / MISSING
+  ---
+  duration_ms: 0.130956
+  type: 'test'
+  ...
+# Subtest: actual facade → assessment → replay: 0 assets / MANUAL
+ok 33 - actual facade → assessment → replay: 0 assets / MANUAL
+  ---
+  duration_ms: 0.191807
+  type: 'test'
+  ...
+# Subtest: transaction-model: ciphertext-only write and read from independent instance
+ok 34 - transaction-model: ciphertext-only write and read from independent instance
+  ---
+  duration_ms: 292.261473
+  type: 'test'
+  ...
+# Subtest: transaction-model: one CAS winner, stale revision rejected
+ok 35 - transaction-model: one CAS winner, stale revision rejected
+  ---
+  duration_ms: 241.681751
+  type: 'test'
+  ...
+# Subtest: transaction-model: fresh nonce for writes and exports, authenticated recovery
+ok 36 - transaction-model: fresh nonce for writes and exports, authenticated recovery
+  ---
+  duration_ms: 320.71447
+  type: 'test'
+  ...
+# Subtest: transaction-model: errors fail closed, quota leaves committed bytes unchanged
+ok 37 - transaction-model: errors fail closed, quota leaves committed bytes unchanged
+  ---
+  duration_ms: 261.611359
+  type: 'test'
+  ...
+# Subtest: transaction-model: delete tombstone invalidates another unlocked instance
+ok 38 - transaction-model: delete tombstone invalidates another unlocked instance
+  ---
+  duration_ms: 336.876037
+  type: 'test'
+  ...
+# Subtest: profile revisions are replayable and prior entries immutable
+ok 39 - profile revisions are replayable and prior entries immutable
+  ---
+  duration_ms: 6.2263
+  type: 'test'
+  ...
+# Subtest: all 12 fixed portfolio snapshots, known sum and unknown not zero
+ok 40 - all 12 fixed portfolio snapshots, known sum and unknown not zero
+  ---
+  duration_ms: 7.7737
+  type: 'test'
+  ...
+# Subtest: reject personal fields, invalid scenario, event changes and future schema
+ok 41 - reject personal fields, invalid scenario, event changes and future schema
+  ---
+  duration_ms: 0.835223
+  type: 'test'
+  ...
+# Subtest: alert direction, duplicate, stale gap, cooldown and rule replacement
+ok 42 - alert direction, duplicate, stale gap, cooldown and rule replacement
+  ---
+  duration_ms: 7.055173
+  type: 'test'
+  ...
+# Subtest: encrypted storage, separate fixture namespace, CAS and clean recovery
+ok 43 - encrypted storage, separate fixture namespace, CAS and clean recovery
+  ---
+  duration_ms: 813.359684
+  type: 'test'
+  ...
+# Subtest: Persian Arabic numerals and strict integer IRR
+ok 44 - Persian Arabic numerals and strict integer IRR
+  ---
+  duration_ms: 2.366204
+  type: 'test'
+  ...
+# Subtest: signed half even precision
+ok 45 - signed half even precision
+  ---
+  duration_ms: 0.235824
+  type: 'test'
+  ...
+# Subtest: unknown ownership is not free, debt unknown not zero
+ok 46 - unknown ownership is not free, debt unknown not zero
+  ---
+  duration_ms: 0.814772
+  type: 'test'
+  ...
+# Subtest: fiduciary excluded, owned consumer and restricted separate
+ok 47 - fiduciary excluded, owned consumer and restricted separate
+  ---
+  duration_ms: 0.445288
+  type: 'test'
+  ...
+# Subtest: unknown price prevents complete net worth and stress
+ok 48 - unknown price prevents complete net worth and stress
+  ---
+  duration_ms: 0.23347
+  type: 'test'
+  ...
+# Subtest: cumulative waterfall 200-150-120=70
+ok 49 - cumulative waterfall 200-150-120=70
+  ---
+  duration_ms: 0.292889
+  type: 'test'
+  ...
+# Subtest: late receipt cannot cover earlier deadline; no duplicate use
+ok 50 - late receipt cannot cover earlier deadline; no duplicate use
+  ---
+  duration_ms: 0.18676
+  type: 'test'
+  ...
+# Subtest: unknown and absent obligations different; incomplete resources not pass
+ok 51 - unknown and absent obligations different; incomplete resources not pass
+  ---
+  duration_ms: 0.243315
+  type: 'test'
+  ...
+# Subtest: positive scenario loss and zero loss budget, no global score
+ok 52 - positive scenario loss and zero loss budget, no global score
+  ---
+  duration_ms: 0.449083
+  type: 'test'
+  ...
+# Subtest: leveraged and unknown securities block aggregate conclusion
+ok 53 - leveraged and unknown securities block aggregate conclusion
+  ---
+  duration_ms: 0.736615
+  type: 'test'
+  ...
+# Subtest: stale anomaly manual missing suspend stress and goal
+ok 54 - stale anomaly manual missing suspend stress and goal
+  ---
+  duration_ms: 0.316565
+  type: 'test'
+  ...
+# Subtest: goal actual ratio uncapped, unit conversion and no invalid benchmark
+ok 55 - goal actual ratio uncapped, unit conversion and no invalid benchmark
+  ---
+  duration_ms: 0.28671
+  type: 'test'
+  ...
+# Subtest: estimated amount separated from coverage
+ok 56 - estimated amount separated from coverage
+  ---
+  duration_ms: 0.165358
+  type: 'test'
+  ...
+# Subtest: no prior snapshot after failure and foreign mode rejected
+ok 57 - no prior snapshot after failure and foreign mode rejected
+  ---
+  duration_ms: 0.141442
+  type: 'test'
+  ...
+# Subtest: all five educational patterns sum to 100 and independent of profile
+ok 58 - all five educational patterns sum to 100 and independent of profile
+  ---
+  duration_ms: 0.165809
+  type: 'test'
+  ...
+# Subtest: monthly contribution, real discount, no forecast probability
+ok 59 - monthly contribution, real discount, no forecast probability
+  ---
+  duration_ms: 1.569665
+  type: 'test'
+  ...
+# PASS exact toman and remainder
+# PASS max safe integer roundtrip
+# PASS Tehran Nowruz boundary
+# PASS UTC only and invalid calendar
+# 4 presentation tests passed. Reference only, not UI acceptance.
+# Subtest: task03/test_presentation.mjs
+ok 6 - task03/test_presentation.mjs
+  ---
+  duration_ms: 421.619222
+  type: 'test'
+  ...
+# PASS historical summer boundary
+# PASS leap Esfand
+# PASS late UTC rollover
+# PASS vault port lifecycle and failure vocabulary (fixture only)
+# 4 QA presentation/port checks passed.
+# Subtest: task03/test_qa_presentation.mjs
+ok 7 - task03/test_qa_presentation.mjs
+  ---
+  duration_ms: 69.581779
+  type: 'test'
+  ...
+# PASS actual AES-GCM ciphertext, unique nonce, fixture-only/optimistic revision
+# PASS lock/unlock and wrong-passphrase authentication
+# PASS actual encrypted export + atomic restore + tamper/truncation/future version rejection
+# PASS remove/lock, persistence not claimed
+# Subtest: task03/test_vault_crypto.mjs
+ok 8 - task03/test_vault_crypto.mjs
+  ---
+  duration_ms: 755.231815
+  type: 'test'
+  ...
+# Subtest: known allocation uses exactly approved shares, no synthetic segments
+ok 63 - known allocation uses exactly approved shares, no synthetic segments
+  ---
+  duration_ms: 2.445989
+  type: 'test'
+  ...
+# Subtest: empty, invalid and unavailable shares clear the visual
+ok 64 - empty, invalid and unavailable shares clear the visual
+  ---
+  duration_ms: 1.925448
+  type: 'test'
+  ...
+# Subtest: two observations have common absolute scale, unavailable data hides them
+ok 65 - two observations have common absolute scale, unavailable data hides them
+  ---
+  duration_ms: 1.8936
+  type: 'test'
+  ...
+1..65
+# tests 65
+# suites 0
+# pass 65
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1843.569277
