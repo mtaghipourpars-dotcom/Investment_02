@@ -168,8 +168,28 @@ def _market(state,cut,calendar,*,research=False):
         if t=="eur":
             history={};valid=False  # EUR real research rejected: never present a shared fixture as a public reference.
         extended.append({"asset_type":t,"label":_TYPES[t][-1],"rate_irr":rule["value_irr"] if valid else None,"as_of":rule["as_of"] if valid else None,"status":actual,"price_type":_basis(t,actual),"nav_gap":gap,"nav_status":"RESEARCH_ONLY" if t in WAVE2_SECURITIES and _TYPES[t][0]=="ETF" else "NOT_APPLICABLE","note":"روش نرخ‌گذاری یورو تأیید نشده است." if t=="eur" else "فقط نرخ نمونه؛ منبع واقعی تأیید نشده است.",**history})
-    return {"extended_items":extended,"status":"SAMPLE" if state in ("FRESH","CLOSED") else "UNAVAILABLE","label":"دامنه قیمت ۹۰روزه نمونه؛ هیچ داده زنده یا سیگنال خریدوفروش نیست.",
+    return {"quality_overview":_market_quality([*items,*extended]),"extended_items":extended,"status":"SAMPLE" if state in ("FRESH","CLOSED") else "UNAVAILABLE","label":"دامنه قیمت ۹۰روزه نمونه؛ هیچ داده زنده یا سیگنال خریدوفروش نیست.",
             "publication_enabled":False,"items":items}
+
+def _market_quality(items):
+    """Descriptive coverage of the existing projection; no new quote or ranking.
+    Count per instrument, not by capital or price units. Never treats EUR as usable
+    just because its fixture status is FRESH. Normal closure is not stale.
+    """
+    groups={"precious": {"gold","coin","coin_bahar","coin_half","coin_quarter"},
+            "fx":{"usd","eur","usdt"},"securities":WAVE2_SECURITIES}
+    result=[]
+    for key,types in groups.items():
+        rows=[i for i in items if i["asset_type"] in types]
+        if len({i["asset_type"] for i in rows})!=len(rows):raise ValueError("duplicate market identity")
+        counts={k:0 for k in ("current","closed","delayed","unavailable")}
+        for i in rows:
+            rate=i.get("rate_irr");status=i.get("status")
+            bucket=({"FRESH":"current","CLOSED":"closed","STALE":"delayed"}.get(status,"unavailable")
+                    if type(rate) is int and rate>0 and i.get("as_of") else "unavailable")
+            counts[bucket]+=1
+        result.append({"group":key,"total":len(rows),**counts,"public_eligible":False})
+    return result
 
 def evaluate(entries=None,state="FRESH"):
     """Read-only sandbox public operation. No hidden real-data or execution path."""

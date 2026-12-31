@@ -40,18 +40,21 @@ export function evaluateFit(summary,metadata,profile){
  const values=known.map(({h})=>big(h.value_irr));const knownTotal=add(values);
  const uncertain=known.filter(({h})=>['ESTIMATE','STALE_ESTIMATE'].includes(h.coverage));
  const buckets={investable:0n,consumptive:0n,restricted:0n,unclassified:0n,excluded:0n};
- let unknownOwned=false,unknownInvestable=false;const eligible=[];
+ let unknownOwned=false,unknownInvestable=false,ownedKnown=0n;const eligible=[];
  for(const {h,m} of rows){
-   const v=safe(h.value_irr)?big(h.value_irr):null;
+   let v=safe(h.value_irr)?big(h.value_irr):null;
    if(m.ownership==='fiduciary'){if(v!==null)buckets.excluded+=v;continue}
    if(m.ownership!=='owned'){unknownOwned=true;unknownInvestable=true;if(v!==null)buckets.unclassified+=v;continue}
+   const share=m.shareBp??10000;
+   if(!Number.isInteger(share)||share<1||share>10000){unknownOwned=true;unknownInvestable=true;if(v!==null)buckets.unclassified+=v;continue}
+   if(v!==null){const personal=halfEven(v*BigInt(share),10000n);buckets.excluded+=v-personal;v=personal;ownedKnown+=v}
    if(v===null){unknownOwned=true;if(m.purpose!=='consumptive'&&m.restriction!=='restricted')unknownInvestable=true;continue}
    if(m.purpose==='consumptive')buckets.consumptive+=v;
    else if(m.restriction==='restricted'||m.purpose==='restricted')buckets.restricted+=v;
    else if(m.purpose==='investable'&&m.restriction==='free'){buckets.investable+=v;eligible.push({h,m,v})}
    else {buckets.unclassified+=v;unknownInvestable=true}
  }
- const ownedKnown=add([buckets.investable,buckets.consumptive,buckets.restricted,...known.filter(({m})=>m.ownership==='owned'&&m.purpose!=='consumptive'&&m.restriction!=='restricted'&&m.purpose!=='restricted'&&!(m.purpose==='investable'&&m.restriction==='free')).map(({h})=>big(h.value_irr))]);
+
  const netWorth=unknownOwned||!safe(profile.debt)?null:ownedKnown-big(profile.debt);
  const qualityOK=['FRESH','CLOSED'].includes(summary.state);
  const usable=({h})=>['KNOWN','RECORDED'].includes(h.coverage);
@@ -74,7 +77,17 @@ export function evaluateFit(summary,metadata,profile){
    const rate=profile.goalUnit==='toman'?10:summary.market?.items?.find(i=>i.asset_type===profile.goalUnit&&['FRESH','CLOSED'].includes(i.status))?.rate_irr;
    if(safe(rate)&&rate>0){const denominator=big(profile.goalAmount)*big(rate);goal={unit:profile.goalUnit,percent:div(buckets.investable,denominator),equivalent:Number(halfEven(buckets.investable*100n,big(rate)))/100,target:profile.goalAmount};}
  }
- return {state:'DESCRIPTIVE_RESEARCH',target:blocked,buckets,ownedKnown,netWorth,unknownOwned,unknownInvestable,knownCount:known.length,totalCount:rows.length,knownTotal,uncertainShare:div(add(uncertain.map(({h})=>big(h.value_irr))),knownTotal),exposure,liquid,stress,goal,qualityOK};
+ const gaps=[];
+ if(unknownInvestable||eligible.length===0)gaps.push('OWNERSHIP_OR_SCOPE');
+ if(!qualityOK||eligible.some(x=>!usable(x)))gaps.push('MARKET_QUALITY');
+ if(!safe(profile.capacity)||profile.capacity>100)gaps.push('CAPACITY');
+ if(!safe(profile.debt))gaps.push('DEBT');
+ if(profile.obligations==null)gaps.push('OBLIGATIONS');
+ if(!goal)gaps.push('GOAL');
+ if(!profile.horizon)gaps.push('HORIZON');
+ if(!profile.access)gaps.push('ACCESS');
+ const readiness={state:gaps.length?'INPUTS_INCOMPLETE':'DESCRIPTIVE_INPUTS_PRESENT',gaps,productionGate:'BLOCKED_BY_GATE'};
+ return {state:'DESCRIPTIVE_RESEARCH',target:blocked,readiness,buckets,ownedKnown,netWorth,unknownOwned,unknownInvestable,knownCount:known.length,totalCount:rows.length,knownTotal,uncertainShare:div(add(uncertain.map(({h})=>big(h.value_irr))),knownTotal),exposure,liquid,stress,goal,qualityOK};
 }
 export function outlook({initial,monthly,years,rates,weights,inflation}){
  if(!safe(initial)||!safe(monthly)||!Number.isInteger(years)||years<1||years>10||!Array.isArray(rates)||rates.length!==4||rates.some(x=>!Number.isFinite(x)||x< -50||x>100)||!referencePatterns.includes(weights)||!Number.isFinite(inflation)||inflation<0||inflation>100)throw Error('invalid scenario');

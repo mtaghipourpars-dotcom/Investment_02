@@ -1,4 +1,5 @@
 import {evaluateFit,fixtureMetadata,integerInput,tomanInput,referencePatterns,outlook} from './fit-model.mjs';
+import {emptyProfile,validateProfile,captureAssessment,personalLimit,profileDimensions} from './assessment-model.mjs';
 const $=id=>document.getElementById(id);
 const fmt=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:2});
 const n=v=>fmt.format(v);
@@ -6,12 +7,12 @@ const money=v=>{if(v===null||v===undefined)return 'نامعلوم';const a=v<0n?
 const el=(tag,parent,value,cls)=>{const a=document.createElement(tag);if(value!==undefined)a.textContent=value;if(cls)a.className=cls;parent.append(a);return a};
 const text=(id,value)=>$(id).textContent=value;
 const reset=id=>{$(id).replaceChildren();return $(id)};
-let summary=null,metadata=Object.create(null),profile={},revision=0;
+let summary=null,metadata=Object.create(null),profile=emptyProfile(),revision=0;
 const val=id=>$(id).value;
 const groupTitles={fixed:'نقد و درآمد ثابت',gold:'طلا و سکه',fx:'ارز',equity:'سهام',other:'سایر / نامشخص'};
 function render(){
  const f=evaluateFit(summary,metadata,profile);
- const own=reset('owned-summary'),ex=reset('fit-exposure'),steps=reset('liq-steps');
+ const own=reset('owned-summary'),ex=reset('fit-exposure'),steps=reset('liq-steps'),gaps=reset('fit-gaps');text('fit-readiness','داده کافی در دسترس نیست.');
  if(!f.buckets){for(const id of ['liq-result','stress-result','fit-quality','goal-result'])text(id,'نامعلوم');for(const id of ['liq-info','stress-info','fit-quality-info','goal-info'])text(id,'');$('goal-progress').hidden=true;text('fit-lead','برای ارزیابی توصیفی، ابتدا داده نمونه لازم است.');text('fit-home-summary','اطلاعات کافی برای بررسی تناسب در دسترس نیست.');return}
  for(const [label,v] of [['دارایی شخصی معلوم',f.ownedKnown],['قابل سرمایه‌گذاری معلوم',f.buckets.investable],['مصرفی و مقید',f.buckets.consumptive+f.buckets.restricted],['طبقه‌بندی نامعلوم',f.buckets.unclassified],['امانی / خارج از ثروت',f.buckets.excluded],['خالص ثروت',f.netWorth]]){const box=el('div',own,undefined,'mini-stat');el('small',box,label);el('strong',box,money(v))}
  const statuses={UNKNOWN:'تعهدات نامعلوم',NOT_APPLICABLE:'تعهد ثبت‌شده‌ای نیست',GAP:'کسری برآوردی',OBSERVED_GAP:'کسری نسبت به وجه معلوم',COVERED:'پوشش در نمونه کامل است',PARTIAL:'پوشش هنوز کامل تأیید نشده'};
@@ -27,6 +28,10 @@ function render(){
  if(f.goal){$('goal-progress').value=Math.min(100,f.goal.percent);text('goal-info','ارزش معادل قابل تخصیص: '+n(f.goal.equivalent)+' از هدف '+n(f.goal.target)+' '+({toman:'تومان',usd:'دلار',gold:'گرم طلا'}[f.goal.unit]));}else text('goal-info','هدف، مالکیت و نرخ معتبر نمونه باید مشخص باشند.');
  const lead=f.liquid.state==='GAP'||f.liquid.state==='OBSERVED_GAP'?statuses[f.liquid.state]+'؛ جزئیات موعد را ببینید.':f.stress.state==='GAP'?'کاهش ارزش در مثال از ظرفیت مالی ثبت‌شده بیشتر است.':f.unknownInvestable?'ابتدا طبقه‌بندی دارایی‌ها را کامل کنید.':'چهار محور را جداگانه بررسی کنید؛ امتیاز کلی یا پیشنهاد شخصی نداریم.';
  text('fit-lead',lead);text('fit-home-summary',lead);
+ const labels={OWNERSHIP_OR_SCOPE:'سهم مالکیت و محدودیت دارایی',MARKET_QUALITY:'نرخ معتبر در همه دارایی‌های قابل تخصیص',CAPACITY:'توان تحمل افت از نظر مالی',DEBT:'مانده بدهی',OBLIGATIONS:'موعد پرداخت‌ها',GOAL:'مقدار و واحد هدف',HORIZON:'افق زمانی',ACCESS:'دسترسی به ابزار سرمایه‌گذاری'};
+ text('fit-readiness',f.readiness.gaps.length?'برخی ورودی‌ها هنوز نامشخص‌اند. تکمیل جزئیات اختیاری است.':'ورودی‌های پایه این نمونه مشخص‌اند؛ ترکیب هدف شخصی همچنان مجاز نیست.');
+ for(const g of f.readiness.gaps)el('li',gaps,labels[g]||g);
+ el('li',gaps,'فعال‌سازی ترکیب هدف نیازمند پذیرش داده، روش، حقوق و امنیت مستقل است.');
 }
 function options(parent,caption,values,current,valueChange){const wrap=el('label',parent,caption,'meta-field'),s=el('select',wrap);for(const [v,label] of values){const o=el('option',s,label);o.value=v;}s.value=current??'';s.addEventListener('change',()=>valueChange(s.value));return s}
 function renderMeta(){
@@ -35,14 +40,15 @@ function renderMeta(){
   const m=Object.hasOwn(metadata,h.holding_id)?metadata[h.holding_id]:(metadata[h.holding_id]={});
   const row=el('div',root,undefined,'meta-row');el('strong',row,h.label+' · '+(h.value_irr===null?'نامعلوم':money(BigInt(h.value_irr))));
   const fields=el('div',row,undefined,'fit-form-grid');
-  const update=(k,v)=>{m[k]=v;render()};
-  options(fields,'مالکیت',[['','نامعلوم'],['owned','سهم شخصی من'],['fiduciary','امانی / متعلق به غیر']],m.ownership,v=>update('ownership',v));
+  const update=(k,v)=>{m[k]=v;if(k==='ownership'){m.shareBp=10000;m.proceeds=null;m.availableMonth=null;renderMeta()}render()};
+  options(fields,'مالکیت',[['','نامعلوم'],['owned','تمام یا بخشی متعلق به من'],['fiduciary','امانی / متعلق به غیر']],m.ownership,v=>update('ownership',v));
   options(fields,'هدف دارایی',[['','نامعلوم'],['investable','قابل سرمایه‌گذاری'],['consumptive','مصرفی'],['restricted','اختصاص‌یافته به تعهد']],m.purpose,v=>update('purpose',v));
   options(fields,'محدودیت',[['','نامعلوم'],['free','بدون محدودیت اعلام‌شده'],['restricted','در رهن / مقید']],m.restriction,v=>update('restriction',v));
+  const shareLabel=el('label',fields,'سهم من از مبلغ ثبت‌شده (٪)','meta-field'),share=el('input',shareLabel);share.inputMode='numeric';share.maxLength=3;share.value=String((m.shareBp??10000)/100);share.disabled=m.ownership!=='owned';
   const monthLabel=el('label',fields,'ماه دسترسی به خالص وجه','meta-field'),month=el('input',monthLabel);month.inputMode='numeric';month.maxLength=3;month.value=m.availableMonth??'';
   const proceedsLabel=el('label',fields,'خالص دریافتی فرضی (تومان)','meta-field'),proceeds=el('input',proceedsLabel);proceeds.inputMode='numeric';proceeds.maxLength=16;proceeds.value=m.proceeds==null?'':String(m.proceeds/10);
-  const save=el('button',fields,'ثبت فرض دسترسی','outline');save.type='button';const error=el('small',row,undefined,'caption');
-  save.addEventListener('click',()=>{try{const mo=integerInput(month.value,120),pr=tomanInput(proceeds.value);if((mo===null)!==(pr===null)||pr!==null&&(!Number.isSafeInteger(h.value_irr)||pr>h.value_irr))throw Error();m.availableMonth=mo;m.proceeds=pr;error.textContent='فرض دسترسی ثبت شد.';render()}catch{error.textContent='ماه و مبلغ معتبر و کمتر یا مساوی ارزش معلوم لازم است.'}});
+  const save=el('button',fields,'ثبت سهم و فرض دسترسی','outline');save.type='button';const error=el('small',row,undefined,'caption');
+  save.addEventListener('click',()=>{try{const mo=integerInput(month.value,120),pr=tomanInput(proceeds.value),pct=integerInput(share.value,100);if(pct===null||pct===0||m.ownership!=='owned'&&pct!==100)throw Error();const bp=pct*100,limit=personalLimit(h,{...m,shareBp:bp});if((mo===null)!==(pr===null)||pr!==null&&(limit===null||pr>limit))throw Error();m.shareBp=bp;m.availableMonth=mo;m.proceeds=pr;error.textContent='فرض دسترسی ثبت شد.';render()}catch{error.textContent='سهم ۱ تا ۱۰۰٪ و مبلغ کمتر یا مساوی سهم معلوم شما لازم است.'}});
  }
 }
 document.addEventListener('sarang-summary',e=>{
@@ -58,14 +64,22 @@ function readProfile(){
  const o=val('fp-ob');let obligations=o==='none'?[]:null;
  if(o==='has'){obligations=[];for(const i of [1,2]){const a=tomanInput(val('fp-o'+i)),m=integerInput(val('fp-m'+i),120);if(a===null&&m===null&&i===2)continue;if(a===null||m===null||a===0)throw Error();obligations.push({amount:a,month:m})}}
  const p={horizon:val('fp-horizon'),obligations,access:val('fp-access'),goalUnit:val('fp-unit'),goalAmount:integerInput(val('fp-goal')),debt:tomanInput(val('fp-debt')),capacity:integerInput(val('fp-capacity'),100),tolerance:val('fp-tolerance'),knowledge:val('fp-knowledge'),behavior:val('fp-behavior'),income:val('fp-income')};
- if((p.goalUnit==='')!==(p.goalAmount===null)||p.goalAmount===0)throw Error();return p
+ if((p.goalUnit==='')!==(p.goalAmount===null)||p.goalAmount===0)throw Error();return validateProfile(p)
 }
-$('fit-profile-form').addEventListener('submit',e=>{e.preventDefault();try{profile=readProfile();revision++;text('fp-status','شرایط فرضی ثبت شد · بازبینی '+n(revision));render()}catch{text('fp-status','مقدار یا واحد نامعتبر است؛ نتیجه قبلی حفظ شد.')}});
-$('fit-profile-form').addEventListener('reset',()=>{profile={};revision++;text('fp-status','پاسخ‌های موقت پاک شدند.');$('fp-ob-fields').hidden=true;render()});
+$('fit-profile-form').addEventListener('submit',e=>{e.preventDefault();try{profile=readProfile();revision++;text('fp-status','شرایط فرضی ثبت شد · بازبینی '+n(revision));render();renderProfileAxes()}catch{text('fp-status','مقدار یا واحد نامعتبر است؛ نتیجه قبلی حفظ شد.')}});
+$('fit-profile-form').addEventListener('reset',()=>{profile=emptyProfile();revision++;text('fp-status','پاسخ‌های موقت پاک شدند.');$('fp-ob-fields').hidden=true;render();renderProfileAxes()});
 $('fit-load-example').addEventListener('click',()=>{
  for(const [id,value] of Object.entries({'fp-horizon':'medium','fp-ob':'has','fp-access':'ندارم','fp-o1':'۱۵۰۰۰۰۰۰۰','fp-m1':'۳','fp-o2':'۱۲۰۰۰۰۰۰۰','fp-m2':'۶','fp-unit':'toman','fp-goal':'۵۰۰۰۰۰۰۰۰','fp-capacity':'۲۲','fp-debt':'۰','fp-tolerance':'به شرایط و دلیل افت بستگی دارد','fp-knowledge':'مفاهیم پایه را می‌دانم','fp-behavior':'هفتگی یا ماهانه','fp-income':'تا حدی پایدار'}))$(id).value=value;
- $('fp-ob-fields').hidden=false;profile=readProfile();revision++;if(summary){metadata=fixtureMetadata(summary.portfolio.holdings);renderMeta()}text('fp-status','شرایط و طبقه‌بندی فرضی نمونه بارگذاری شد.');render();
+ $('fp-ob-fields').hidden=false;profile=readProfile();revision++;if(summary){metadata=fixtureMetadata(summary.portfolio.holdings);renderMeta()}text('fp-status','شرایط و طبقه‌بندی فرضی نمونه بارگذاری شد.');render();renderProfileAxes();
 });
+function renderProfileAxes(){
+ const d=profileDimensions(profile),root=reset('profile-axes');
+ const fields=[['توان تحمل افت',d.capacity==='UNKNOWN'?'هنوز مشخص نیست':n(Number(d.capacity))+'٪'],['واکنش به افت',d.tolerance],['آشنایی مالی',d.knowledge],['عادت بررسی سرمایه',d.behavior],['دسترسی بورس',d.access]];
+ for(const [label,value] of fields){const box=el('div',root,undefined,'mini-stat');el('small',box,label);el('strong',box,value==='UNKNOWN'?'هنوز مشخص نیست':value)}
+}
+export function captureDraft(){if(JSON.stringify(readProfile())!==JSON.stringify(profile))throw Error("submit profile before saving");return captureAssessment(summary,metadata,profile)}
+export function clearDraft(){profile=emptyProfile();metadata=Object.create(null);$('fit-profile-form').reset();renderMeta();render();renderProfileAxes()}
+renderProfileAxes();
 const colors=['#3978bb','#c79a39','#22978b','#8174ba'];
 const patterns=reset('patterns');referencePatterns.forEach((weights,i)=>{
  const row=el('div',patterns,undefined,'pattern-row'),title=el('strong',row,'الگوی '+n(i+1));

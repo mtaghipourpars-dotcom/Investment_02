@@ -45,3 +45,6 @@ Task01 تنظیم دامنه و معماری، Task02 هسته داده و بر�
 
 ### IMP01 (internal only)
 Source-contract replay for preferred candidate `-tsetmc_05`: [design and evidence](docs/imp01-data-core.md). No live integration or qualification claim.
+
+### IMP02–08 (internal only)
+Integrated market, investor, assets, fit, encrypted synthetic assessment history and acceptance: [design and evidence](docs/imp02-08-integrated.md). External gates remain open.

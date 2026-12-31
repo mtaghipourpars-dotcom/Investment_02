@@ -2,6 +2,7 @@
 import {snapshots} from './dossier-fixtures.mjs';
 import {BrowserVault} from './browser-vault.mjs';
 import {makeDossierEnvelope} from './crypto.mjs';
+import {validateAssessment} from '../web/assessment-model.mjs';
 const fail=()=>{throw new Error('Invalid dossier')};
 const keys=(o,k)=>{if(!o||typeof o!=='object'||Object.keys(o).sort().join(',')!==k.split(',').sort().join(','))fail()};
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -12,8 +13,8 @@ const validTime=t=>typeof t==='string'&&Number.isFinite(Date.parse(t))&&new Date
 const clone=structuredClone;
 export function replay(p){
   keys(p,'mode,schema_version,dossierId,revision,events');
-  if(p.mode!=='SYNTHETIC_DOSSIER'||p.schema_version!=='1.0.0'||!/^demo-[0-9a-f]{32}$/.test(p.dossierId)||!Number.isSafeInteger(p.revision)||p.revision<1||!Array.isArray(p.events)||!p.events.length||p.events.length>100)fail();
-  let profile=null,portfolio=null,rule=null,side=null,lastAlert=-Infinity,priorTime='',alerts=[],history=[];
+  if(p.mode!=='SYNTHETIC_DOSSIER'||!['1.0.0','1.1.0'].includes(p.schema_version)||!/^demo-[0-9a-f]{32}$/.test(p.dossierId)||!Number.isSafeInteger(p.revision)||p.revision<1||!Array.isArray(p.events)||!p.events.length||p.events.length>100)fail();
+  let profile=null,portfolio=null,assessment=null,rule=null,side=null,lastAlert=-Infinity,priorTime='',alerts=[],history=[];
   p.events.forEach((e,i)=>{
     keys(e,'seq,time,type,data');
     if(e.seq!==i+1||!validTime(e.time)||e.time<priorTime||(i===0)!==(e.type==='CREATE'))fail();
@@ -24,6 +25,10 @@ export function replay(p){
         keys(d,'horizon,knowledge,liquidity');
         for(const [k,v] of Object.entries(profileFields))if(!v.includes(d[k]))fail();
         history.push({seq:e.seq,time:e.time,before:profile,after:clone(d)});profile=clone(d);break;
+      case 'ASSESSMENT_SET':
+        if(p.schema_version!=='1.1.0')fail();validateAssessment(d);assessment=clone(d);break;
+      case 'ASSESSMENT_CLEAR':
+        if(p.schema_version!=='1.1.0'||!assessment)fail();keys(d,'');assessment=null;break;
       case 'PORTFOLIO_SET':
         keys(d,'scenario,snapshot');
         if(!Object.hasOwn(snapshots,d.scenario)||!eq(d.snapshot,snapshots[d.scenario]))fail();
@@ -46,11 +51,11 @@ export function replay(p){
       default:fail()
     }
   });
-  return {profile,portfolio,rule,alerts,history,events:clone(p.events)};
+  return {profile,portfolio,assessment,rule,alerts,history,events:clone(p.events)};
 }
 export function command(type,data={}){return {type,data}}
 function append(p,type,data,revision,time=new Date().toISOString()){
-  const next={...p,revision,events:[...p.events,{seq:p.events.length+1,time,type,data:clone(data)}]};replay(next);return next;
+  const next={...p,schema_version:type==='ASSESSMENT_SET'?'1.1.0':p.schema_version,revision,events:[...p.events,{seq:p.events.length+1,time,type,data:clone(data)}]};replay(next);return next;
 }
 export function applyCommand(cmd,old,revision,time=new Date().toISOString()){
   keys(cmd,'type,data');
