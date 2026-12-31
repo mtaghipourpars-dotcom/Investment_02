@@ -1,0 +1,161 @@
+{
+  "scope": "INTERNAL_SYNTHETIC_ONLY",
+  "runtime_commit": "613b3c989e3245093ef56f35cb79d765b4524899",
+  "run_id": 52972646869,
+  "workflow_conclusion": "success",
+  "artifact_id": 18333610703,
+  "artifact_sha256": "959fb84a0a687acc3fe77f7366f02ec7d75c561240ac761bfb80144e4c77bea4",
+  "counts": {
+    "task03_python": {
+      "passed": 339,
+      "executed": 339,
+      "new_imp01_cases": 25,
+      "new_imp02_cases": 6
+    },
+    "task02_python": {
+      "passed": 85,
+      "executed": 85
+    },
+    "node_reported": {
+      "passed": 65,
+      "executed": 65,
+      "new_assessment_cases": 15,
+      "new_cross_layer_cases": 18
+    },
+    "browser": {
+      "commit": "613b3c989e3245093ef56f35cb79d765b4524899",
+      "run": "52972646869",
+      "defined": 24,
+      "executed": 24,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pass": 24
+    }
+  },
+  "screenshots": 19,
+  "file_manifest": {
+    "assessment-versioned-390.png": {
+      "sha256": "d17fd67c8060d700b9427dae77d3d25583adc7f2247a585ba40409672ab7c5fb",
+      "bytes": 71831
+    },
+    "assets-1440.png": {
+      "sha256": "9ddf421a396e86ca8d4adc892630e9bffcc99d10dc8f5e2dc6ec8e1ab1c7de90",
+      "bytes": 164666
+    },
+    "browser.txt": {
+      "sha256": "943d35e8686d667cdeece9d732d6e6bcf585263b69fa66e3df71dbd9a041532c",
+      "bytes": 3325
+    },
+    "commit.txt": {
+      "sha256": "87f25fdf230947e372659e6509a4218fa14088d01d4f6328d6bf2e8486d4ea92",
+      "bytes": 41
+    },
+    "experience-result.json": {
+      "sha256": "92ef8acf1f0b30f4dfd3f3b64db9258e1d7c5dc1347af4b1478b130599cef47f",
+      "bytes": 177
+    },
+    "fit-1440.png": {
+      "sha256": "37b7714bc00b7ae874d317bb4479406c8a8e767d7694629e550ab78832fd1190",
+      "bytes": 224596
+    },
+    "fit-dark-390.png": {
+      "sha256": "c8dce8d139d5d35e4f56d3841ae7073b38b3ceddb785d80a763cd0e158740d55",
+      "bytes": 86323
+    },
+    "home-dark-1440.png": {
+      "sha256": "6c3206062206844c0458e57db31b81349196876905f72e7338ae1a83953b52dd",
+      "bytes": 245149
+    },
+    "home-dark-390.png": {
+      "sha256": "3170c4e8c31ab41764658aa8705ea75f3bc70cc09e497c0855472774bafa0aed",
+      "bytes": 108963
+    },
+    "home-light-1440.png": {
+      "sha256": "9842166d84b3ed91322e22c09ad851f966e724e52479347195a75029d0bac50e",
+      "bytes": 246377
+    },
+    "home-light-320.png": {
+      "sha256": "47acc2ba68435c0e1a31d03b2d65ba4e7cadadb859805afc463cb7b14fb3f2b2",
+      "bytes": 98063
+    },
+    "home-light-390.png": {
+      "sha256": "62ac0bc8419d164e44875b0ff5ecabab6392c83fbaebfc0c2e405e13bc565b06",
+      "bytes": 111397
+    },
+    "integrated-fit-1440.png": {
+      "sha256": "f542399198d2e6da3e5d43fe1e3d41b9a19b57672277939df96ac2afa37df3f9",
+      "bytes": 229872
+    },
+    "integrated-fit-390.png": {
+      "sha256": "6dac7bb94c582cc5f9e2aaeba1f658406667b506714bcdbc669409b090a0329f",
+      "bytes": 89396
+    },
+    "investor-1440.png": {
+      "sha256": "ccdbccb7b4924e990ca37ee8a5c4e55549b30b7431a611a6cfced3b61edef1d1",
+      "bytes": 141023
+    },
+    "market-1440.png": {
+      "sha256": "743d0952feaa8970054c9f68b58683706b03ab86009d99231f3f746ebdffe14a",
+      "bytes": 145130
+    },
+    "market-coverage-390.png": {
+      "sha256": "c1bc4ae4eedca1b104df4ad92336f3d109247b093bcb2602c8f0d3df13d9b5af",
+      "bytes": 61608
+    },
+    "node.txt": {
+      "sha256": "39d5e101accf57fa19c2e121fff74caeca7b2f767b8535b39dfea2cd40f02c84",
+      "bytes": 12787
+    },
+    "outlook-1440.png": {
+      "sha256": "5de64961461f3c19ffd99850ba699c2da81d62cf60b55671bac88bbf10760e01",
+      "bytes": 131841
+    },
+    "outlook-320.png": {
+      "sha256": "582042dc6d767124aaef615021466c2960c88c823d0d2f5cf7003ce588806a89",
+      "bytes": 42014
+    },
+    "quality-1440.png": {
+      "sha256": "f65d991ae76a2d5086439686fedfc4fb36bf598399e7345d2b88003b08a08b0e",
+      "bytes": 90595
+    },
+    "synthetic-dossier-desktop.png": {
+      "sha256": "e52901c31f6dd7bf35593f2961d6afc31c056822a70d6967726df0fdd41b6081",
+      "bytes": 278283
+    },
+    "synthetic-dossier-mobile.png": {
+      "sha256": "cc2f325b6072945018e6cb2320c4401eb8545a26eaf8f2bd3050d7d5da82fc93",
+      "bytes": 231709
+    },
+    "task02.txt": {
+      "sha256": "fe3bddf175b951266cc73275e44bde7190de2f42e99c8ccb4aa7cbbb9becd7b3",
+      "bytes": 184
+    },
+    "task03.txt": {
+      "sha256": "d0440f2391b3cf37140db7c7bfe688c35e4c6e1472dec5eecbfd10279f44d68a",
+      "bytes": 440
+    }
+  },
+  "browser_observations": {
+    "persist_granted": false,
+    "persisted": false,
+    "desktop_pbkdf2_ms": 135.1,
+    "mobile_hardware_verified": false
+  },
+  "external_gate_status": {
+    "G04": "OPEN",
+    "G06": "OPEN",
+    "G07": "OPEN",
+    "G08": "OPEN",
+    "G09": "OPEN",
+    "G10": "OPEN",
+    "G11": "OPEN",
+    "FIT00": "OPEN",
+    "real_customer_data": "NO-GO",
+    "personal_target_allocator": "NO-GO_LIVE",
+    "main_merge": "HOLD",
+    "commercial": "NO-GO"
+  },
+  "actual_human_participants_in_this_cycle": 0,
+  "notes": "Artifact bytes independently read and hashed. This is a documentation/evidence receipt for the exact tested runtime commit; no new runtime in follow-up documentation commit. 25/25 IMP01 previously included in Task03; all counts separated, no production or independent human acceptance."
+}

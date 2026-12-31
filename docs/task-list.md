@@ -88,3 +88,19 @@ Six pinned trees reviewed; 33 existing scope decisions unchanged. See [full find
 
 ## Reuse-first / investor understanding — تصمیم مالک
 [قاعده و بسته‌های RP01–RP05](reuse-first-investor-understanding.md) زیرمجموعه R03/R04/R05 و M06/B1 هستند. RP01 تحلیل کد پین‌شده و ثبت طراحی؛ RP02–RP04 باز؛ RP05 پیشنهاد شخصی در HOLD تا اعتبارسنجی و پذیرش حقوقی مستقل. R02 اتصال نامزد -tsetmc_05 صرفاً بعد از تأیید داده/حقوق و قرارداد canonical. ساخت جدید فقط بعد از تصمیم ثبت‌شده reuse/adapt/reference/reject. هیچ توسعه runtime یا تغییر معیار قبولی در این commit.
+
+## IMP01–IMP08 implementation — owner-approved sequential sandbox (2026-12-31)
+Current internal implementation reference: `sandbox/imp02-08-integrated`. [IMP01 contract](imp01-data-core.md), [IMP02–08 implementation/caveats](imp02-08-integrated.md), [exact-commit evidence](imp02-08-acceptance-evidence.json). This extends, not replaces, approved M01–07 / 33-capability disposition, R02 and RP/FIT gates. Each internal package completed only within the synthetic scope; no external gate or main merge implied.
+
+| Task | Internal evidence | External/open condition |
+|---|---|---|
+| IMP01 | pinned stored source API replay, 25 tests; no duplicate acquisition | actual authorized service connection and independent sources, G04/G07 |
+| IMP02 | market instrument coverage across six states, canonical ruler reused | actual data/calendar and methods |
+| IMP03 | versioned profile dimensions, optional self-report | RP04 actual people/psychometric validation |
+| IMP04 | partial ownership and share, debt and net proceeds, exact IRR | genuine instrument/settlement evidence |
+| IMP05 | descriptive fit, input gaps and scenario/goal | FIT00–04, G08/G09 and separately authorized validated optimizer; no target weights |
+| IMP06 | assessment save/clear, versioned encrypted history, old dossier compatible | actual user identity and operational security, G09 |
+| IMP07 | RTL light/dark, market + profile + dossier progressive disclosure | G06 actual target-users (0 in this cycle) |
+| IMP08 | 339/339 Task03, 85/85 Task02, 65/65 Node reported, 24/24 Chrome, artifact SHA checked; executable fixtures | G10 integrated operational acceptance, authenticated load G10/G11 (including 1000 concurrent), payment and release not performed |
+
+Runtime commit `613b3c989e3245093ef56f35cb79d765b4524899`, CI run 52972646869 SUCCESS. Documentation-only receipt commit does not alter runtime. No production, real customer inputs, external payment, personal recommendation or main merge permitted.
