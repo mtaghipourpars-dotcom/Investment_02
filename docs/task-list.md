@@ -85,3 +85,6 @@ No main merge or operational release. Assumed acceptance is a development premis
 
 ## Pre-Task04 cross-repository reuse audit — 2026-12-31
 Six pinned trees reviewed; 33 existing scope decisions unchanged. See [full findings and reuse packages R01–R06](sibling-repository-audit-2026-12-31.md) and [traceability](sibling-reuse-traceability.json). R01 actual offline archive audit complete (18 Git-verified files; 10,227 daily records + 22,869 market snapshot rows; anomalies retained). R02–R06 remain conditional on rights, data, security, human, legal and scale acceptance. No customer-facing source integration, no auth bypass import, no public release. Main remains unchanged.
+
+## Reuse-first / investor understanding — تصمیم مالک
+[قاعده و بسته‌های RP01–RP05](reuse-first-investor-understanding.md) زیرمجموعه R03/R04/R05 و M06/B1 هستند. RP01 تحلیل کد پین‌شده و ثبت طراحی؛ RP02–RP04 باز؛ RP05 پیشنهاد شخصی در HOLD تا اعتبارسنجی و پذیرش حقوقی مستقل. R02 اتصال نامزد -tsetmc_05 صرفاً بعد از تأیید داده/حقوق و قرارداد canonical. ساخت جدید فقط بعد از تصمیم ثبت‌شده reuse/adapt/reference/reject. هیچ توسعه runtime یا تغییر معیار قبولی در این commit.

@@ -23,3 +23,6 @@ The assumption of successful user/data/security/legal acceptance permits synthet
 
 ## Visual design reference (owner-approved, 2026-12-31)
 Follow docs/ui-design-standard.md as the visual/UI standard for new work. Investment_04 is the owner’s design reference, not a source of validated market or auth logic. Preserve four customer questions, progressive disclosure, Persian RTL, accessible dark visual language and the single facade. G04/G06/G07/G08/G09 and no-real-data/no-deployment boundaries stay intact.
+
+## Reuse-first and investor understanding (owner directive, 2026-12-31)
+Investment_02 is the sole product baseline. -tsetmc_05 is the preferred data-service candidate, subject to R02 qualification and canonical read-only adapter. Other audited repositories are knowledge, capability and engineering-pattern sources; Investment_04 remains the visual standard. Follow docs/reuse-first-investor-understanding.md before new work; cite pinned source, choose reuse/adapt/reference/reject, and avoid duplicate engines/datastores. Prior tests do not transfer acceptance. M06/B1 investor understanding includes risk capacity, tolerance, literacy and optional financial behavior; not clinical diagnosis. Personalized portfolio recommendations are a future separately gated scope, not enabled in current descriptive MVP. Existing freeze and synthetic-only boundaries remain.
