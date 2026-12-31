@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parent
 LIMIT=32768
-STATIC={"/":("web/index.html","text/html"),"/web/index.html":("web/index.html","text/html"),
+STATIC={"/web/backend-ui.mjs":("web/backend-ui.mjs","text/javascript"),"/":("web/index.html","text/html"),"/web/index.html":("web/index.html","text/html"),
 "/web/fonts/NotoSansArabic-Regular.woff2":("web/fonts/NotoSansArabic-Regular.woff2","font/woff2"),"/web/fonts/NotoSansArabic-Bold.woff2":("web/fonts/NotoSansArabic-Bold.woff2","font/woff2"),"/web/assessment-model.mjs":("web/assessment-model.mjs","text/javascript"),"/web/fit-model.mjs":("web/fit-model.mjs","text/javascript"),"/web/fit-ui.mjs":("web/fit-ui.mjs","text/javascript"),"/web/experience.css":("web/experience.css","text/css"),"/web/experience.mjs":("web/experience.mjs","text/javascript"),"/web/styles.css":("web/styles.css","text/css"),"/web/app.mjs":("web/app.mjs","text/javascript"),
 "/web/theme.mjs":("web/theme.mjs","text/javascript"),"/web/dossier-ui.mjs":("web/dossier-ui.mjs","text/javascript"),"/vault/dossier.mjs":("vault/dossier.mjs","text/javascript"),"/vault/dossier-fixtures.mjs":("vault/dossier-fixtures.mjs","text/javascript"),
 "/vault/browser-vault.mjs":("vault/browser-vault.mjs","text/javascript"),
@@ -29,6 +29,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self._host():return self._json(403,{"error":"forbidden"})
         path=urlsplit(self.path).path
+        if path=="/api/backend/health":return self._json(200,{"mode":"LOCAL_BROWSER_ONLY"})
         if path=="/api/sample":
             from facade import sample_entries,expanded_entries
             return self._json(200,{"entries":sample_entries(),"expanded_entries":expanded_entries(),"mode":"SYNTHETIC_FIXTURES_ONLY"})

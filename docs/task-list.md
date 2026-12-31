@@ -104,3 +104,6 @@ Current internal implementation reference: `sandbox/imp02-08-integrated`. [IMP01
 | IMP08 | 339/339 Task03, 85/85 Task02, 65/65 Node reported, 24/24 Chrome, artifact SHA checked; executable fixtures | G10 integrated operational acceptance, authenticated load G10/G11 (including 1000 concurrent), payment and release not performed |
 
 Runtime commit `613b3c989e3245093ef56f35cb79d765b4524899`, CI run 52972646869 SUCCESS. Documentation-only receipt commit does not alter runtime. No production, real customer inputs, external payment, personal recommendation or main merge permitted.
+
+## Backend integrated
+[Implementation and evidence](backend-integrated.md): server-side engines, identity, encrypted assessment history, read-only provider seam, simulated service fee, research-only V07 and 1000-session load. External gates remain OPEN.

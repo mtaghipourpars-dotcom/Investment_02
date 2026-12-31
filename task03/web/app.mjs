@@ -167,3 +167,6 @@ $("vault-export").addEventListener("click",()=>vaultAction(async v=>{const r=awa
 $("vault-restore").addEventListener("click",()=>vaultAction(async v=>{const file=$("vault-file").files[0],pass=recoverPass();$("vault-file").value="";if(!file||file.size>1000000||file.size===0)return "فایل پشتیبان معتبر با اندازه مجاز انتخاب کنید.";return message(updateObserved(await v.restoreEncrypted(new Uint8Array(await file.arrayBuffer()),pass,expectedRevision())),"شناسه نمونه در گاوصندوق بازیابی شد.")}));
 $("vault-persist").addEventListener("click",()=>vaultAction(async v=>{const r=await v.requestPersistence();if(!r.ok)return message(r,"");return "نتیجه درخواست نگهداری: "+(r.value===true||r.value?.persisted===true?"پذیرفته شد":"تضمین نگهداری دریافت نشد")+"؛ همچنان پشتیبان رمزدار ضروری است."}));
 $("vault-delete").addEventListener("click",()=>{if(confirm("شناسه نمونه رمزدار حذف شود؟"))vaultAction(async v=>{const r=await v.remove(expectedRevision());if(r.ok)observedRevision=null;return message(r,"شناسه نمونه حذف شد.")})});
+
+// Backend adapter receives only a copy of the active synthetic input.
+export function backendEntries(){if(busy)throw Error("busy");return {entries:sampleMode?null:structuredClone(entries),state}}

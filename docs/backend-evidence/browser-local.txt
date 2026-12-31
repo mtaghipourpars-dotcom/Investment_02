@@ -1,0 +1,8 @@
+setUpClass (__main__.ExperienceTests) ... skipped 'BLOCKED: Chromium binary unavailable; customer cases not executed'
+setUpClass (__main__.ExperienceDossierTests) ... skipped 'Dossier: real Chromium unavailable; two cases not executed'
+setUpClass (test_browser_vault.BrowserVaultTests) ... skipped 'Chromium launch failed; 10 real-browser cases NOT EXECUTED: BrowserType.launch: Target page, context or browser has been closed'
+
+----------------------------------------------------------------------
+Ran 0 tests in 1.099s
+
+OK (skipped=3)

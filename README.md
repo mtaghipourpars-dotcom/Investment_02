@@ -48,3 +48,6 @@ Source-contract replay for preferred candidate `-tsetmc_05`: [design and evidenc
 
 ### IMP02–08 (internal only)
 Integrated market, investor, assets, fit, encrypted synthetic assessment history and acceptance: [design and evidence](docs/imp02-08-integrated.md). External gates remain open.
+
+## Backend integrated (isolated synthetic branch)
+[Run, architecture, API and acceptance evidence](docs/backend-integrated.md). New local server with authenticated per-account history and shared calculations; live/real-data and commercial gates remain OPEN.

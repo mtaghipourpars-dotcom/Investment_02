@@ -1,0 +1,87 @@
+✔ no score, capacity zero distinct from unknown (10.213709ms)
+✔ unknown goal unit and mismatched target invalid (0.838612ms)
+✔ arbitrary or personal profile fields rejected (2.77589ms)
+✔ obligations and debt strict exact integer toman conversions (0.632062ms)
+✔ shared ownership exact personal share separates other owner (5.079678ms)
+✔ invalid share does not assume full ownership (0.370608ms)
+✔ cash proceeds cannot exceed investor share (4.01754ms)
+✔ capture reproduces fit and excludes raw names, no recommendation (6.436602ms)
+✔ invalid mode, duplicate ID and future data denied (4.572034ms)
+✔ bad or manual benchmark not admitted (2.681948ms)
+✔ unknown retained in snapshot, not converted to zero (4.249999ms)
+✔ v1 dossier migrates on explicit save, prior events identical (13.438354ms)
+✔ assessment repeat, clear, history and restore (33.872673ms)
+✔ invalid assessment does not change dossier and downgrade rejected (4.568248ms)
+✔ readiness never authorizes allocator even with complete inputs (0.639923ms)
+✔ actual facade → assessment → replay: 3 assets / FRESH (4.810042ms)
+✔ actual facade → assessment → replay: 3 assets / CLOSED (2.589669ms)
+✔ actual facade → assessment → replay: 3 assets / STALE (0.615867ms)
+✔ actual facade → assessment → replay: 3 assets / ANOMALY (0.378029ms)
+✔ actual facade → assessment → replay: 3 assets / MISSING (0.363587ms)
+✔ actual facade → assessment → replay: 3 assets / MANUAL (0.31231ms)
+✔ actual facade → assessment → replay: 21 assets / FRESH (0.966695ms)
+✔ actual facade → assessment → replay: 21 assets / CLOSED (2.421616ms)
+✔ actual facade → assessment → replay: 21 assets / STALE (0.93013ms)
+✔ actual facade → assessment → replay: 21 assets / ANOMALY (0.800946ms)
+✔ actual facade → assessment → replay: 21 assets / MISSING (0.503238ms)
+✔ actual facade → assessment → replay: 21 assets / MANUAL (0.952685ms)
+✔ actual facade → assessment → replay: 0 assets / FRESH (0.20594ms)
+✔ actual facade → assessment → replay: 0 assets / CLOSED (0.163095ms)
+✔ actual facade → assessment → replay: 0 assets / STALE (0.111247ms)
+✔ actual facade → assessment → replay: 0 assets / ANOMALY (0.108894ms)
+✔ actual facade → assessment → replay: 0 assets / MISSING (0.097978ms)
+✔ actual facade → assessment → replay: 0 assets / MANUAL (0.095834ms)
+✔ transaction-model: ciphertext-only write and read from independent instance (582.77614ms)
+✔ transaction-model: one CAS winner, stale revision rejected (284.82161ms)
+✔ transaction-model: fresh nonce for writes and exports, authenticated recovery (566.659427ms)
+✔ transaction-model: errors fail closed, quota leaves committed bytes unchanged (228.689386ms)
+✔ transaction-model: delete tombstone invalidates another unlocked instance (460.011291ms)
+✔ profile revisions are replayable and prior entries immutable (16.741929ms)
+✔ all 12 fixed portfolio snapshots, known sum and unknown not zero (12.926904ms)
+✔ reject personal fields, invalid scenario, event changes and future schema (3.851549ms)
+✔ alert direction, duplicate, stale gap, cooldown and rule replacement (9.071989ms)
+✔ encrypted storage, separate fixture namespace, CAS and clean recovery (1110.811472ms)
+✔ Persian Arabic numerals and strict integer IRR (10.396994ms)
+✔ signed half even precision (0.777331ms)
+✔ unknown ownership is not free, debt unknown not zero (1.44075ms)
+✔ fiduciary excluded, owned consumer and restricted separate (0.804652ms)
+✔ unknown price prevents complete net worth and stress (0.459742ms)
+✔ cumulative waterfall 200-150-120=70 (0.461916ms)
+✔ late receipt cannot cover earlier deadline; no duplicate use (0.340052ms)
+✔ unknown and absent obligations different; incomplete resources not pass (0.423378ms)
+✔ positive scenario loss and zero loss budget, no global score (0.581426ms)
+✔ leveraged and unknown securities block aggregate conclusion (1.421451ms)
+✔ stale anomaly manual missing suspend stress and goal (1.025804ms)
+✔ goal actual ratio uncapped, unit conversion and no invalid benchmark (1.136421ms)
+✔ estimated amount separated from coverage (0.681245ms)
+✔ no prior snapshot after failure and foreign mode rejected (0.846835ms)
+✔ all five educational patterns sum to 100 and independent of profile (0.13284ms)
+✔ monthly contribution, real discount, no forecast probability (2.69662ms)
+PASS exact toman and remainder
+PASS max safe integer roundtrip
+PASS Tehran Nowruz boundary
+PASS UTC only and invalid calendar
+4 presentation tests passed. Reference only, not UI acceptance.
+✔ task03/test_presentation.mjs (478.151123ms)
+PASS historical summer boundary
+PASS leap Esfand
+PASS late UTC rollover
+PASS vault port lifecycle and failure vocabulary (fixture only)
+4 QA presentation/port checks passed.
+✔ task03/test_qa_presentation.mjs (382.289875ms)
+PASS actual AES-GCM ciphertext, unique nonce, fixture-only/optimistic revision
+PASS lock/unlock and wrong-passphrase authentication
+PASS actual encrypted export + atomic restore + tamper/truncation/future version rejection
+PASS remove/lock, persistence not claimed
+✔ task03/test_vault_crypto.mjs (1517.919273ms)
+✔ known allocation uses exactly approved shares, no synthetic segments (4.747989ms)
+✔ empty, invalid and unavailable shares clear the visual (1.336542ms)
+✔ two observations have common absolute scale, unavailable data hides them (2.666465ms)
+ℹ tests 65
+ℹ suites 0
+ℹ pass 65
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2623.450657

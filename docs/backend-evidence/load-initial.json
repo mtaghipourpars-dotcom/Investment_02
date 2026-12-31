@@ -1,0 +1,33 @@
+{
+  "distinct_authenticated_sessions": 1000,
+  "peak_client_tasks_in_flight": 1000,
+  "elapsed_seconds": 16.122,
+  "http_status": {
+    "200": 1000
+  },
+  "errors": [],
+  "read": {
+    "n": 950,
+    "p50_ms": 8352.9,
+    "p95_ms": 10506.8,
+    "max_ms": 11386.8
+  },
+  "write": {
+    "n": 20,
+    "p50_ms": 14680.6,
+    "p95_ms": 16024.5,
+    "max_ms": 16034.9
+  },
+  "monitor": {
+    "n": 30,
+    "p50_ms": 5908.0,
+    "p95_ms": 6451.4,
+    "max_ms": 6563.2
+  },
+  "verified_revisions": 1000,
+  "verified_owner_audit_chains": 1000,
+  "fixture_seeded_sessions": true,
+  "transport": "loopback HTTP, single Uvicorn process, SQLite WAL; 950 reads,20 writes,30 monitor requests",
+  "read_slo_2s_pass": false,
+  "functional_pass": true
+}
