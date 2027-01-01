@@ -1,0 +1,48 @@
+name: Sarang owner UI candidate acceptance
+on:
+  push:
+    branches: [studio/ai-studio-handoff]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/studio"
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -r task03/backend/requirements.txt playwright==1.62.0
+          echo "SARANG_PYTHON=$RUNNER_TEMP/studio/bin/python" >> "$GITHUB_ENV"
+          echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/studio-evidence"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/studio-evidence/commit.txt"
+          npm ci --ignore-scripts
+      - name: Baseline and actual integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run studio:check
+          npm run studio:smoke
+          npm run studio:candidate-http | tee "$RUNNER_TEMP/studio-evidence/http.txt"
+          npm test 2>&1 | tee "$RUNNER_TEMP/studio-evidence/regression.txt"
+      - name: Actual Chrome (no skip)
+        shell: bash
+        run: |
+          set -euo pipefail
+          export INVESTMENT02_BROWSER_EVIDENCE="$RUNNER_TEMP/studio-evidence"
+          test -x "$CHROMIUM_PATH"
+          npm run studio:candidate-test 2>&1 | tee "$RUNNER_TEMP/studio-evidence/browser.txt"
+      - name: Evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: studio-candidate-evidence
+          path: ${{ runner.temp }}/studio-evidence
