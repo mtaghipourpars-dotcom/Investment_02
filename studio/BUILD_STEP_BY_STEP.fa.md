@@ -1,4 +1,7 @@
 # دستور اجرایی قطعی Google AI Studio — سارنگ Investment_02
+
+> **AI Studio — repository-only sync (existing Node.js migration):** Start with [machine execution prompt](../studio/AI_STUDIO_SYNC_PROMPT.md) and [Node migration preservation contract](../NODE_IMPORT_FIRST.md). If the workspace already has `server.js` and `server/*.mjs`, these instructions take precedence over Python launch/re-port instructions and `studio-native/` path assumptions in this document. Reuse the existing server, verify ST02–ST08 against pinned contracts, and import only missing handoff files. Fresh reference workspaces retain the original runtime path. No production or gate change.
+
 **مرجع مالک:** فایل دقیق `studio/ui-reference/index.html`، تحویل 2027-01-01؛ SHA-256: `08d2666a9d9a8c9aa70497048e6ed1b8c2ac9e843f6607efed45eb095025f54e`.
 **خط مبنای مالی:** commit 7e0cfb3d1ff7fd669721e11a667680d432d155d6؛ 170 فایل قفل‌شده. 
 **شاخه:** studio/ai-studio-handoff. main و sandbox/backend-integrated را تغییر نده.
@@ -23,7 +26,7 @@ npm start
 ```
 Windows: use `.venv\Scripts\python.exe` and set SARANG_PYTHON accordingly. Open http://127.0.0.1:8765/ in a real local browser. Stop before rerunning a test on that port. The candidate uses `~/.sarang-studio-ui-synthetic`; examples in tests use temporary directories. Do not upload it, its database, key or backup. No environment variable is mandatory; SARANG_PYTHON is optional solely for executable selection. PORT must be absent or 8765. If AI Studio's environment-variable screen insists on a secret, do not invent one. Inspect which import/config requires it, remove that unsolicited dependency if not part of this repository, and report BLOCKED_PREVIEW_ENV if the environment cannot run the prescribed stack. A hosted iframe cannot be made to work by disabling Host/Origin checks or CSP. There is no production deployment authorization.
  
-If Node-only: follow ST02–ST07 in studio/IMPLEMENTATION.md. No approximate port; mandatory oracle parity before claiming equivalence. Do not replace backend with React state, Firebase mock data, or model output.
+If Node-only: follow ST02–ST08 in studio/IMPLEMENTATION.md and NODE_IMPORT_FIRST.md; reuse the existing migrated server, if present. No approximate port; mandatory oracle parity before claiming equivalence. Do not replace backend with React state, Firebase mock data, or model output.
  
 ## ۲ ـ معماری و مالکیت داده (no changes to locked core)
 - Instrument Master: task03/backend/instrument_master.py — exact instrument identifiers, type/unit, accounts, prices and corporate actions. Server search; never accept arbitrary ticker as known master.
