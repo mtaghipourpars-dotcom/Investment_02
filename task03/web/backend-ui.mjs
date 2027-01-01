@@ -23,6 +23,6 @@ $('server-refresh').addEventListener('click',()=>protect(refresh));
 $('server-version').addEventListener('change',()=>protect(async()=>render(await call('dossier/'+$('server-version').value))));
 $('server-logout').addEventListener('click',()=>protect(async()=>{try{await call('logout',{})}finally{clear()}status('نشست بسته شد.')}));
 $('server-erase').addEventListener('click',()=>protect(async()=>{if(!confirm('حساب و تمام سوابق آزمایشی سرور حذف شوند؟ نسخه‌های مستقل مرورگر باقی می‌مانند.'))return;await call('erase',{confirm:'DELETE_SYNTHETIC_ACCOUNT'});clear();status('حساب آزمایشی حذف شد.')}));
-try{const health=await call('health');if(health.mode==='SYNTHETIC_FIXTURES_ONLY'){$('server-dossier').hidden=false;$('ledger-access').hidden=false}}catch{/* Legacy local vault mode remains available. */}
+try{const health=await call('health');if(health.mode==='SYNTHETIC_FIXTURES_ONLY'){$('server-dossier').hidden=false;$('ledger-access').hidden=false;$('customer-experience-link').hidden=false}}catch{/* Legacy local vault mode remains available. */}
 
 document.addEventListener('sarang-ledger-auth-expired',()=>{clear();status('نشست پایان یافته؛ دوباره وارد شوید.')});

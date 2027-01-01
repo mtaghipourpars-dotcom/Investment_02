@@ -140,3 +140,10 @@ Internal-only candidate: 58/62 original strict tests pass, three explicitly supe
 CI run 53105954989: domain/backend stage passed; real Chrome 12 executed successfully (vault/dossier); ExperienceTests skipped due to the inherited five-second browser --version probe, so the step correctly failed and backend browser/load steps skipped. Removed non-authoritative version probe; Playwright actual executable launch now determines availability. Fresh CI required; no acceptance waiver.
 
 CI run 53106131129: 24 actual Chrome cases executed, 23 passed; sole failure old gross-goal oracle 45.6% vs 0%. Fixture 228m Toman minus declared 150m and 120m obligations leaves zero for separate 500m goal. Corrected obsolete browser assertion and made net-of-obligations basis explicit in existing UI; not a new feature or calculation. Backend browser/load not executed in that run.
+
+### Wave 2 — synthetic thin experience (2027-01-01)
+- Route `/experience` on the integrated loopback backend. Isolated fictional rehearsal, in-memory commands only; existing authenticated ledger remains authoritative. Read-only authenticated `/api/backend/ledger/experience` exposes the same view projection. No live data or customer data allowed.
+- Source of amounts: existing Wave 1 ledger/project facade, server-side trace tokens, template narrative, priority pools and draft preview. No separate browser valuation/optimizer. Profile answers are self-report, not validated risk capacity; adaptive engine remains blocked.
+- Study mode `/experience?study=1`: explicit opt-in, synthetic task and local export; no participant data transmitted. Automated browser is not a human participant. G04/G06/G08/G09 remain OPEN.
+- Copy approval manifest is DRAFT. Local licensed Noto Arabic fonts reused, not an unverified new font. Vault progress message does not measure real-device performance or prove G09.
+- Acceptance: backend.test_customer_experience and backend.test_customer_experience_browser; regression and evidence in backend-acceptance workflow. No merge to main or canonical-v1.

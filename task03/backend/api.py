@@ -147,6 +147,21 @@ def create_app(directory,port=PORT):
             record={'mode':MODE,'ledger_revision':r['revision'],'catalog_version':r['catalog_version'],'inputs':{'state':d['state'],'profile':d['profile'],'metadata':d['metadata']},'summary':summary,'assessment':result['assessment'],'fit':result['fit']}
             return store.save(u,d['expected_revision'],d['request_id'],d,record,ledger_revision=r['revision'],session_token=bearer(req))
         return await anyio.to_thread.run_sync(work,limiter=app.state.engine_limiter)
+    @app.get('/api/backend/experience/catalogue')
+    def experience_catalogue():
+        from .customer_experience import catalogue
+        return {"mode":MODE,"instruments":catalogue()}
+    @app.post('/api/backend/experience/preview')
+    async def experience_preview(req:Request):
+        from .customer_experience import preview
+        d=await body(req,("preset","commands","profile","synthetic_consent"))
+        try:return await anyio.to_thread.run_sync(lambda:preview(d),limiter=app.state.engine_limiter)
+        except (ValueError,TypeError,KeyError,ArithmeticError,OverflowError):raise Fault(400,"EXPERIENCE_INPUT_REJECTED")
+    @app.get('/api/backend/ledger/experience')
+    async def ledger_experience(req:Request,state:str="FRESH"):
+        from .customer_experience import view
+        if state not in STATES:raise Fault(400,'INVALID_INPUT')
+        return await anyio.to_thread.run_sync(lambda:view(ledger_store.read_authenticated(store,bearer(req),state)),limiter=app.state.read_limiter)
     @app.get('/api/backend/health')
     def health():return {'mode':MODE,'backend':'2.0-ledger','live_data':False,'real_payment':False,'personal_allocation':'BLOCKED_BY_GATE'}
     @app.get('/api/sample')

@@ -10,6 +10,7 @@ STATIC={"/web/ledger-ui.mjs":("web/ledger-ui.mjs","text/javascript"),"/web/backe
 "/web/theme.mjs":("web/theme.mjs","text/javascript"),"/web/dossier-ui.mjs":("web/dossier-ui.mjs","text/javascript"),"/vault/dossier.mjs":("vault/dossier.mjs","text/javascript"),"/vault/dossier-fixtures.mjs":("vault/dossier-fixtures.mjs","text/javascript"),
 "/vault/browser-vault.mjs":("vault/browser-vault.mjs","text/javascript"),
 "/vault/crypto.mjs":("vault/crypto.mjs","text/javascript"),"/qa/vault-port.mjs":("qa/vault-port.mjs","text/javascript")}
+STATIC.update({"/web/copy-unlock.mjs":("web/copy-unlock.mjs","text/javascript"),"/experience":("web/customer.html","text/html"),"/web/customer.mjs":("web/customer.mjs","text/javascript"),"/web/customer.css":("web/customer.css","text/css"),"/web/copy.fa.json":("web/copy.fa.json","application/json")})
 CSP="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; worker-src 'none'"
 STATES={"FRESH","STALE","CLOSED","ANOMALY","MISSING","MANUAL"}
 class Handler(BaseHTTPRequestHandler):

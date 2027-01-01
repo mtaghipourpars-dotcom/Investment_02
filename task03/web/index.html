@@ -4,6 +4,7 @@
 <aside class="sidebar" aria-label="ناوبری اصلی">
 <a class="identity" href="#home" data-route="home"><span class="emblem" aria-hidden="true"><i></i><i></i><i></i></span><div><strong>سارنگ</strong><small>همراه سرمایه‌گذاری</small></div></a>
 <nav class="side-nav">
+<a id="customer-experience-link" href="/experience" hidden>تجربه ساده سرمایه</a>
 <a href="#home" data-route="home" aria-current="page"><span class="nav-icon icon-home" aria-hidden="true"></span>تصویر روشن سرمایه</a>
 <span class="nav-heading">شناخت سرمایه‌گذاری</span>
 <a href="#market" data-route="market"><span class="nav-icon icon-market" aria-hidden="true"></span>بازارها</a>
@@ -95,6 +96,7 @@
  <div id="ledger-workspace">
   <p class="caption">تمام ابزارها و نرخ‌ها فرضی‌اند. تاریخ نمونه تا ۵ ژانویه ۲۰۲۶ است؛ اطلاعات واقعی وارد نکنید.</p>
   <div class="asset-summary" id="ledger-totals"></div>
+  <details id="ledger-trace"><summary>چرا این اعداد؟ (نمای ساده هسته)</summary><button class="outline" type="button" id="ledger-trace-refresh">خواندن از دفتر نمونه</button><ul id="ledger-trace-rows"></ul></details>
   <form id="ledger-form" class="ledger-form" autocomplete="off">
     <div class="field"><label for="ledger-kind">چه کاری می‌خواهید انجام دهید؟</label><select id="ledger-kind"><option value="OPEN">ثبت دارایی موجود</option><option value="BUY">ثبت خرید</option><option value="SELL">ثبت فروش</option><option value="INCOME">ثبت سود دریافتی</option><option value="CONTRIBUTION">واریز وجه به سبد</option><option value="WITHDRAWAL">برداشت وجه از سبد</option><option value="ESTIMATE">بروزرسانی برآورد / نرخ دستی</option><option value="TRANSFER">انتقال دارایی بین حساب‌ها</option><option value="EXPENSE">ثبت هزینه مستقل</option><option value="SPLIT">اعمال رویداد شرکتی نمونه</option><option value="RIGHTS_SUBSCRIPTION">ثبت آورده حق تقدم</option><option value="VOID">اصلاح ثبت قبلی (ابطال رویداد)</option></select></div>
     <div id="ledger-instrument-fields" class="fit-form-grid">

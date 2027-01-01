@@ -1,3 +1,4 @@
+import {unlockCopy} from './copy-unlock.mjs';
 import {createDossierVault,replay,command} from '../vault/dossier.mjs';
 import {captureDraft,clearDraft} from './fit-ui.mjs';
 import {replayAssessment} from './assessment-model.mjs';
@@ -60,7 +61,7 @@ async function refresh(){const r=check(await v.read());rev=r.revision;model=r.sn
 async function run(fn){if(busy)return;busy=true;try{await fn()}catch(e){if(['Locked','StorageEvicted','CorruptedPayload','Conflict','AuthenticationFailed'].includes(e.code)&&opened){await v.lock();clear()}msg(errors[e.code]||'عملیات انجام نشد.')}finally{busy=false}}
 function bind(id,fn){$(id).addEventListener('click',()=>run(fn))}
 async function write(type,data={}){check(await v.write(command(type,data),rev));await refresh();msg('تغییر در پرونده رمزدار ثبت شد.')}
-bind('unlock',async()=>{const pass=$('pass').value;$('pass').value='';check(await v.unlock(pass));opened=true;await refresh();msg('پرونده باز است.')});
+bind('unlock',async()=>{const pass=$('pass').value;$('pass').value='';const button=$('unlock');button.setAttribute('aria-busy','true');const timer=setTimeout(()=>{if(button.getAttribute('aria-busy')==='true')msg(unlockCopy)},1500);try{check(await v.unlock(pass));opened=true;await refresh();msg('پرونده باز است.')}finally{clearTimeout(timer);button.removeAttribute('aria-busy')}});
 bind('lock',async()=>{check(await v.lock());clear();clearDraft();msg('پرونده قفل است.')});
 bind('create',()=>write('CREATE'));
 bind('assessment-save',async()=>{if(!$('assessment-consent').checked)throw {code:'InvalidInput'};let a;try{a=captureDraft()}catch{throw {code:'InvalidInput'}}await write('ASSESSMENT_SET',a);$('assessment-consent').checked=false});
