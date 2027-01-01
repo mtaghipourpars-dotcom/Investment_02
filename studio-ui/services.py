@@ -71,6 +71,9 @@ def projection(fit):
     if b:
         fit["consumptiveRestricted"]=str(int(b["consumptive"])+int(b["restricted"]))
         denominator=int(b["investable"])
+        # A zero lower bound caused entirely by unknown ownership is not a known zero.
+        fit["ownedKnownDisplay"]=None if int(fit["ownedKnown"])==0 and fit["unknownInvestable"] else fit["ownedKnown"]
+        fit["investableDisplay"]=None if denominator==0 and fit["unknownInvestable"] else b["investable"]
         fit["exposurePercent"]={k:(int(v)*10000//denominator)/100 for k,v in fit["exposure"].items()} if denominator else {}
     return fit
 
