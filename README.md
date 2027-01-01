@@ -1,3 +1,5 @@
+> **مرجع قطعی UI مالک:** [HTML اصلی IFRM v1.0](studio/ui-reference/sarang_ifrm_v1_0_v07_final.html) · [دستور اجرای دقیق UI برای AI Studio](studio/ui-reference/IMPLEMENTATION.md). ظاهر نسخه فعلی مرجع عملکرد است نه طرح هدف. توسعه UI طبق UI-REF-01 الزامی است؛ موتورهای موجود و گیت‌ها بدون تغییر.
+
 > **Google AI Studio handoff — شاخه اختصاصی**: از [راهنمای ورود](studio/README.md) و [MASTER_PROMPT](studio/MASTER_PROMPT.md) آغاز کنید؛ این شاخه بر پایه نسخه داخلی تایید فنی شده است، نه مجوز عرضه. از root با `npm run studio:check` و `npm run dev` راه‌اندازی می‌شود.
 
 # Investment_02 — سامانه سبک‌وزن سرمایه شخصی
