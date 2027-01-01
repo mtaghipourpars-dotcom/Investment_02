@@ -39,3 +39,6 @@ Read docs/five-pillar-architecture.md, SA-SCOPE-02 before CA00/runtime. Freeze n
 
 ## Human metaphors / strict contracts (SA-HUMAN-03 proposal)
 Read docs/five-pillar-architecture.md#sa-human-03 for the three narrow corrective waves. Reuse existing Instrument Master/ledger/valuation/dossier; distinguish total risk vs free resources, scoped manual price, atomic time-aware reservations, uncertain cost/date semantics. Emotional response is not financial capacity. Keep policy/fit separate; no feature expansion, personalized live allocation, or implied legal/user acceptance. No new work claim until tests run.
+
+## Google AI Studio handoff (STUDIO01)
+On studio/ai-studio-handoff read studio/MASTER_PROMPT.md and studio/IMPLEMENTATION.md first. Preserve pinned backend/UI and all release gates. This packaging-only branch authorizes synthetic compatibility work under the task gates, not production release or main merge. No guessing, no new dashboard or mock financial engine. No automatic port when Python works. If Node-only, isolate a candidate in studio-native/ and prove parity before replacing anything; never weaken localhost/Origin/CSP or change golden outputs.
