@@ -1,9 +1,9 @@
 {
-  "contract_version": "1.0.0",
+  "contract_version": "1.1.0",
   "source": {
-    "path": "studio/ui-reference/sarang_ifrm_v1_0_v07_final.html",
-    "sha256": "84ca5bf0dfa5b663e5ba5cc38a0681e0754389099922add5c4df310409e8c0e5",
-    "git_blob_sha": "8d63568cc27eb127fa3bbc0812a1b509a8583e46",
+    "path": "studio/ui-reference/index.html",
+    "sha256": "08d2666a9d9a8c9aa70497048e6ed1b8c2ac9e843f6607efed45eb095025f54e",
+    "git_blob_sha": "99d3f1627c8b1b3996360834908c31681e8fdc60",
     "use": "VISUAL_AND_INTERACTION_ONLY_NOT_RUNTIME"
   },
   "default_theme": "light",
@@ -153,5 +153,21 @@
     "NORMAL": "all authorized general sections except archetypes/outlook",
     "PROFESSIONAL": "normal + gated educational archetypes/outlook"
   },
-  "prohibition": "No embedded prototype JS or financial figures, no external font requests, no assumed forecast, no release gate bypass"
+  "prohibition": "No embedded prototype JS or financial figures, no external font requests, no assumed forecast, no release gate bypass",
+  "supersedes": {
+    "path": "studio/ui-reference/sarang_ifrm_v1_0_v07_final.html",
+    "sha256": "84ca5bf0dfa5b663e5ba5cc38a0681e0754389099922add5c4df310409e8c0e5",
+    "git_blob_sha": "8d63568cc27eb127fa3bbc0812a1b509a8583e46",
+    "use": "VISUAL_AND_INTERACTION_ONLY_NOT_RUNTIME"
+  },
+  "crm_link": {
+    "url": "https://crm.sarang3s.com/portal",
+    "behavior": "explicit navigation only; no SSO, credentials or financial payload"
+  },
+  "favicon": {
+    "source_reference": "assets/images/favicon.svg",
+    "source_attached": false,
+    "candidate": "studio-ui/favicon.svg",
+    "note": "Derived from the owner reference inline brand mark; original external asset not provided."
+  }
 }
