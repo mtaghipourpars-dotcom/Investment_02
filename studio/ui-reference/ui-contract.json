@@ -1,0 +1,157 @@
+{
+  "contract_version": "1.0.0",
+  "source": {
+    "path": "studio/ui-reference/sarang_ifrm_v1_0_v07_final.html",
+    "sha256": "84ca5bf0dfa5b663e5ba5cc38a0681e0754389099922add5c4df310409e8c0e5",
+    "git_blob_sha": "8d63568cc27eb127fa3bbc0812a1b509a8583e46",
+    "use": "VISUAL_AND_INTERACTION_ONLY_NOT_RUNTIME"
+  },
+  "default_theme": "light",
+  "direction": "rtl",
+  "language": "fa",
+  "default_perspective": "customer",
+  "tabs": [
+    {
+      "id": "overview",
+      "label": "نمای کلی"
+    },
+    {
+      "id": "portfolio",
+      "label": "دارایی‌ها"
+    },
+    {
+      "id": "markets",
+      "label": "بازارها"
+    },
+    {
+      "id": "archetypes",
+      "label": "الگوهای مرجع و چشم‌انداز"
+    },
+    {
+      "id": "fit",
+      "label": "تناسب من"
+    },
+    {
+      "id": "vault",
+      "label": "امنیت و پشتیبان"
+    }
+  ],
+  "tokens": {
+    "light": {
+      "--bg": "#F5F7FB",
+      "--surface": "#FFFFFF",
+      "--surface-2": "#F8FAFC",
+      "--surface-3": "#F1F5F9",
+      "--surface-elevated": "#FFFFFF",
+      "--header-bg": "rgba(245, 247, 251, 0.88)",
+      "--border": "#E2E8F0",
+      "--border-strong": "#CBD5E1",
+      "--text": "#0F172A",
+      "--text-2": "#475569",
+      "--text-muted": "#64748B",
+      "--shadow-sm": "0 1px 2px rgba(15, 23, 42, 0.04)",
+      "--shadow-card": "0 1px 2px rgba(15, 23, 42, 0.03), 0 10px 28px -14px rgba(15, 23, 42, 0.08)",
+      "--shadow-pop": "0 20px 44px -12px rgba(15, 23, 42, 0.18), 0 4px 12px -4px rgba(15, 23, 42, 0.06)",
+      "--market": "#2563EB",
+      "--market-soft": "#EFF6FF",
+      "--market-border": "#DBEAFE",
+      "--investor": "#0D9488",
+      "--investor-soft": "#F0FDFA",
+      "--investor-border": "#CCFBF1",
+      "--portfolio": "#D97706",
+      "--portfolio-soft": "#FFFBEB",
+      "--portfolio-border": "#FDE68A",
+      "--fit": "#059669",
+      "--fit-soft": "#ECFDF5",
+      "--fit-border": "#A7F3D0",
+      "--caution": "#B45309",
+      "--caution-soft": "#FEF3C7",
+      "--caution-border": "#FDE68A",
+      "--gap": "#B91C1C",
+      "--gap-soft": "#FEF2F2",
+      "--gap-border": "#FECACA",
+      "--unknown": "#475569",
+      "--unknown-soft": "#F1F5F9",
+      "--unknown-border": "#CBD5E1",
+      "--primary": "#0F172A",
+      "--primary-hover": "#1E293B",
+      "--primary-text": "#FFFFFF",
+      "--radius-sm": "10px",
+      "--radius-md": "14px",
+      "--radius-lg": "18px",
+      "--radius-xl": "22px",
+      "--ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "--grid-line": "rgba(15, 23, 42, 0.07)"
+    },
+    "dark": {
+      "--bg": "#0A101F",
+      "--surface": "#111A2E",
+      "--surface-2": "#152038",
+      "--surface-3": "#1C2A47",
+      "--surface-elevated": "#17233C",
+      "--header-bg": "rgba(10, 16, 31, 0.88)",
+      "--border": "rgba(148, 163, 184, 0.16)",
+      "--border-strong": "rgba(148, 163, 184, 0.30)",
+      "--text": "#F1F5F9",
+      "--text-2": "#CBD5E1",
+      "--text-muted": "#94A3B8",
+      "--shadow-sm": "0 1px 2px rgba(0, 0, 0, 0.25)",
+      "--shadow-card": "0 1px 2px rgba(0, 0, 0, 0.24), 0 12px 30px -14px rgba(0, 0, 0, 0.5)",
+      "--shadow-pop": "0 22px 48px -12px rgba(0, 0, 0, 0.65), 0 4px 14px -4px rgba(0, 0, 0, 0.4)",
+      "--market": "#60A5FA",
+      "--market-soft": "rgba(37, 99, 235, 0.16)",
+      "--market-border": "rgba(96, 165, 250, 0.30)",
+      "--investor": "#2DD4BF",
+      "--investor-soft": "rgba(13, 148, 136, 0.16)",
+      "--investor-border": "rgba(45, 212, 191, 0.30)",
+      "--portfolio": "#FBBF24",
+      "--portfolio-soft": "rgba(217, 119, 6, 0.16)",
+      "--portfolio-border": "rgba(251, 191, 36, 0.30)",
+      "--fit": "#34D399",
+      "--fit-soft": "rgba(5, 150, 105, 0.16)",
+      "--fit-border": "rgba(52, 211, 153, 0.30)",
+      "--caution": "#FBBF24",
+      "--caution-soft": "rgba(180, 83, 9, 0.20)",
+      "--caution-border": "rgba(251, 191, 36, 0.30)",
+      "--gap": "#FCA5A5",
+      "--gap-soft": "rgba(185, 28, 28, 0.22)",
+      "--gap-border": "rgba(252, 165, 165, 0.30)",
+      "--unknown": "#CBD5E1",
+      "--unknown-soft": "rgba(148, 163, 184, 0.14)",
+      "--unknown-border": "rgba(148, 163, 184, 0.26)",
+      "--primary": "#F1F5F9",
+      "--primary-hover": "#FFFFFF",
+      "--primary-text": "#0A101F",
+      "--grid-line": "rgba(148, 163, 184, 0.14)"
+    }
+  },
+  "reference_selectors": [
+    "app-header",
+    "nav-tabs",
+    "controls-bar",
+    "pillar-strip",
+    "hero-grid",
+    "ovp-markets-grid",
+    "ovp-liq-bar",
+    "ruler-track",
+    "acc-group",
+    "arch-card",
+    "kpi-card",
+    "profileDrawer",
+    "addAssetModal",
+    "govDrawer",
+    "passModal"
+  ],
+  "viewport_widths": [
+    320,
+    390,
+    1280,
+    1440
+  ],
+  "role_constraints": {
+    "ADMIN": "all authorized UI sections, role management, transparent gates; no vault/owner scope bypass",
+    "NORMAL": "all authorized general sections except archetypes/outlook",
+    "PROFESSIONAL": "normal + gated educational archetypes/outlook"
+  },
+  "prohibition": "No embedded prototype JS or financial figures, no external font requests, no assumed forecast, no release gate bypass"
+}
