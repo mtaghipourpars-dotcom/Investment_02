@@ -1,3 +1,5 @@
+> **AI Studio — repository-only sync (existing Node.js migration):** Start with [machine execution prompt](studio/AI_STUDIO_SYNC_PROMPT.md) and [Node migration preservation contract](NODE_IMPORT_FIRST.md). If the workspace already has `server.js` and `server/*.mjs`, these instructions take precedence over Python launch/re-port instructions and `studio-native/` path assumptions in this document. Reuse the existing server, verify ST02–ST08 against pinned contracts, and import only missing handoff files. Fresh reference workspaces retain the original runtime path. No production or gate change.
+
 > **مرجع قطعی UI مالک:** [HTML اصلی IFRM v1.0](studio/ui-reference/index.html) · [دستور اجرای دقیق UI برای AI Studio](studio/ui-reference/IMPLEMENTATION.md). ظاهر نسخه فعلی مرجع عملکرد است نه طرح هدف. توسعه UI طبق UI-REF-01 الزامی است؛ موتورهای موجود و گیت‌ها بدون تغییر.
 
 
