@@ -244,6 +244,8 @@ def create_app(directory,port=PORT):
     @app.post('/api/backend/simulate-payment')
     async def simulate(req:Request):
         u=await run_in_threadpool(owner,req);d=await body(req,('invoice',));return await run_in_threadpool(store.simulate,u,d['invoice'])
+    @app.api_route('/favicon.ico',methods=['GET','HEAD'])
+    def favicon():return Response(status_code=204)
     @app.api_route('/{path:path}',methods=['GET','HEAD'])
     def static(path:str):
         routes={**STATIC,'/web/backend-ui.mjs':('web/backend-ui.mjs','text/javascript')}

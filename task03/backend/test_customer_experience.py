@@ -31,6 +31,13 @@ class Experience(unittest.TestCase):
    self.assertEqual(c.post(url,json=payload()|{'synthetic_consent':False},headers=h).status_code,400)
    self.assertEqual(c.get('/api/backend/ledger/experience').status_code,401)
    self.assertEqual(c.get('/experience').status_code,200)
+   self.assertEqual(c.get('/favicon.ico').status_code,204)
   root=Path(__file__).parents[1];m=json.loads((root/'web/copy-lock.json').read_text());self.assertEqual(m['status'],'DRAFT');self.assertEqual(m['sha256'],hashlib.sha256((root/'web/copy.fa.json').read_bytes()).hexdigest())
 
   self.assertIn(json.dumps(json.loads((root/"web/copy.fa.json").read_text())["text"]["unlock"],ensure_ascii=False),(root/"web/copy-unlock.mjs").read_text())
+
+ def test_card_override_and_clear(self):
+  e=presets('gold');r=project_commands(e);gold=next(p for p in r['positions'] if p['instrument_id']=='gold');usd=next(p for p in r['positions'] if p['instrument_id']=='usd')
+  e,r2=transition(e,{'kind':'ESTIMATE','position':gold['position_id'],'price':'10000000'})
+  self.assertEqual(next(p for p in r2['positions'] if p['position_id']==usd['position_id'])['value_irr'],usd['value_irr'])
+  e,r3=transition(e,{'kind':'CLEAR_ESTIMATE','position':gold['position_id']});self.assertEqual(next(p for p in r3['positions'] if p['position_id']==gold['position_id'])['value_irr'],gold['value_irr'])

@@ -16,8 +16,9 @@ class CustomerBrowser(unittest.TestCase):
      except httpx.HTTPError:time.sleep(.1)
     else:self.fail('backend unavailable')
     with sync_playwright() as pw:
-     b=pw.chromium.launch(executable_path=chrome,args=['--no-sandbox']);ctx=b.new_context(viewport={'width':320,'height':780},accept_downloads=True);page=ctx.new_page();errors=[];foreign=[]
+     b=pw.chromium.launch(executable_path=chrome,args=['--no-sandbox']);ctx=b.new_context(viewport={'width':320,'height':780},accept_downloads=True);page=ctx.new_page();errors=[];foreign=[];http_errors=[]
      page.on('pageerror',lambda e:errors.append(str(e)));page.on('console',lambda e:errors.append(e.text) if e.type=='error' else None);page.on('request',lambda r:foreign.append(r.url) if not r.url.startswith(base) else None)
+     page.on('response',lambda r:http_errors.append(f'{r.status} {r.url}') if r.status>=400 else None)
      page.goto(base+'/experience?study=1');expect(page.locator('#boundary')).to_contain_text('فرضی')
      with page.expect_response(lambda r:r.url.endswith('/preview') and r.status==200) as resp:page.locator('[data-preset=bank]').click()
      data=resp.value.json();expect(page.locator('#hero-free')).to_have_text('۵۰٬۰۰۰٬۰۰۰ تومان')
@@ -36,5 +37,5 @@ class CustomerBrowser(unittest.TestCase):
      page.locator('#theme').click();expect(page.locator('html')).to_have_attribute('data-theme','dark');self.assertTrue(page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
      if os.environ.get('INVESTMENT02_BROWSER_EVIDENCE'):
       target=Path(os.environ['INVESTMENT02_BROWSER_EVIDENCE']);page.screenshot(path=str(target/'wave2-dark-mobile.png'),full_page=True);page.locator('#theme').click();page.screenshot(path=str(target/'wave2-light-mobile.png'),full_page=True);page.set_viewport_size({'width':1280,'height':900});page.screenshot(path=str(target/'wave2-light-desktop.png'),full_page=True)
-     self.assertEqual(errors,[]);self.assertEqual(foreign,[]);ctx.close();b.close()
+     self.assertEqual(http_errors,[]);self.assertEqual(errors,[]);self.assertEqual(foreign,[]);ctx.close();b.close()
    finally:p.terminate();p.wait(timeout=10)

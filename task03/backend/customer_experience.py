@@ -146,6 +146,8 @@ def view(result,profile=None):
         token(key+".gap",e["shortfall_irr"],"کسری نسبت به مبلغ رزرو؛ نامعلوم به معنی صفر نیست.")
         token(key+".gain",p["economic_gain_irr"],"نتیجه رویدادهای ثبت‌شده، نه بازده تضمین‌شده.")
         cards.append({"id":c["position_id"],"title":p["label"],"instrument":c["instrument_id"],"account":p["account_label"],"unit":p["unit"],"status":ep["reason_fa"],"locked":p["details"]["encumbrance"]=="LOCKED","ownership":p["details"]["ownership"],"refs":{n:key+"."+n for n in ("value","free","reserved","gap","gain")},"allocations":[{"id":a["allocation_id"],"kind":a.get("target",{}).get("target_kind","UNKNOWN")} for a in e["allocations"]]})
+    contributions=[tokens[c["refs"]["free"]]["display"] for c in cards if tokens[c["refs"]["free"]]["value"] is not None]
+    if contributions:tokens["known_free_irr"]["reason"]=" + ".join(contributions)+"؛ جمع مبالغ آزاد معلوم پس از کسر رزروها. موارد نامعلوم در جمع وارد نشده‌اند."
     groups=[]
     for kind in ("OBLIGATION","EMERGENCY_RESERVE","GOAL"):
         ts=[]
