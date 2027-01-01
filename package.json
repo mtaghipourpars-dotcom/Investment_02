@@ -9,10 +9,11 @@
   "scripts": {
     "dev": "node studio/run.mjs start",
     "start": "node studio/run.mjs start",
-    "studio:check": "node studio/run.mjs check",
+    "studio:check": "node studio/ui-reference/check.mjs && node studio/run.mjs check",
     "studio:smoke": "node studio/run.mjs smoke",
     "studio:test": "node studio/run.mjs test",
     "test": "node studio/run.mjs test",
-    "studio:oracle": "node studio/run.mjs oracle"
+    "studio:oracle": "node studio/run.mjs oracle",
+    "studio:ui-check": "node studio/ui-reference/check.mjs"
   }
 }
