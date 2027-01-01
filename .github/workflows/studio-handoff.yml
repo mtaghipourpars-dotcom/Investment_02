@@ -1,0 +1,80 @@
+name: Studio handoff acceptance (synthetic only)
+on:
+  push:
+    branches: [studio/ai-studio-handoff]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/backend-venv"
+          "$RUNNER_TEMP/backend-venv/bin/python" -m pip install -r task03/backend/requirements.txt playwright==1.62.0
+          mkdir -p "$RUNNER_TEMP/backend-evidence"
+          echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/backend-evidence/commit.txt"
+      - name: Copy drift guard and offline build
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd task03
+          python3 -m backend.check_copy_drift --base "$GITHUB_SHA^"
+          python3 pack_offline_lab.py "$RUNNER_TEMP/sarang-offline-study.zip" --commit "$GITHUB_SHA"
+      - name: Studio launch contract, smoke and oracle
+        shell: bash
+        run: |
+          set -euo pipefail
+          export SARANG_PYTHON="$RUNNER_TEMP/backend-venv/bin/python"
+          npm ci --ignore-scripts
+          npm run studio:check
+          npm run studio:smoke
+          npm run studio:oracle
+      - name: Domain and backend tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          py="$RUNNER_TEMP/backend-venv/bin/python"
+          (cd task03 && "$py" -m unittest test_contract test_qa test_wave1 test_chaos test_four_questions test_wave2 test_web_server test_wave2_http test_release_boundary test_dossier_fixture test_repository_fund_audit test_tsetmc_replay test_market_overview backend.test_backend backend.test_research_solver backend.test_source_transport backend.test_ledger backend.test_wave1_closure.Closure backend.test_wave1_closure.Integration.test_target_emergency_api backend.test_financial_truth.Domain backend.test_financial_truth.Integration.test_reservation_race_release_and_isolation backend.test_financial_truth.Integration.test_maturity_and_manual_lock_block_reserve backend.test_financial_truth.Integration.test_assessment_retains_authoritative_card_and_reserve backend.test_financial_truth.Integration.test_shortfall_persisted_after_quantity_drop backend.test_customer_experience backend.test_release_lab) 2>&1 | tee "$RUNNER_TEMP/backend-evidence/task03.txt"
+          (cd task02 && "$py" -m unittest discover) 2>&1 | tee "$RUNNER_TEMP/backend-evidence/task02.txt"
+          node --test task03/test*.mjs 2>&1 | tee "$RUNNER_TEMP/backend-evidence/node.txt"
+      - name: Actual Chrome
+        shell: bash
+        run: |
+          set -euo pipefail
+          export INVESTMENT02_BROWSER_EVIDENCE="$RUNNER_TEMP/backend-evidence"
+          cd task03
+          "$RUNNER_TEMP/backend-venv/bin/python" test_experience.py 2>&1 | tee "$RUNNER_TEMP/backend-evidence/browser-old.txt"
+          "$RUNNER_TEMP/backend-venv/bin/python" -m unittest backend.test_browser backend.test_ledger_browser backend.test_customer_experience_browser -v 2>&1 | tee "$RUNNER_TEMP/backend-evidence/browser-backend.txt"
+          ! grep -qi 'skipped' "$RUNNER_TEMP/backend-evidence/browser-old.txt"
+      - name: 1000 distinct authenticated sessions
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd task03
+          "$RUNNER_TEMP/backend-venv/bin/python" -m backend.load_test > "$RUNNER_TEMP/backend-evidence/load.json"
+      - name: 1000 distinct authenticated ledger sessions
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd task03
+          "$RUNNER_TEMP/backend-venv/bin/python" -m backend.ledger_load > "$RUNNER_TEMP/backend-evidence/ledger-load.json"
+      - name: Evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: backend-integrated-${{ github.run_id }}
+          path: ${{ runner.temp }}/backend-evidence
+      - name: Offline study package
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sarang-offline-study-${{ github.run_id }}
+          path: ${{ runner.temp }}/sarang-offline-study.zip
