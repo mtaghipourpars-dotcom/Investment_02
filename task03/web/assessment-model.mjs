@@ -10,9 +10,11 @@ const types=['cash','deposit','deposit_short','deposit_long','gold','coin','coin
 const iso=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/.test(x)&&Number.isFinite(Date.parse(x));
 const allowed={horizon:['','short','medium','long'],access:['','دارم','ندارم'],goalUnit:['','toman','usd','gold'],tolerance:['','نگران می‌شوم و نیاز به بررسی دارم','می‌توانم صبر کنم','به شرایط و دلیل افت بستگی دارد'],knowledge:['','تازه شروع کرده‌ام','مفاهیم پایه را می‌دانم','تجربه بررسی گزارش‌ها دارم'],behavior:['','روزانه','هفتگی یا ماهانه','در صورت نیاز'],income:['','درآمد یا ذخیره نامطمئن','تا حدی پایدار','پایدار با ذخیره اضطراری']};
 export const ASSESSMENT_VERSION='1.0.0';
-export const emptyProfile=()=>({horizon:'',obligations:null,access:'',goalUnit:'',goalAmount:null,debt:null,capacity:null,tolerance:'',knowledge:'',behavior:'',income:''});
+export const emptyProfile=()=>({horizon:'',obligations:null,access:'',goalUnit:'',goalAmount:null,debt:null,capacity:null,tolerance:'',knowledge:'',behavior:'',income:'',goalDueDate:null,emergencyReserve:null});
 export function validateProfile(p){
- exact(p,'horizon|obligations|access|goalUnit|goalAmount|debt|capacity|tolerance|knowledge|behavior|income');
+ exact(p,'horizon|obligations|access|goalUnit|goalAmount|debt|capacity|tolerance|knowledge|behavior|income'+(Object.hasOwn(p,'goalDueDate')?'|goalDueDate':'')+(Object.hasOwn(p,'emergencyReserve')?'|emergencyReserve':''));
+ if(p.goalDueDate!=null&&(typeof p.goalDueDate!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(p.goalDueDate)||!Number.isFinite(Date.parse(p.goalDueDate))||new Date(p.goalDueDate).toISOString().slice(0,10)!==p.goalDueDate))fail();
+ if(p.emergencyReserve!=null){const r=p.emergencyReserve;exact(r,'months|monthlyEssentialExpenseIrr');if(!int(r.months,24)||!r.months||!int(r.monthlyEssentialExpenseIrr)||!r.monthlyEssentialExpenseIrr||!int(r.months*r.monthlyEssentialExpenseIrr))fail()}
  for(const [k,v] of Object.entries(allowed))if(!one(p[k],v))fail();
  if(!nullable(p.debt,x=>int(x)&&x%10===0)||!nullable(p.capacity,x=>int(x,100))||!nullable(p.goalAmount,x=>int(x)&&x>0)||(p.goalUnit==='')!==(p.goalAmount===null))fail();
  if(p.obligations!==null){if(!Array.isArray(p.obligations)||p.obligations.length>12)fail();for(const o of p.obligations){exact(o,'amount|month');if(!int(o.amount)||o.amount===0||o.amount%10!==0||!int(o.month,120))fail()}}

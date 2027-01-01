@@ -1,0 +1,75 @@
+{
+  "base_commit": "4f519aba13d03e13397fa8ba2b35ee959a259e77",
+  "scope": "synthetic internal, no legal/operator/human acceptance; current commit browser CI pending",
+  "python_task03": {
+    "run": 398,
+    "passed": 398
+  },
+  "python_task02": {
+    "run": 85,
+    "passed": 85
+  },
+  "node": {
+    "run": 66,
+    "passed": 66
+  },
+  "total": 549,
+  "original_strict": {
+    "investor": [
+      12,
+      12
+    ],
+    "asset": [
+      15,
+      17
+    ],
+    "fit": [
+      14,
+      14
+    ],
+    "market": [
+      11,
+      13
+    ],
+    "policy": [
+      6,
+      6
+    ],
+    "total": [
+      58,
+      62
+    ]
+  },
+  "superseded_by_contract": {
+    "A23-01": "backend.test_financial_truth.Domain.test_two_contracts_and_two_properties (explicit card identity; original oracle still fails)",
+    "A23-02": "backend.test_financial_truth.Domain.test_two_contracts_and_two_properties (explicit contract identity; original oracle still fails)",
+    "M08": "backend.test_financial_truth.Domain.test_eur_missing_and_expired_observation (explicit expired-age bound; original oracle still fails)"
+  },
+  "open_external": [
+    "M13"
+  ],
+  "disposition": [
+    61,
+    62
+  ],
+  "prior_counts": "414 was prior selected multi-module audit, 368 was a narrower Task03-only selection (357+11); no claim different scopes are identical. This run uses full existing branch domain workflow plus 9 new tests; Task02 all 85 and Node all 66 separately. Earlier CI 389 had four failed stale/anomaly fixture subtests; regenerated from current facade, no assertion weakened.",
+  "replay": {
+    "path": "task02/research-evidence/manual-smoke-20261230T192533Z.json",
+    "file_sha256": "27eafb85a79fc4e44eccacc25ac24ce1f3aac8ffa79a9e4b42121c88dc69e60a",
+    "receipts": [
+      {
+        "id": "gold-18k",
+        "sha256": "74c44bd13501fb037a38f7017365b1650b8976e4a16df0de92fc7a8c06bceba0"
+      },
+      {
+        "id": "coin-emami",
+        "sha256": "3007bd78c32086c8e8766a004f38608eb765b5f6aba5224ba91bde03dcf464fe"
+      },
+      {
+        "id": "usd",
+        "sha256": "72962308961583edb78fd2bacd9c132b2a6e1df48fe226a35d5d9466f2cd627c"
+      }
+    ],
+    "note": "Actual historical research capture; session distinction tested using separate synthetic calendar; no live source rights or independence approval."
+  }
+}

@@ -25,3 +25,10 @@ test('assessment repeat, clear, history and restore',()=>{let p=write(base(),'AS
 test('invalid assessment does not change dossier and downgrade rejected',()=>{const p=base(),a=mk();a.consent='REAL';assert.throws(()=>write(p,'ASSESSMENT_SET',a));assert.equal(p.events.length,1);const q=write(p,'ASSESSMENT_SET',mk());assert.throws(()=>replay({...q,schema_version:'1.0.0'}));assert.throws(()=>replay({...q,schema_version:'2.0.0'}))});
 
 test('readiness never authorizes allocator even with complete inputs',()=>{let p={...profile,access:'دارم',horizon:'long',knowledge:'مفاهیم پایه را می‌دانم',behavior:'در صورت نیاز',income:'پایدار با ذخیره اضطراری'};const r=evaluateFit(summary,fixtureMetadata(summary.portfolio.holdings),p);assert.equal(r.readiness.state,'DESCRIPTIVE_INPUTS_PRESENT');assert.equal(r.readiness.productionGate,'BLOCKED_BY_GATE');assert.equal(r.target.state,'BLOCKED_BY_GATE');assert.ok(evaluateFit(summary,{},{}).readiness.gaps.includes('OWNERSHIP_OR_SCOPE'))});
+
+test('goal date and reserve declaration are separately validated',()=>{
+ const p={...emptyProfile(),goalDueDate:'2028-01-01',emergencyReserve:{months:3,monthlyEssentialExpenseIrr:1000000}};
+ assert.doesNotThrow(()=>validateProfile(p));
+ assert.throws(()=>validateProfile({...p,goalDueDate:'2028-02-30'}));
+ assert.throws(()=>validateProfile({...p,emergencyReserve:{months:0,monthlyEssentialExpenseIrr:1000000}}));
+});

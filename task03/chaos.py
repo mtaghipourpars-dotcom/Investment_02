@@ -27,10 +27,10 @@ class CircuitBreaker:
         self.failures=0;self.retry_at=None;self.probe=False
 
 def factor_ten(current, previous):
-    """Diagnostic: 9.5–10.5x ratio in either direction; quarantine for review, never correct automatically."""
+    """Diagnostic: 8–12x or 0.08–0.12x directed ratio; quarantine for review, never correct automatically."""
     if not comparable(current,previous) or previous["is_anomaly"] or current["value"] is None or previous["value"] is None:return False
-    a,b=sorted((current["value"],previous["value"]))
-    return a>0 and 19*a<=2*b<=21*a
+    a,b=current["value"],previous["value"]
+    return b>0 and (8*b<=a<=12*b or 8*b<=100*a<=12*b)
 
 def triangulate_gold(*, usd_irr_per_usd, international_usd_per_troy_ounce, local_irr_per_gram_18k):
     """Exact-unit diagnostic, synthetic 18K gold only; not a substitute/approval of independent quotes."""

@@ -19,7 +19,7 @@ KINDS={
  "TRANSFER":{"quantity","to_account"},"CONTRIBUTION":{"amount_irr"},"WITHDRAWAL":{"amount_irr"},
  "INCOME":{"amount_irr","destination"},"EXPENSE":{"amount_irr","funding"},"ESTIMATE":{"amount_irr"},
  "SPLIT":{"action_id"},"VOID":{"target_seq"},
- "DETAILS":{"details"},"RATE_OVERLAY":{"amount_irr"},"CLEAR_ESTIMATE":set(),"RESERVE":{"allocation"},"RELEASE":{"allocation_id"}}
+ "EXPLICIT_USER_CORRECTION":{"old_amount_irr","new_amount_irr","confirmed"}, "DETAILS":{"details"},"RATE_OVERLAY":{"amount_irr"},"CLEAR_ESTIMATE":set(),"RESERVE":{"allocation"},"RELEASE":{"allocation_id"}}
 BASE={"kind","instrument_id","account","effective_date"}
 def signed(x):
     if type(x) is not int or abs(x)>MAX_INT:raise ValueError("amount range")
@@ -57,6 +57,9 @@ def normalize(e):
         if len(e["instance_id"])>80:raise ValueError("instance length")
     if "details" in e:details(e["details"])
     if k=="RESERVE":reservation(e["allocation"])
+    if k=="EXPLICIT_USER_CORRECTION":
+        integer(e["old_amount_irr"],0);integer(e["new_amount_irr"],1)
+        if e["confirmed"] is not True or e["old_amount_irr"]==e["new_amount_irr"]:raise ValueError("explicit correction required")
     if k=="RELEASE":pattern(e["allocation_id"],ID,"allocation_id")
     if k=="RIGHTS_SUBSCRIPTION":raise ValueError("verified entitlement not supported")
     if not isinstance(e["effective_date"],str) or len(e["effective_date"])!=10:raise ValueError("date")
@@ -93,7 +96,7 @@ def normalize(e):
         if "instance_id" in e:raise ValueError("explicit card transfer not supported")
         if i["asset_class"] in ("EQUITY","ETF","OPEN_END_FUND","USDT"):raise ValueError("unsupported custody transfer")
         if e["account"]==e["to_account"] or i["manual"]:raise ValueError("transfer account")
-    if k=="ESTIMATE" and i["asset_type"] in ("cash","deposit","deposit_short","deposit_long"):raise ValueError("use balance events")
+    if k in ("ESTIMATE","EXPLICIT_USER_CORRECTION") and i["asset_type"] in ("cash","deposit","deposit_short","deposit_long"):raise ValueError("use balance events")
     if k=="ESTIMATE" and not i["manual"] and not e["amount_irr"]:raise ValueError("positive manual reference")
     if k=="SPLIT":
         if not isinstance(e["action_id"],str) or e["action_id"] not in ACTIONS:raise ValueError("unverified action")
@@ -162,6 +165,8 @@ def replay(events,day=None):
             if not total(key):raise ValueError("missing source")
             a=reservation(e["allocation"])
             if a["allocation_id"] in reservations:raise ValueError("duplicate allocation")
+            for _,other in reservations.values():
+                if other["target_id"]==a["target_id"] and (other.get("target")!=a.get("target") or other["due_date"]!=a["due_date"]):raise ValueError("target contract mismatch")
             reservations[a["allocation_id"]]=(key,deepcopy(a));continue
         if k=="RELEASE":
             old=reservations.get(e["allocation_id"])
@@ -215,6 +220,9 @@ def replay(events,day=None):
             expenses[key]=plus(expenses[key],e["amount_irr"])
             if e["funding"]=="cash":change_cash(-e["amount_irr"],e)
             else:flow(e,e["amount_irr"],"EXTERNAL_EXPENSE_FUNDING")
+        elif k=="EXPLICIT_USER_CORRECTION":
+            if not total(key) or key not in estimates or estimates[key][0]!=e["old_amount_irr"]:raise ValueError("correction old value mismatch")
+            estimates[key]=(e["new_amount_irr"],e["effective_date"],e["seq"])
         elif k=="ESTIMATE":
             if not total(key):raise ValueError("estimate requires position")
             estimates[key]=(e["amount_irr"],e["effective_date"],e["seq"])

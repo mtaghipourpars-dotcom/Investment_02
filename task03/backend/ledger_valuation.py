@@ -12,7 +12,8 @@ from .instrument_master import instrument,quote_case,CATALOG_VERSION,VERSION,ACC
 from market_calendar import z
 from .financial_truth import allocation_projection,dual_ring
 
-POLICY="ledger-fifo-v2.1.0-wave1"
+from .wave1_snapshot import snapshot
+POLICY="ledger-fifo-v2.2.0-wave1"
 def trade_day(cut):return utc(cut).astimezone(ZoneInfo("Asia/Tehran")).date().isoformat()
 def day_utc(day):return z(datetime.combine(datetime.fromisoformat(day).date(),time.min,ZoneInfo("Asia/Tehran")))
 
@@ -104,7 +105,8 @@ def _project(events,state="FRESH",*,prior=False):
 
 def project(events,state="FRESH"):
     result=_project(events,state)
-    if state!="FRESH":return result
+    if state!="FRESH":
+        result["wave1_view_snapshot"]=snapshot(result);return result
     pf=result["summary"]["performance"]
     past=_project(events,"FRESH",prior=True)
     curr=result["summary"]["portfolio"];prev=past["summary"]["portfolio"]
@@ -131,4 +133,5 @@ def project(events,state="FRESH"):
         q=pos["quote"]
         if old is not None and old["price_type"]==q["price_type"]:
             pos["market_price_change_bps"]=signed(round((Fraction(q["value"],old["value"])-1)*10000))
+    result["wave1_view_snapshot"]=snapshot(result)
     return result

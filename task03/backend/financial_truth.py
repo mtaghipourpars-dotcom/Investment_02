@@ -25,13 +25,26 @@ def details(raw):
     return d
 
 def reservation(raw):
-    if set(raw)!={"allocation_id","target_id","due_date","allocation_mode","amount_irr","share_bps"}:raise ValueError("allocation fields")
+    required={"allocation_id","target_id","due_date","allocation_mode","amount_irr","share_bps"}
+    if type(raw) is not dict or not required<=set(raw) or set(raw)-required-{"target"}:raise ValueError("allocation fields")
+    if "target" in raw:target_contract(raw["target"])
     for k in ("allocation_id","target_id"):pattern(raw[k],ID,k)
     if date.fromisoformat(raw["due_date"]).isoformat()!=raw["due_date"]:raise ValueError("due date")
     if raw["allocation_mode"]=="FIXED_IRR" and raw["share_bps"] is None:integer(raw["amount_irr"],1)
     elif raw["allocation_mode"]=="SHARE_OF_ASSET" and raw["amount_irr"] is None:integer(raw["share_bps"],1,10000)
     else:raise ValueError("allocation mode")
     return raw
+
+def target_contract(t):
+    if type(t) is not dict or set(t)!={"target_kind","goal_unit","required_quantity","months","monthly_essential_expense_irr"}:raise ValueError("target fields")
+    if t["target_kind"] not in ("GOAL","OBLIGATION","EMERGENCY_RESERVE") or t["goal_unit"] not in ("IRR","USD","GOLD_18K_GRAM"):raise ValueError("target unit")
+    q=qty(t["required_quantity"])
+    if q<=0 or q>10**15 or t["goal_unit"]=="IRR" and q.denominator!=1:raise ValueError("target quantity")
+    if t["target_kind"]=="EMERGENCY_RESERVE":
+        m=integer(t["months"],1,24);expense=integer(t["monthly_essential_expense_irr"],1)
+        if t["goal_unit"]!="IRR" or q!=integer(m*expense):raise ValueError("emergency target")
+    elif t["months"] is not None or t["monthly_essential_expense_irr"] is not None:raise ValueError("unexpected emergency fields")
+    return t
 
 def owned(value,d):
     if d["ownership"]=="FIDUCIARY":return 0
@@ -57,7 +70,9 @@ def allocation_projection(pos,allocs,day):
     if eligible:
         start=max(date.fromisoformat(day),date.fromisoformat(d["maturity_date"])) if d["maturity_date"] else date.fromisoformat(day)
         available=(start+timedelta(days=d["settlement_days"])).isoformat()
-    mismatch=[a["allocation_id"] for a in allocs if available is None or available>a["due_date"]]
+    end=(date.fromisoformat(day)+timedelta(days=2)).isoformat()
+    mismatch=[a["allocation_id"] for a in allocs if available is None or available>a["due_date"] or
+              (a.get("target",{}).get("target_kind")=="EMERGENCY_RESERVE" and (available>end or d["data_certainty"]!="EXACT"))]
     return {"owned_value_irr":v,"net_exit_value_irr":ceiling,"available_date":available,
             "reserved_fixed_irr":fixed,"reserved_share_bps":shares,"reserved_irr":reserved,
             "free_irr":None if ceiling is None or reserved is None else max(0,ceiling-reserved),

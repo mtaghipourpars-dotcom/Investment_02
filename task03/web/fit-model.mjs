@@ -74,7 +74,7 @@ export function evaluateFit(summary,metadata,profile){
  const availableForGoal=eligible.reduce((t,x)=>t+(x.m.authoritativeEnvelope?(safe(x.m.authoritativeEnvelope.free_irr)?big(x.m.authoritativeEnvelope.free_irr):0n):x.v),0n);
  const declaredObligations=Array.isArray(profile.obligations)?add(profile.obligations.map(o=>big(o.amount))):0n;
  const goalFree=availableForGoal>declaredObligations?availableForGoal-declaredObligations:0n;
- const goalFreeKnown=!(hasReservations&&declaredObligations>0n)&&eligible.every(x=>!x.m.authoritativeEnvelope||safe(x.m.authoritativeEnvelope.free_irr));
+ const goalFreeKnown=!profile.emergencyReserve&&!(hasReservations&&declaredObligations>0n)&&eligible.every(x=>!x.m.authoritativeEnvelope||safe(x.m.authoritativeEnvelope.free_irr));
  for(const x of eligible)exposure[group(x.h.asset_type)]+=x.v;
  const shocks={gold:-20,fx:-15,equity:-18};
  // Bank balances only: fixed-income securities and funds may have non-linear/unknown payoff.
@@ -107,7 +107,7 @@ export function evaluateFit(summary,metadata,profile){
  if(hasReservations)gaps.push('RESERVATION_TARGET_RECONCILIATION');
  if(stress.state==='UNKNOWN')gaps.push('STRESS_UNMODELED');
  const readiness={state:gaps.length?'INPUTS_INCOMPLETE':'DESCRIPTIVE_INPUTS_PRESENT',gaps,productionGate:'BLOCKED_BY_GATE'};
- return {state:'DESCRIPTIVE_RESEARCH',target:blocked,readiness,buckets,ownedKnown,netWorth,unknownOwned,unknownInvestable,knownCount:known.length,totalCount:rows.length,knownTotal,uncertainShare:div(add(uncertain.map(({h})=>big(h.value_irr))),knownTotal),exposure,liquid,stress,goal,qualityOK,allOwnedRisk:summary.risk?.dual_ring??{knownOwned:ownedKnown,equityExposure:div(ownedEquity,ownedKnown),unknownOwned,restricted:buckets.restricted,lossProbability:null}};
+ return {state:'DESCRIPTIVE_RESEARCH',emergencyReserve:profile.emergencyReserve?{state:'LEDGER_ALLOCATION_REQUIRED',requiredIrr:big(profile.emergencyReserve.months)*big(profile.emergencyReserve.monthlyEssentialExpenseIrr)}:null,goalDueDate:profile.goalDueDate??null,target:blocked,readiness,buckets,ownedKnown,netWorth,unknownOwned,unknownInvestable,knownCount:known.length,totalCount:rows.length,knownTotal,uncertainShare:div(add(uncertain.map(({h})=>big(h.value_irr))),knownTotal),exposure,liquid,stress,goal,qualityOK,allOwnedRisk:summary.risk?.dual_ring??{knownOwned:ownedKnown,equityExposure:div(ownedEquity,ownedKnown),unknownOwned,restricted:buckets.restricted,lossProbability:null}};
 }
 export function outlook({initial,monthly,years,rates,weights,inflation}){
  if(!safe(initial)||!safe(monthly)||!Number.isInteger(years)||years<1||years>10||!Array.isArray(rates)||rates.length!==4||rates.some(x=>!Number.isFinite(x)||x< -50||x>100)||!referencePatterns.includes(weights)||!Number.isFinite(inflation)||inflation<0||inflation>100)throw Error('invalid scenario');

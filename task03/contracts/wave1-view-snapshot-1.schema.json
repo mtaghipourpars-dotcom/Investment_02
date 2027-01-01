@@ -1,0 +1,580 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Wave 1 backend view snapshot",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "mode": {
+      "const": "SYNTHETIC_FIXTURES_ONLY"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "as_of": {
+      "type": "string"
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "position_id": {
+            "type": "string"
+          },
+          "instrument_id": {
+            "type": "string"
+          },
+          "effective_price": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string"
+              },
+              "coverage": {
+                "type": "string"
+              },
+              "value_irr": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "rate_irr": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "basis": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "as_of": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reason_fa": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "status",
+              "coverage",
+              "value_irr",
+              "rate_irr",
+              "basis",
+              "source_id",
+              "as_of",
+              "reason_fa"
+            ],
+            "additionalProperties": false
+          },
+          "envelope": {
+            "type": "object",
+            "properties": {
+              "owned_value_irr": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "net_exit_value_irr": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "available_date": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reserved_fixed_irr": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "reserved_share_bps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "reserved_irr": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "free_irr": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "shortfall_irr": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "timing_uncovered": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "allocations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "allocation_id": {
+                      "type": "string"
+                    },
+                    "target_id": {
+                      "type": "string"
+                    },
+                    "due_date": {
+                      "type": "string"
+                    },
+                    "allocation_mode": {
+                      "enum": [
+                        "FIXED_IRR",
+                        "SHARE_OF_ASSET"
+                      ]
+                    },
+                    "amount_irr": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "share_bps": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "target": {
+                      "type": "object",
+                      "properties": {
+                        "target_kind": {
+                          "enum": [
+                            "GOAL",
+                            "OBLIGATION",
+                            "EMERGENCY_RESERVE"
+                          ]
+                        },
+                        "goal_unit": {
+                          "enum": [
+                            "IRR",
+                            "USD",
+                            "GOLD_18K_GRAM"
+                          ]
+                        },
+                        "required_quantity": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+                        },
+                        "months": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "monthly_essential_expense_irr": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "target_kind",
+                        "goal_unit",
+                        "required_quantity",
+                        "months",
+                        "monthly_essential_expense_irr"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "allocation_id",
+                    "target_id",
+                    "due_date",
+                    "allocation_mode",
+                    "amount_irr",
+                    "share_bps"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "actual_bank_hold": {
+                "const": false
+              }
+            },
+            "required": [
+              "owned_value_irr",
+              "net_exit_value_irr",
+              "available_date",
+              "reserved_fixed_irr",
+              "reserved_share_bps",
+              "reserved_irr",
+              "free_irr",
+              "shortfall_irr",
+              "timing_uncovered",
+              "allocations",
+              "actual_bank_hold"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "position_id",
+          "instrument_id",
+          "effective_price",
+          "envelope"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "target_id": {
+            "type": "string"
+          },
+          "due_date": {
+            "type": "string"
+          },
+          "target_kind": {
+            "enum": [
+              "GOAL",
+              "OBLIGATION",
+              "EMERGENCY_RESERVE"
+            ]
+          },
+          "goal_unit": {
+            "enum": [
+              "IRR",
+              "USD",
+              "GOLD_18K_GRAM"
+            ]
+          },
+          "required_quantity": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"
+          },
+          "months": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "monthly_essential_expense_irr": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reserved_known_irr": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "coverage_complete": {
+            "type": "boolean"
+          },
+          "reference_rate_irr": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "required_irr_at_cut": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gap_irr": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "target_id",
+          "due_date",
+          "target_kind",
+          "goal_unit",
+          "required_quantity",
+          "months",
+          "monthly_essential_expense_irr",
+          "reserved_known_irr",
+          "coverage_complete",
+          "reference_rate_irr",
+          "required_irr_at_cut",
+          "gap_irr"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "dual_ring_risk": {
+      "type": "object",
+      "properties": {
+        "known_owned_irr": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unknown_owned_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "known_free_irr": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unknown_free_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "known_locked_irr": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "equity_exposure_bps": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "free_equity_exposure_bps": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "basis": {
+          "const": "KNOWN_VALUES_ONLY"
+        },
+        "loss_probability": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "known_owned_irr",
+        "unknown_owned_count",
+        "known_free_irr",
+        "unknown_free_count",
+        "known_locked_irr",
+        "equity_exposure_bps",
+        "free_equity_exposure_bps",
+        "basis",
+        "loss_probability"
+      ],
+      "additionalProperties": false
+    },
+    "live_state": {
+      "const": "BLOCKED_BY_GATE"
+    },
+    "actual_bank_hold": {
+      "const": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "mode",
+    "revision",
+    "as_of",
+    "cards",
+    "targets",
+    "dual_ring_risk",
+    "live_state",
+    "actual_bank_hold"
+  ],
+  "additionalProperties": false
+}

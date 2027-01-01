@@ -76,7 +76,7 @@ def _auth(store,c,owner,token):
 def _mark(projected):
     return {"revision":projected["revision"],"schema_version":projected["schema_version"],"catalog_version":projected["catalog_version"],"policy_version":projected["policy_version"],
             "effective_date":projected["effective_date"],"positions":projected["positions"],"summary":{k:projected["summary"][k] for k in ("mode","state","portfolio","performance","risk")},
-            **{k:projected[k] for k in ("cash_flows","movements","pending_actions","applied_actions")}}
+            **{k:projected[k] for k in ("cash_flows","movements","pending_actions","applied_actions","wave1_view_snapshot")}}
 def read(store,owner,state="FRESH",revision=None):
     if state not in ("FRESH","STALE","CLOSED","ANOMALY","MISSING","MANUAL"):raise Fault(400,"INVALID_STATE")
     with store.connect() as c:
