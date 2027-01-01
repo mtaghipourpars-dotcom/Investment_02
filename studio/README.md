@@ -1,4 +1,9 @@
 # راهنمای انتقال سارنگ به Google AI Studio — STUDIO01
+
+
+## Latest owner UI integration (2027-01-01)
+Read [step-by-step implementation](BUILD_STEP_BY_STEP.fa.md) first. Exact owner source is `studio/ui-reference/index.html` (SHA-256 `08d2666a9d9a8c9aa70497048e6ed1b8c2ac9e843f6607efed45eb095025f54e`); earlier file retained as history. `npm start` now opens the synthetic candidate at localhost; `npm run studio:baseline-start` preserves original launch. The candidate delegates to the locked backend and adds read-only server fit + synthetic role management; see exact implementation in `studio-ui/`. Visual parity remains an acceptance task, not a claim. No hosting or release-gate change.
+
 نسخه داخلی ساختگی؛ مرجع نهایی اثبات‌شده: commit `7e0cfb3d1ff7fd669721e11a667680d432d155d6`، Run 53109938225 (روی sandbox/backend-integrated). شاخه انتقال: `studio/ai-studio-handoff`. جایگزین main یا مجوز عرضه نیست.
 
 ## ورود به AI Studio
@@ -28,4 +33,4 @@ npm run dev
 - test-plan.json و workflow studio-handoff: خط آزمون نسخه مرجع. اعداد سبز CI قبلی قابل انتقال به محیط Studio نیستند.
 
 ## UI مورد انتظار مالک — الزام جدید (UI-REF-01)
-مرجع قطعی ظاهر خروجی، [فایل HTML اصلی مالک](ui-reference/sarang_ifrm_v1_0_v07_final.html) است. [قرارداد دقیق UI و مراحل پیاده‌سازی](ui-reference/IMPLEMENTATION.md) و [توکن‌ها](ui-reference/ui-contract.json) را بخوانید؛ `npm run studio:ui-check` را اجرا کنید. نسخه فعلی صرفاً مرجع عملکرد است و ظاهر آن خروجی مطلوب نیست. ماشین موظف به ایجاد UI مطابق HTML شش تب مالک در هر دو مسیر Python/Node است؛ فقط پوسته، نه منطق مالی/رمزنگاری/داده نمونه داخل فایل. این مجوز اجرای UI-REF-01 است نه تأیید پیاده‌سازی یا عرضه.
+مرجع قطعی ظاهر خروجی، [فایل HTML اصلی مالک](ui-reference/index.html) است. [قرارداد دقیق UI و مراحل پیاده‌سازی](ui-reference/IMPLEMENTATION.md) و [توکن‌ها](ui-reference/ui-contract.json) را بخوانید؛ `npm run studio:ui-check` را اجرا کنید. نسخه فعلی صرفاً مرجع عملکرد است و ظاهر آن خروجی مطلوب نیست. ماشین موظف به ایجاد UI مطابق HTML شش تب مالک در هر دو مسیر Python/Node است؛ فقط پوسته، نه منطق مالی/رمزنگاری/داده نمونه داخل فایل. این مجوز اجرای UI-REF-01 است نه تأیید پیاده‌سازی یا عرضه.
