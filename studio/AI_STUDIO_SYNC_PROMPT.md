@@ -1,0 +1,15 @@
+# AI Studio — repository-only execution prompt
+
+Repository: https://github.com/mtaghipourpars-dotcom/Investment_02
+Branch: `studio/ai-studio-handoff`
+Entry point: [NODE_IMPORT_FIRST.md](../NODE_IMPORT_FIRST.md) ([online](https://github.com/mtaghipourpars-dotcom/Investment_02/blob/studio/ai-studio-handoff/NODE_IMPORT_FIRST.md)).
+Source snapshot for original contracts: [c317a78e9165bdb268e96c624ce9cf403b54cfbf](https://github.com/mtaghipourpars-dotcom/Investment_02/tree/c317a78e9165bdb268e96c624ce9cf403b54cfbf).
+
+1. Synchronize the named branch, NOT main. If your workspace already contains a Node migration (server.js and server/*.mjs), import the missing studio/ and studio-ui/ directories and the root import note/manifest only. Preserve the existing server, dependencies, data, and tests; never overwrite the workspace with the original Python repository.
+2. Verify the exact owner reference [ui-reference/index.html](ui-reference/index.html) using `node studio/ui-reference/check.mjs`. Read [NODE_IMPORT_FIRST.md](../NODE_IMPORT_FIRST.md), [BUILD_STEP_BY_STEP.fa.md](BUILD_STEP_BY_STEP.fa.md), [MASTER_PROMPT.md](MASTER_PROMPT.md), [IMPLEMENTATION.md](IMPLEMENTATION.md), [UI reference implementation](ui-reference/IMPLEMENTATION.md), [UI contract](ui-reference/ui-contract.json) and [AGENTS.md](../AGENTS.md). All are in this repository. For missing Python source read the pinned reference commit; do not recreate or guess contracts.
+3. For an existing Node migration, follow ST02–ST08 as verification/adaptation of that server, not a new rewrite. The Node import note overrides Python launch commands and studio-native path assumptions for this case. Original Python is a specification/reference, not a mandatory runtime. Run existing tests and compare the seven [oracle cases](oracle-cases.json). Preserve exact financial truth, account scope, encrypted storage, audit and authorization.
+4. Implement the exact owner UI, no redesign and no financial calculations in frontend. Reuse [studio-ui](../studio-ui/) reference integrations and existing modules. Verify all three roles and direct API authorization. No simulated success when services are missing. All live, commercial and real-customer gates remain closed.
+5. Follow [test-plan.json](test-plan.json) and source tests. Run real browser tests and report actual results, screenshots, errors and blockers. Never change expected fixtures to force green. For hosted isolated preview only, if required by the existing platform use HOST=0.0.0.0 and its injected PORT without weakening CSP, Origin/Host or authorization. Local reference remains loopback.
+6. Execute sequentially, return implementation plus exact changes, test evidence and acceptance report. Do not ask routine questions or invent missing requirements. If your workspace cannot fetch/import files, report exact missing path and stop only dependent work. No production deploy or gate waiver.
+
+Branch source download if needed: https://github.com/mtaghipourpars-dotcom/Investment_02/archive/refs/heads/studio/ai-studio-handoff.zip (full reference repository; on migrated workspaces extract only missing handoff files).
