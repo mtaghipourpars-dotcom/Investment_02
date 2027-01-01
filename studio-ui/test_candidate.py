@@ -16,7 +16,9 @@ class Candidate(unittest.TestCase):
                 create_account(st,"demo-admin","admin-test-only-123","ADMIN")
             finally:st.close()
             # Fixed origin is intentional; do not use or stop someone else's server.
-            with socket.socket() as sock:sock.bind(("127.0.0.1",8765))
+            with socket.socket() as sock:
+                sock.settimeout(.5)
+                self.assertNotEqual(sock.connect_ex(("127.0.0.1",8765)),0,"Candidate port already has a listener")
             proc=subprocess.Popen([sys.executable,str(Path(__file__).with_name("serve.py")),"--data-dir",d])
             base="http://127.0.0.1:8765"
             try:
