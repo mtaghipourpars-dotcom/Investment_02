@@ -1,4 +1,9 @@
 # STUDIO01 — deterministic implementation tasks
+
+
+## Latest owner UI integration (2027-01-01)
+Read [step-by-step implementation](BUILD_STEP_BY_STEP.fa.md) first. Exact owner source is `studio/ui-reference/index.html` (SHA-256 `08d2666a9d9a8c9aa70497048e6ed1b8c2ac9e843f6607efed45eb095025f54e`); earlier file retained as history. `npm start` now opens the synthetic candidate at localhost; `npm run studio:baseline-start` preserves original launch. The candidate delegates to the locked backend and adds read-only server fit + synthetic role management; see exact implementation in `studio-ui/`. Visual parity remains an acceptance task, not a claim. No hosting or release-gate change.
+
 Scope: preservation-first handoff of the full internal application, no features beyond approved constitution. ST00–ST01 are the preferred backend route. ST02–ST04 are conditional only if AI Studio lacks the reference Python runtime or owner requests Node migration; backend candidate in studio-native/. ST05 (owner exact UI), ST06 applicable role checks, ST07 and ST08 are required for either runtime. UI candidate in studio-ui/; read studio/ui-reference/IMPLEMENTATION.md. All pinned reference files unchanged. No approval of production changes. Do not merge automatically. ST08 is acceptance for whichever route executed.
 
 | Task | Inputs and precise action | Exit evidence |
