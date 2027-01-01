@@ -74,7 +74,11 @@ class ExperienceTests(unittest.TestCase):
         p=self.page;self.go("investor")
         p.locator("#fit-load-example").click();e(p.locator("#fp-status")).to_contain_text("بارگذاری شد")
         self.go("fit");e(p.locator("#liq-result")).to_contain_text("کسری")
-        e(p.locator("#goal-result")).to_have_text("۴۵٫۶٪")
+        # 228m known owned, 270m declared obligations: nothing unreserved
+        # can fund the separate 500m goal. The old 45.6% was gross double-counting.
+        self.assertEqual(max(0,228_000_000-150_000_000-120_000_000),0)
+        e(p.locator("#goal-result")).to_have_text("۰٪")
+        e(p.locator("#goal-info")).to_contain_text("پس از تعهدات")
         e(p.locator(".fit-status")).to_contain_text("غیرفعال")
         e(p.locator("#stress-result")).to_contain_text("کاهش فرضی")
         self.shot("integrated-fit");self.shot("integrated-fit",390,844)
