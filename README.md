@@ -1,4 +1,9 @@
-> **مرجع قطعی UI مالک:** [HTML اصلی IFRM v1.0](studio/ui-reference/sarang_ifrm_v1_0_v07_final.html) · [دستور اجرای دقیق UI برای AI Studio](studio/ui-reference/IMPLEMENTATION.md). ظاهر نسخه فعلی مرجع عملکرد است نه طرح هدف. توسعه UI طبق UI-REF-01 الزامی است؛ موتورهای موجود و گیت‌ها بدون تغییر.
+> **مرجع قطعی UI مالک:** [HTML اصلی IFRM v1.0](studio/ui-reference/index.html) · [دستور اجرای دقیق UI برای AI Studio](studio/ui-reference/IMPLEMENTATION.md). ظاهر نسخه فعلی مرجع عملکرد است نه طرح هدف. توسعه UI طبق UI-REF-01 الزامی است؛ موتورهای موجود و گیت‌ها بدون تغییر.
+
+
+## Latest owner UI integration (2027-01-01)
+Read [step-by-step implementation](studio/BUILD_STEP_BY_STEP.fa.md) first. Exact owner source is `studio/ui-reference/index.html` (SHA-256 `08d2666a9d9a8c9aa70497048e6ed1b8c2ac9e843f6607efed45eb095025f54e`); earlier file retained as history. `npm start` now opens the synthetic candidate at localhost; `npm run studio:baseline-start` preserves original launch. The candidate delegates to the locked backend and adds read-only server fit + synthetic role management; see exact implementation in `studio-ui/`. Visual parity remains an acceptance task, not a claim. No hosting or release-gate change.
+
 
 > **Google AI Studio handoff — شاخه اختصاصی**: از [راهنمای ورود](studio/README.md) و [MASTER_PROMPT](studio/MASTER_PROMPT.md) آغاز کنید؛ این شاخه بر پایه نسخه داخلی تایید فنی شده است، نه مجوز عرضه. از root با `npm run studio:check` و `npm run dev` راه‌اندازی می‌شود.
 
