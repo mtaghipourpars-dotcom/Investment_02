@@ -11,7 +11,7 @@ from .investment_ledger import normalize
 from .ledger_valuation import project
 
 ROOT=Path(__file__).parents[1]
-COPY=json.loads((ROOT/"web/copy.fa.json").read_text())
+COPY=json.loads((ROOT/"web/copy.fa.json").read_text(encoding="utf-8"))
 TEXT=COPY["text"]
 DIGITS=str.maketrans("0123456789","۰۱۲۳۴۵۶۷۸۹")
 INPUT_DIGITS=str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩٫٬","01234567890123456789.,")

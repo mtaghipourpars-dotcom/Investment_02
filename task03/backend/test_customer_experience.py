@@ -32,7 +32,7 @@ class Experience(unittest.TestCase):
    self.assertEqual(c.get('/api/backend/ledger/experience').status_code,401)
    self.assertEqual(c.get('/experience').status_code,200)
    self.assertEqual(c.get('/favicon.ico').status_code,204)
-  root=Path(__file__).parents[1];m=json.loads((root/'web/copy-lock.json').read_text());self.assertEqual(m['status'],'DRAFT');self.assertEqual(m['sha256'],hashlib.sha256((root/'web/copy.fa.json').read_bytes()).hexdigest())
+  root=Path(__file__).parents[1];m=json.loads((root/'web/copy-lock.json').read_text());self.assertIn(m['status'],('DRAFT','APPROVED_G08'));self.assertEqual(m['sha256'],hashlib.sha256((root/'web/copy.fa.json').read_bytes()).hexdigest())
 
   self.assertIn(json.dumps(json.loads((root/"web/copy.fa.json").read_text())["text"]["unlock"],ensure_ascii=False),(root/"web/copy-unlock.mjs").read_text())
 

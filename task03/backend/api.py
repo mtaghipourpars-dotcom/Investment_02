@@ -39,6 +39,14 @@ def compute(data):
     finally:slots.release()
 
 def create_app(directory,port=PORT):
+    from .release_gate import load_gate, GateBlocked, enforce_profile
+    initial_gate=load_gate()
+    def experience_gate():
+        try:
+            gate=load_gate()
+            if gate!=initial_gate:raise GateBlocked("restart after gate change")
+            return gate
+        except GateBlocked:raise Fault(503,"EXPERIENCE_GATE_BLOCKED")
     @asynccontextmanager
     async def lifespan(app):
         anyio.to_thread.current_default_thread_limiter().total_tokens=8
@@ -150,16 +158,20 @@ def create_app(directory,port=PORT):
     @app.get('/api/backend/experience/catalogue')
     def experience_catalogue():
         from .customer_experience import catalogue
-        return {"mode":MODE,"instruments":catalogue()}
+        return {"mode":MODE,"instruments":catalogue(),"gates":experience_gate()}
     @app.post('/api/backend/experience/preview')
     async def experience_preview(req:Request):
         from .customer_experience import preview
         d=await body(req,("preset","commands","profile","synthetic_consent"))
+        gate=experience_gate()
+        try:enforce_profile(d,gate)
+        except GateBlocked:raise Fault(403,"EXPERIENCE_GATE_BLOCKED")
         try:return await anyio.to_thread.run_sync(lambda:preview(d),limiter=app.state.engine_limiter)
         except (ValueError,TypeError,KeyError,ArithmeticError,OverflowError):raise Fault(400,"EXPERIENCE_INPUT_REJECTED")
     @app.get('/api/backend/ledger/experience')
     async def ledger_experience(req:Request,state:str="FRESH"):
         from .customer_experience import view
+        experience_gate()
         if state not in STATES:raise Fault(400,'INVALID_INPUT')
         return await anyio.to_thread.run_sync(lambda:view(ledger_store.read_authenticated(store,bearer(req),state)),limiter=app.state.read_limiter)
     @app.get('/api/backend/health')
@@ -249,6 +261,7 @@ def create_app(directory,port=PORT):
     @app.api_route('/{path:path}',methods=['GET','HEAD'])
     def static(path:str):
         routes={**STATIC,'/web/backend-ui.mjs':('web/backend-ui.mjs','text/javascript')}
+        if path in ('experience','web/copy.fa.json'):experience_gate()
         spec=routes.get('/'+path)
         if not spec:return JSONResponse({'error':'NOT_FOUND'},404)
         p,m=spec
