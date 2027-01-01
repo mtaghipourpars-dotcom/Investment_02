@@ -36,3 +36,6 @@ Read docs/five-pillar-architecture.md before any architecture/runtime/UI work. S
 
 ## Mandatory scope stop — SA-SCOPE-02 (owner, 2027-01-01)
 Read docs/five-pillar-architecture.md, SA-SCOPE-02 before CA00/runtime. Freeze new features/dashboards; only sufficient investor financial typology, exact assets, current state, fit and target policy plus enabling market data/correctness/security. No comprehensive psychology, unnecessary scores, new engines or live allocations. Keep quick entry independent; no hidden defaults; validated limits before code. Scope direction accepted; detailed proposed contract/thresholds require conformance and evidence. Existing gates stay open.
+
+## Human metaphors / strict contracts (SA-HUMAN-03 proposal)
+Read docs/five-pillar-architecture.md#sa-human-03 for the three narrow corrective waves. Reuse existing Instrument Master/ledger/valuation/dossier; distinguish total risk vs free resources, scoped manual price, atomic time-aware reservations, uncertain cost/date semantics. Emotional response is not financial capacity. Keep policy/fit separate; no feature expansion, personalized live allocation, or implied legal/user acceptance. No new work claim until tests run.
