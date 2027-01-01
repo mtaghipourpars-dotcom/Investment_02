@@ -21,17 +21,20 @@ class CustomerBrowserTests(unittest.TestCase):
         explicit=os.environ.get("INVESTMENT02_CHROMIUM") or os.environ.get("CHROMIUM_PATH")
         cache=Path(os.environ.get("PLAYWRIGHT_BROWSERS_PATH") or Path.home()/".cache/ms-playwright")
         paths=[explicit] if explicit else [*map(str,cache.glob("chromium-*/chrome-linux64/chrome")),*map(str,cache.glob("chromium-*/chrome-linux/chrome")),*map(str,cache.glob("chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell")),shutil.which("chromium"),shutil.which("google-chrome")]
-        path=None
-        for candidate in paths:
-            try:
-                if candidate and subprocess.run([candidate,"--version"],capture_output=True,timeout=5).returncode==0:
-                    path=candidate;break
-            except (OSError,subprocess.TimeoutExpired):pass
-        if not path:raise unittest.SkipTest("BLOCKED: Chromium binary unavailable; customer cases not executed")
+        # The executable's --version subprocess can time out on hosted runners
+        # while Playwright launches the same browser successfully. The actual
+        # launch is the authoritative acceptance check, never a skipped pass.
+        candidates=[candidate for candidate in paths if candidate and Path(candidate).is_file() and os.access(candidate,os.X_OK)]
+        if not candidates:raise unittest.SkipTest("BLOCKED: Chromium binary unavailable; customer cases not executed")
         cls.p=sync_playwright().start()
-        try:cls.browser=cls.p.chromium.launch(executable_path=path,args=["--no-sandbox"])
-        except Exception as exc:
-            cls.p.stop();raise unittest.SkipTest("BLOCKED: Chromium could not launch; customer cases not executed") from exc
+        errors=[]
+        for path in candidates:
+            try:
+                cls.browser=cls.p.chromium.launch(executable_path=path,args=["--no-sandbox"])
+                break
+            except Exception as exc:errors.append(str(exc).splitlines()[0])
+        else:
+            cls.p.stop();raise unittest.SkipTest("BLOCKED: Chromium could not launch: "+"; ".join(errors))
         cls.server=make_server(0);cls.thread=threading.Thread(target=cls.server.serve_forever,daemon=True);cls.thread.start();cls.base=f"http://127.0.0.1:{cls.server.server_port}"
     @classmethod
     def tearDownClass(cls):
