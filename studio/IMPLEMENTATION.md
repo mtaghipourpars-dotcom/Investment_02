@@ -1,5 +1,8 @@
 # STUDIO01 — deterministic implementation tasks
 
+> **AI Studio — repository-only sync (existing Node.js migration):** Start with [machine execution prompt](../studio/AI_STUDIO_SYNC_PROMPT.md) and [Node migration preservation contract](../NODE_IMPORT_FIRST.md). If the workspace already has `server.js` and `server/*.mjs`, these instructions take precedence over Python launch/re-port instructions and `studio-native/` path assumptions in this document. Reuse the existing server, verify ST02–ST08 against pinned contracts, and import only missing handoff files. Fresh reference workspaces retain the original runtime path. No production or gate change.
+
+
 
 ## Latest owner UI integration (2027-01-01)
 Read [step-by-step implementation](BUILD_STEP_BY_STEP.fa.md) first. Exact owner source is `studio/ui-reference/index.html` (SHA-256 `08d2666a9d9a8c9aa70497048e6ed1b8c2ac9e843f6607efed45eb095025f54e`); earlier file retained as history. `npm start` now opens the synthetic candidate at localhost; `npm run studio:baseline-start` preserves original launch. The candidate delegates to the locked backend and adds read-only server fit + synthetic role management; see exact implementation in `studio-ui/`. Visual parity remains an acceptance task, not a claim. No hosting or release-gate change.
