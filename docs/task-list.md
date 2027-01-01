@@ -123,3 +123,6 @@ Exact-runtime CI run [53004352647](https://github.com/mtaghipourpars-dotcom/Inve
 
 ## SA-CR-01 — independent six-role customer review (2027-01-01)
 [Customer-first amendment and CA00–CA07](customer-architecture-review/architecture-amendment.md); [case matrix](customer-architecture-review/scenario-matrix.csv). 414/414 selected regressions, 62 strict empirical synthetic scenarios (38 PASS/24 GAP), 10206 finite model combinations, 25 unexecuted customer/operational scenarios. Proposed corrective tasks pending CA00 decision; no gate waiver, runtime or main change. G04–G11 remain evidence-driven; zero human acceptance new in this cycle.
+
+## SA-SCOPE-02 — مرز تکمیل CA00–CA07
+[حدود حاکم و معیارهای پذیرش](five-pillar-architecture.md#sa-scope-02). جهت محدودکننده CA00 طبق دستور مالک پذیرفته شد؛ قرارداد کمینه و اوراکل قبل از کدنویسی تثبیت شوند. CA01–CA05 فقط برای پنج خروجی ضروری، CA06 فقط اتصال/سهولت و امنیت، CA07 بازآزمایی و پذیرش. تمام ۲۴ مشاهده SA-CR-01 باز؛ توقف امکانات و داشبورد جدید، روان‌شناسی جامع و بهینه‌سازی بدون شواهد. هیچ تغییر وضعیت اجرایی یا گیت.

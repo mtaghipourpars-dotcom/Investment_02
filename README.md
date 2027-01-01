@@ -62,3 +62,6 @@ Integrated market, investor, assets, fit, encrypted synthetic assessment history
 
 ## ممیزی شش‌نقشی مشتری‌محور (SA-CR-01)
 [اصلاحیه معماری و طراحی](docs/customer-architecture-review/architecture-amendment.md) · [ماتریس سناریوها](docs/customer-architecture-review/scenario-matrix.csv) · [شواهد و روش بازتولید](docs/customer-architecture-review/README.md). 414/414 آزمون منتخب، 62 چالش اجراشده (38 PASS، 24 GAP) و 10206 ترکیب مدل؛ 25 سناریوی برنامه‌ریزی‌شده هنوز اجرا نشده‌اند. هیچ تأیید انسانی، live یا گیت عملیاتی ایجاد نشده؛ پیشنهاد اصلاحیه برای تصمیم مالک، بدون تغییر runtime.
+
+## مرز حاکم توسعه — SA-SCOPE-02
+طبق دستور مالک، توسعه امکانات و داشبورد جدید متوقف؛ تمرکز فقط بر شناخت کافی تیپ مالی (نه روان‌شناسی جامع)، هویت دارایی، وضعیت، تناسب و سیاست هدف با داده معتبر بازار. [حدود تفصیلی و معیار توقف](docs/five-pillar-architecture.md#sa-scope-02). قراردادهای پیشنهادی قبل از کدنویسی تثبیت می‌شوند؛ هیچ PASS جدید یا مجوز داده واقعی ایجاد نشده است.
