@@ -2,7 +2,6 @@
 import json, os, subprocess, sys, tempfile, time, unittest, socket
 from pathlib import Path
 import httpx
-from playwright.sync_api import sync_playwright,expect
 from serve import page, owner_style, candidate_app, TASK
 from services import create_account, install_roles
 from backend.store import Store
@@ -59,6 +58,8 @@ class Candidate(unittest.TestCase):
                     fit=c.post("/api/backend/studio/fit",json=fitbody)
                     self.assertEqual(fit.status_code,200,fit.text)
                     self.assertIn("consumptiveRestricted",fit.json()["fit"])
+                    self.assertIsNone(fit.json()["fit"]["ownedKnownDisplay"])
+                    self.assertIsNone(fit.json()["fit"]["investableDisplay"])
                     self.assertEqual(fit.json()["personal_allocation"],"BLOCKED_BY_GATE")
                     self.assertEqual(c.post("/api/backend/studio/fit",json={**fitbody,"synthetic_consent":False}).status_code,400)
                     ledgerbody={"ledger_revision":0,"state":"FRESH","profile":profile,"metadata":{},"synthetic_consent":True}
@@ -71,6 +72,7 @@ class Candidate(unittest.TestCase):
                 if os.getenv("SARANG_CANDIDATE_HTTP_ONLY")=="1":
                     print("HTTP integration PASS; Chrome explicitly not run in this invocation.")
                     return
+                from playwright.sync_api import sync_playwright,expect
                 with sync_playwright() as pw:
                     chrome=os.getenv("CHROMIUM_PATH")
                     if not chrome:self.fail("CHROMIUM_PATH is required")
@@ -91,10 +93,11 @@ class Candidate(unittest.TestCase):
                     self.assertEqual(p.locator("html").get_attribute("data-theme"),"light")
                     p.locator("#themeToggleBtn").click();self.assertEqual(p.locator("html").get_attribute("data-theme"),"dark")
                     p.reload();self.assertEqual(p.locator("html").get_attribute("data-theme"),"dark")
+                    self.assertEqual(p.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bg').trim().toUpperCase()"),"#0A101F")
                     p.locator("#themeToggleBtn").click()
                     evidence=os.getenv("INVESTMENT02_BROWSER_EVIDENCE")
                     def screenshot(name):
-                        if evidence:p.screenshot(path=str(Path(evidence)/f"studio-{name}.png"),full_page=True)
+                        if evidence:p.screenshot(path=str(Path(evidence)/f"studio-{name}.png"),full_page=True,animations="disabled")
                     for width in [320,390,1280,1440]:
                         p.set_viewport_size({"width":width,"height":900})
                         for route in ["home","assets","market","fit","quality","investor"]:
