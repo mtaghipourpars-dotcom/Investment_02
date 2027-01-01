@@ -26,3 +26,6 @@ npm run dev
 - baseline-lock.json: هش Git blob برای فایل‌های مرجع منتخب (نه ادعای فهرست کامل repo).
 - oracle-cases.json: هفت درخواست/پاسخ واقعی Python، قابل استفاده در انتقال Node-only، فاقد داده حقیقی.
 - test-plan.json و workflow studio-handoff: خط آزمون نسخه مرجع. اعداد سبز CI قبلی قابل انتقال به محیط Studio نیستند.
+
+## UI مورد انتظار مالک — الزام جدید (UI-REF-01)
+مرجع قطعی ظاهر خروجی، [فایل HTML اصلی مالک](ui-reference/sarang_ifrm_v1_0_v07_final.html) است. [قرارداد دقیق UI و مراحل پیاده‌سازی](ui-reference/IMPLEMENTATION.md) و [توکن‌ها](ui-reference/ui-contract.json) را بخوانید؛ `npm run studio:ui-check` را اجرا کنید. نسخه فعلی صرفاً مرجع عملکرد است و ظاهر آن خروجی مطلوب نیست. ماشین موظف به ایجاد UI مطابق HTML شش تب مالک در هر دو مسیر Python/Node است؛ فقط پوسته، نه منطق مالی/رمزنگاری/داده نمونه داخل فایل. این مجوز اجرای UI-REF-01 است نه تأیید پیاده‌سازی یا عرضه.
