@@ -1,0 +1,144 @@
+{
+  "commit": "c317a78e9165bdb268e96c624ce9cf403b54cfbf",
+  "files": [
+    {
+      "path": "studio-ui/bindings.mjs",
+      "sha": "815ea2ab8a30ed7eec25790bfc3dd31d1dd31221",
+      "sha256": "0355f7d1232d9e469e3fb8dd4d25780e9eadfbe7a2399f1cbc4065d1651f3c3d",
+      "bytes": 2531
+    },
+    {
+      "path": "studio-ui/favicon.svg",
+      "sha": "378d1a64dc58f3e44a1dfae8859c47b2a2e84a88",
+      "sha256": "1bfed4a441ce6702e7503fb28c0e73cca468685f1b539616bd5cefcea6bce738",
+      "bytes": 413
+    },
+    {
+      "path": "studio-ui/layout.css",
+      "sha": "b2270cd53f46eb782ee5a94cf3c63c38e73281dd",
+      "sha256": "338822e8d11769905bee1b0831721caa7016dde12dfa240808d0f754541e9641",
+      "bytes": 9009
+    },
+    {
+      "path": "studio-ui/serve.py",
+      "sha": "5ee1156d053351546983625d4a4b0d63c41e7b77",
+      "sha256": "1b463e04d4458d48bae318a96bf2a92c369186d86bc21259f512c5e8cbd1e4fe",
+      "bytes": 15926
+    },
+    {
+      "path": "studio-ui/services.py",
+      "sha": "813f46efda145c6e1078e5fec1b838d15c7238ac",
+      "sha256": "6decdaa36cd9a79816cff5e0daa9d589febb96538c3eb474eb9584c0c1301579",
+      "bytes": 9335
+    },
+    {
+      "path": "studio-ui/session.mjs",
+      "sha": "4f6928371452d965028bad193191f066ade0fea6",
+      "sha256": "4478267a04ea9f9e859728da68aed36847ccb54a42380a429d85428272767e8d",
+      "bytes": 3701
+    },
+    {
+      "path": "studio-ui/test_candidate.py",
+      "sha": "46050193461e35a229a93c910411f4a245338fe6",
+      "sha256": "4ce2c0924482450cf18086f3aebb9ba330113ada9e1954f47016af0095cb9132",
+      "bytes": 12250
+    },
+    {
+      "path": "studio/BUILD_STEP_BY_STEP.fa.md",
+      "sha": "1d3a173d1d77bbc4783b9288ffa4d047bf1c85d8",
+      "sha256": "ffe4c68bf556cb4b8da02f8a1e07cad19dc3774b19c3b4fe19d67730f4af04f4",
+      "bytes": 11393
+    },
+    {
+      "path": "studio/HANDOFF_EVIDENCE.md",
+      "sha": "abdaea3156de95b432b6c3a6fceab681922508b9",
+      "sha256": "62f72222922ae00ef663c29c80692aa9444fefd7185f714abbb1f800522288ef",
+      "bytes": 2560
+    },
+    {
+      "path": "studio/IMPLEMENTATION.md",
+      "sha": "ff0af0bd0901e7950e500a3a5588e361debf9b64",
+      "sha256": "53df262f55c03a170e3d7ad026c9792244d0e787389633108fd75ead6208a780",
+      "bytes": 8911
+    },
+    {
+      "path": "studio/MASTER_PROMPT.md",
+      "sha": "db227e47f62a7cd433d712d2a1b3d10f74ed227d",
+      "sha256": "5bd56dc2001e09512b8fe74af6326843664155949571f302199c0a21ad0686c6",
+      "bytes": 7111
+    },
+    {
+      "path": "studio/README.md",
+      "sha": "2f8e664177c86618b808f713d1a8f0ca20a94aa9",
+      "sha256": "0cb5f8382a325b4d27ac95e23ca11a931e27ecc2cf1bf9bebb73dec43fadb048",
+      "bytes": 5934
+    },
+    {
+      "path": "studio/baseline-lock.json",
+      "sha": "616b1d10b60ea696bd8217234064e00b20386a03",
+      "sha256": "43ec761e0f54bdf9dca0935607032df9eb7289ec39b80a299ad7e2fbb9b9d49c",
+      "bytes": 14151
+    },
+    {
+      "path": "studio/oracle-cases.json",
+      "sha": "05531461fc6c8674657c67bb4011e714e25ed8fc",
+      "sha256": "ded9b7afea1781c5736fccf9bc37a50e4060b43d37b96dbd0113696692cac063",
+      "bytes": 35739
+    },
+    {
+      "path": "studio/oracle.py",
+      "sha": "bc759ae89ffdcabc8eb9a34138a9fcb53f7b6331",
+      "sha256": "b95b0d55243cf25fe28bbb3ec50291fd1b0c92340a6b4f2977492b8e7b99a0d9",
+      "bytes": 2234
+    },
+    {
+      "path": "studio/run.mjs",
+      "sha": "a01638cbef6c7bb6ab042333eef1f88590b4f154",
+      "sha256": "4ccfd8f4f23882662c5ed2dde1c91b646ffdb355c55ef72008d891c4b9a62cb6",
+      "bytes": 7275
+    },
+    {
+      "path": "studio/test-plan.json",
+      "sha": "573ea62af7bf46d96cdc6f40abfab44e321410b9",
+      "sha256": "f2f6ab4dfab8e01701abe4d4e9fc01616ba604285a926bd69745f0eebe131411",
+      "bytes": 1413
+    },
+    {
+      "path": "studio/ui-reference/IMPLEMENTATION.md",
+      "sha": "d6281999f975c4a8b8d7b7ff6cc87a1001f358ef",
+      "sha256": "ee4b2886fd9416fdba8ae1e9e0e233eae1b8e1c8d81431ca7e6bda366ea7e827",
+      "bytes": 10532
+    },
+    {
+      "path": "studio/ui-reference/check.mjs",
+      "sha": "65b5322c8acdee833ac2ce86bab924080ce12dfe",
+      "sha256": "e2d85a2968e785cb5aa062dc086192354fe3122966c0ba8580dce4dcd0cc9ccd",
+      "bytes": 1679
+    },
+    {
+      "path": "studio/ui-reference/index.html",
+      "sha": "99d3f1627c8b1b3996360834908c31681e8fdc60",
+      "sha256": "08d2666a9d9a8c9aa70497048e6ed1b8c2ac9e843f6607efed45eb095025f54e",
+      "bytes": 190810
+    },
+    {
+      "path": "studio/ui-reference/sarang_ifrm_v1_0_v07_final.html",
+      "sha": "8d63568cc27eb127fa3bbc0812a1b509a8583e46",
+      "sha256": "84ca5bf0dfa5b663e5ba5cc38a0681e0754389099922add5c4df310409e8c0e5",
+      "bytes": 190371
+    },
+    {
+      "path": "studio/ui-reference/ui-contract.json",
+      "sha": "5a568c6a027426c716f09fc9d1827a331e62a527",
+      "sha256": "5631406aef20cad006bada95839231adc13ef09790bc0cb9a7d58ea62ee367bf",
+      "bytes": 5784
+    }
+  ],
+  "branch": "studio/ai-studio-handoff",
+  "supplemental": [
+    "NODE_IMPORT_FIRST.md",
+    "TRANSFER_MANIFEST.json",
+    "studio/AI_STUDIO_SYNC_PROMPT.md"
+  ],
+  "scope": "Historical immutable source-commit manifest, not the current guidance revision. Use commit to verify the original files. Documentation updates on the handoff branch are intentional."
+}
