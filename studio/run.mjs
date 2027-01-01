@@ -92,6 +92,8 @@ async function main(){
   check();
   if(command==='check')return;
   if(command==='smoke')return smoke();
+  if(command==='candidate-test'){run(python,['studio-ui/test_candidate.py']);return;}
+  if(command==='candidate-http'){const r=spawnSync(python,['studio-ui/test_candidate.py'],{cwd:root,env:{...env,SARANG_CANDIDATE_HTTP_ONLY:'1'},stdio:'inherit'});if(r.status!==0)fail('CANDIDATE_HTTP_FAILED','See output');return;}
   if(command==='oracle'){run(python,['studio/oracle.py','--verify']);return;}
   if(command==='test'){
     const modules=JSON.parse(readFileSync(join(root,'studio/test-plan.json'),'utf8')).task03;
@@ -100,8 +102,9 @@ async function main(){
     run(process.execPath,['--test',...readdirSync(task).filter(n=>/^test.*\.mjs$/.test(n)).sort().map(n=>join(task,n))]);
     return;
   }
-  if(command!=='start')fail('INVALID_COMMAND',command);
-  const p=launch(join(homedir(),'.sarang-studio-synthetic'));
+  if(!['start','candidate'].includes(command))fail('INVALID_COMMAND',command);
+  if(process.env.PORT && process.env.PORT!==String(port))fail('PORT_UNSUPPORTED','Fixed localhost origin 127.0.0.1:8765; preview proxy is not approved.');
+  const p=command==='candidate'?spawn(python,['studio-ui/serve.py'],{cwd:root,env,stdio:'inherit',shell:false}):launch(join(homedir(),'.sarang-studio-synthetic'));
   console.log('Synthetic only. '+base+' and '+base+'/experience; no real financial information.');
   const forward=()=>{if(p.exitCode===null)p.kill();};
   process.once('SIGINT',forward);process.once('SIGTERM',forward);
