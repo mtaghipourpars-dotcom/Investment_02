@@ -32,7 +32,7 @@ def owner_style():
     css = reference().split("<style>", 1)[1].split("</style>", 1)[0]
     tokens = css[css.index(":root {"):css.index("    *, *::before")]
     header = css[css.index("    /* Layout Container */"):css.index("    /* Architect-only visibility */")]
-    return (tokens + header + "\n" + (HERE / "layout.css").read_text(encoding="utf-8")).encode()
+    return (tokens.replace('html[data-theme="dark"]',':root[data-theme="dark"]') + header + "\n" + (HERE / "layout.css").read_text(encoding="utf-8")).encode()
 
 def page():
     source = reference()
@@ -120,12 +120,13 @@ async function render(){
     # JSON bigint values are exact decimal strings; only formatting converts back to BigInt.
     s = exact_replace(s, "const own=reset('owned-summary')", """const hw=reset('studio-home-wealth'),hf=reset('studio-home-fit');
  if(f.buckets){
-   for(const [label,v] of [['دارایی مالکانه معلوم',f.ownedKnown],['قابل سرمایه‌گذاری معلوم',f.buckets.investable],['خالص ثروت',f.netWorth]]){const box=el('div',hw,undefined,'mini-stat');el('small',box,label);el('strong',box,money(v))}
+   for(const [label,v] of [['دارایی مالکانه معلوم',f.ownedKnownDisplay],['قابل سرمایه‌گذاری معلوم',f.investableDisplay],['خالص ثروت',f.netWorth]]){const box=el('div',hw,undefined,'mini-stat');el('small',box,label);el('strong',box,money(v))}
    for(const [label,v] of [['وضعیت تعهدات',f.liquid.state==='GAP'||f.liquid.state==='OBSERVED_GAP'?'کسری برآوردی':f.liquid.state==='COVERED'?'پوشش در نمونه کامل است':'نیازمند بررسی'],['افت فرضی',f.stress.loss===undefined?'نامعلوم':money(f.stress.loss)],['پوشش داده',n(f.knownCount)+' از '+n(f.totalCount)]]){const box=el('div',hf,undefined,'mini-stat');el('small',box,label);el('strong',box,v)}
  }
  const own=reset('owned-summary')""")
     s = exact_replace(s, "const a=v<0n?-v:v;", "v=BigInt(v);const a=v<0n?-v:v;")
     s = exact_replace(s, "f.buckets.consumptive+f.buckets.restricted", "f.consumptiveRestricted")
+    s = exact_replace(s, "['دارایی شخصی معلوم',f.ownedKnown],['قابل سرمایه‌گذاری معلوم',f.buckets.investable]", "['دارایی شخصی معلوم',f.ownedKnownDisplay],['قابل سرمایه‌گذاری معلوم',f.investableDisplay]")
     s = exact_replace(s, "if(f.buckets.investable===0n)", "if(f.buckets.investable==='0')")
     s = exact_replace(s, "const pct=Number(v*10000n/f.buckets.investable)/100;", "const pct=f.exposurePercent[k];")
     s = exact_replace(s, "function drawOutlook(){", "let outlookGeneration=0;async function drawOutlook(){const g=++outlookGeneration;")
