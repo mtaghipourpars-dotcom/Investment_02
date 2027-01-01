@@ -85,7 +85,7 @@ def _rate_case(t,q,state,cut,calendar,rate=None,asset=None):
     if state in ("FRESH","STALE","ANOMALY") and evidence["state"]!="OPEN":raise ValueError("open-session fixture required")
     if evidence["state"]=="UNKNOWN" and state!="MISSING":raise ValueError("calendar coverage unknown")
     a=_asset(t) if asset is None else asset
-    basis=_basis(t,actual);now=z(utc(cut)-timedelta(minutes=5));old="2026-01-01T10:00:00Z"
+    basis=_basis(t,actual);now=z(utc(cut)-timedelta(minutes=5));old=z(utc(cut)-timedelta(days=2))
     c={"case_id":t+":"+state,"state":state,"asset":a,"quantity":q,"price_type":basis,
        "current":None,"last_valid":None,"manual":None,"cut":cut,"owner_scope":OWNER,"max_valuation_age_seconds":259200}
     if state=="FRESH":c["current"]=_observation(t,price,now,cut,basis,asset=a)
@@ -169,7 +169,7 @@ def _market(state,cut,calendar,*,research=False):
         if t=="etf_leveraged":
             history={}  # No historical position pending product-specific evidence.
         if t=="eur":
-            history={};valid=False  # EUR real research rejected: never present a shared fixture as a public reference.
+            history={};valid=False;actual="MISSING"  # EUR real research rejected: never present a shared fixture as a public reference.
         extended.append({"asset_type":t,"label":_TYPES[t][-1],"rate_irr":rule["value_irr"] if valid else None,"as_of":rule["as_of"] if valid else None,"status":actual,"price_type":_basis(t,actual),"nav_gap":gap,"nav_status":"RESEARCH_ONLY" if t in WAVE2_SECURITIES and _TYPES[t][0]=="ETF" else "NOT_APPLICABLE","note":"روش نرخ‌گذاری یورو تأیید نشده است." if t=="eur" else "فقط نرخ نمونه؛ منبع واقعی تأیید نشده است.",**history})
     return {"quality_overview":_market_quality([*items,*extended]),"extended_items":extended,"status":"SAMPLE" if state in ("FRESH","CLOSED") else "UNAVAILABLE","label":"دامنه قیمت ۹۰روزه نمونه؛ هیچ داده زنده یا سیگنال خریدوفروش نیست.",
             "publication_enabled":False,"items":items}

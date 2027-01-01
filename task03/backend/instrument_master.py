@@ -78,8 +78,9 @@ def _public_quotes(state):
         if i["manual"]:continue
         c=quote_case(key,"1",state)
         r=decide(c);ok=c["state"] in ("FRESH","CLOSED","STALE")
-        rows.append({"instrument_id":key,"asset_type":key,"label":i["label"],"asset_class":i["asset_class"],
-                     "rate_irr":r["value_irr"] if ok else None,"status":c["state"],"as_of":r["as_of"] if ok else None,
+        o=c["current"] if ok and r["value_irr"] is not None else None
+        rows.append({**{k:o[k] if o is not None else None for k in ("source_id","rights_reference","receipt_sha256","effective_at","received_at","known_at")},"instrument_id":key,"asset_type":key,"label":i["label"],"asset_class":i["asset_class"],
+                     "rate_irr":r["value_irr"] if ok else None,"status":"MISSING" if r["value_irr"] is None and c["state"] in ("FRESH","CLOSED","STALE") else c["state"],"as_of":r["as_of"] if ok else None,
                      "basis":c["price_type"],"warning":r["warning"],"customer_eligible":False})
     return rows
 def public_quotes(state):return deepcopy(_public_quotes(state))

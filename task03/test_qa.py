@@ -51,7 +51,7 @@ class QA(unittest.TestCase):
         future=copy.deepcopy(case);future["current"]["evaluated_at"]="2026-01-03T10:00:00Z"
         with self.assertRaises(ValueError):decide(future)
         case=copy.deepcopy(self.cases["anomaly"]);case["max_valuation_age_seconds"]=10
-        result=decide(case);self.assertEqual(result["value_irr"],20000);self.assertIsNotNone(result["last_verified"]);self.assertEqual(result["coverage"],"STALE_ESTIMATE");self.assertEqual(result["market_history"],"DISABLED");self.assertIn("بسیار قدیمی",result["warning"])
+        result=decide(case);self.assertIsNone(result["value_irr"]);self.assertIsNotNone(result["last_verified"]);self.assertEqual(result["coverage"],"UNKNOWN");self.assertEqual(result["market_history"],"DISABLED");self.assertIn("بسیار قدیمی",result["warning"])
     def test_manual_isolation(self):
         r=self.cases["manual-reference"];self.assertEqual(decide(r)["basis"],"REFERENCE_RATE")
         self.assertEqual(decide(r)["market_history"],"DISABLED")

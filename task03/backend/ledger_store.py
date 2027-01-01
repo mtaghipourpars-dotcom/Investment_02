@@ -133,6 +133,17 @@ def append(store,owner,token,expected,key,raw):
         try:
             events=[d["event"] for d in data]+[event]
             result=project(events)
+            if event["kind"]=="RESERVE":
+                matches=[p for p in result["positions"] if any(a["allocation_id"]==event["allocation"]["allocation_id"] for a in p["allocations"])]
+                if len(matches)!=1:raise ValueError("reservation source")
+                e=matches[0]["envelope"]
+                if e["shortfall_irr"]!=0 or e["timing_uncovered"]:raise ValueError("allocation unavailable")
+            # No retroactive correction may turn a previously valid reservation
+            # into an orphan: the shortfall is retained and displayed.
+            if event["kind"]=="VOID" and data:
+                prev_alloc={a["allocation_id"] for p in data[-1]["mark"]["positions"] for a in p.get("allocations",[])}
+                now_alloc={a["allocation_id"] for p in result["positions"] for a in p["allocations"]}
+                if prev_alloc-now_alloc:raise ValueError("release allocation before correction")
         except (ValueError,TypeError,ArithmeticError,KeyError):raise Fault(400,"LEDGER_EVENT_REJECTED")
         nonce=os.urandom(12);created=now()
         payload=store.aead.encrypt(nonce,canonical({"event":event,"mark":_mark(result),"recorded_at":created}),canonical(["ledger-v2",owner,seq,prev,key,fp,created]))

@@ -52,7 +52,7 @@ class Domain(unittest.TestCase):
         p=r["positions"][0];self.assertEqual(p["income_irr"],5000);self.assertEqual(p["expenses_irr"],1000)
         self.assertEqual(p["economic_gain_irr"],p["unrealized_irr"]+4000)
     def test_transfer_preserves_cost(self):
-        r=project(seq(event(),event("TRANSFER",day="2025-11-02")))
+        r=project(seq(event(key="usd",acc="physical"),event("TRANSFER",key="usd",acc="physical",to_account="bank",day="2025-11-02")))
         self.assertEqual(sum(p["cost_irr"] for p in r["positions"]),2010000);self.assertEqual(sum(int(p["quantity"]) for p in r["positions"]),1000)
         self.assertEqual(sum(p["realized_irr"] for p in r["positions"]),0)
     def test_oversell_and_insufficient_cash(self):

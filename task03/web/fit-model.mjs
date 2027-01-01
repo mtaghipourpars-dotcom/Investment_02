@@ -35,19 +35,26 @@ export function waterfall(obligations,resources,complete){
 export function evaluateFit(summary,metadata,profile){
  const blocked={state:'BLOCKED_BY_GATE',reason:'G08/G09 and qualified data remain open'};
  if(!summary||summary.mode!==MODE||!Array.isArray(summary.portfolio?.holdings))return {state:'NO_RESULT_MISSING_DATA',target:blocked};
- const rows=summary.portfolio.holdings.map(h=>({h,m:Object.hasOwn(metadata,h.holding_id)?metadata[h.holding_id]:{}}));
+ const rows=summary.portfolio.holdings.map(h=>{
+   const f=h.financial_truth;
+   if(!f)return {h,m:Object.hasOwn(metadata,h.holding_id)?metadata[h.holding_id]:{}};
+   const d=f.details,e=f.envelope;
+   return {h,m:{ownership:d.ownership==='PERSONAL'||d.ownership==='SHARED'?'owned':d.ownership==='FIDUCIARY'?'fiduciary':'unknown',
+     shareBp:d.share_bps??0,purpose:d.purpose.toLowerCase(),restriction:d.encumbrance==='LOCKED'?'restricted':d.encumbrance==='FREE'?'free':'unknown',
+     availableMonth:null,proceeds:null,authoritativeEnvelope:e}};
+ });
  const known=rows.filter(({h})=>safe(h.value_irr));
  const values=known.map(({h})=>big(h.value_irr));const knownTotal=add(values);
  const uncertain=known.filter(({h})=>['ESTIMATE','STALE_ESTIMATE'].includes(h.coverage));
  const buckets={investable:0n,consumptive:0n,restricted:0n,unclassified:0n,excluded:0n};
- let unknownOwned=false,unknownInvestable=false,ownedKnown=0n;const eligible=[];
+ let unknownOwned=false,unknownInvestable=false,ownedKnown=0n,ownedEquity=0n;const eligible=[];
  for(const {h,m} of rows){
    let v=safe(h.value_irr)?big(h.value_irr):null;
    if(m.ownership==='fiduciary'){if(v!==null)buckets.excluded+=v;continue}
    if(m.ownership!=='owned'){unknownOwned=true;unknownInvestable=true;if(v!==null)buckets.unclassified+=v;continue}
    const share=m.shareBp??10000;
    if(!Number.isInteger(share)||share<1||share>10000){unknownOwned=true;unknownInvestable=true;if(v!==null)buckets.unclassified+=v;continue}
-   if(v!==null){const personal=halfEven(v*BigInt(share),10000n);buckets.excluded+=v-personal;v=personal;ownedKnown+=v}
+   if(v!==null){const personal=halfEven(v*BigInt(share),10000n);buckets.excluded+=v-personal;v=personal;ownedKnown+=v;if(group(h.asset_type)==='equity')ownedEquity+=v}
    if(v===null){unknownOwned=true;if(m.purpose!=='consumptive'&&m.restriction!=='restricted')unknownInvestable=true;continue}
    if(m.purpose==='consumptive')buckets.consumptive+=v;
    else if(m.restriction==='restricted'||m.purpose==='restricted')buckets.restricted+=v;
@@ -61,6 +68,13 @@ export function evaluateFit(summary,metadata,profile){
  const resources=eligible.filter(x=>usable(x)&&safe(x.m.proceeds)&&Number.isInteger(x.m.availableMonth)&&x.m.availableMonth>=0&&x.m.availableMonth<=120&&big(x.m.proceeds)<=x.v).map(x=>({amount:x.m.proceeds,month:x.m.availableMonth}));
  const liquid=waterfall(profile.obligations??null,resources,qualityOK&&!unknownInvestable&&resources.length===eligible.length);
  const exposure={fixed:0n,gold:0n,fx:0n,equity:0n,other:0n};
+ const hasReservations=eligible.some(x=>x.m.authoritativeEnvelope?.allocations?.length);
+ // No target identity mapping between legacy profile obligations and ledger
+ // reservations. Report incomplete, not a second allocation of the same money.
+ const availableForGoal=eligible.reduce((t,x)=>t+(x.m.authoritativeEnvelope?(safe(x.m.authoritativeEnvelope.free_irr)?big(x.m.authoritativeEnvelope.free_irr):0n):x.v),0n);
+ const declaredObligations=Array.isArray(profile.obligations)?add(profile.obligations.map(o=>big(o.amount))):0n;
+ const goalFree=availableForGoal>declaredObligations?availableForGoal-declaredObligations:0n;
+ const goalFreeKnown=!(hasReservations&&declaredObligations>0n)&&eligible.every(x=>!x.m.authoritativeEnvelope||safe(x.m.authoritativeEnvelope.free_irr));
  for(const x of eligible)exposure[group(x.h.asset_type)]+=x.v;
  const shocks={gold:-20,fx:-15,equity:-18};
  // Bank balances only: fixed-income securities and funds may have non-linear/unknown payoff.
@@ -73,9 +87,9 @@ export function evaluateFit(summary,metadata,profile){
    stress={state:budget===null?'BUDGET_UNKNOWN':loss>budget?'GAP':'WITHIN_SCENARIO',delta,loss,budget,lossPct:div(loss,buckets.investable),rialLag,reason:'سناریوی ناخالص فرضی؛ بدون هزینه، نه پیش‌بینی یا ارزیابی قطعی ریسک.'}
  }
  let goal=null;
- if(qualityOK&&eligible.length>0&&!unknownInvestable&&eligible.every(usable)&&safe(profile.goalAmount)&&profile.goalAmount>0){
+ if(qualityOK&&eligible.length>0&&!unknownInvestable&&goalFreeKnown&&eligible.every(usable)&&safe(profile.goalAmount)&&profile.goalAmount>0){
    const rate=profile.goalUnit==='toman'?10:summary.market?.items?.find(i=>i.asset_type===profile.goalUnit&&['FRESH','CLOSED'].includes(i.status))?.rate_irr;
-   if(safe(rate)&&rate>0){const denominator=big(profile.goalAmount)*big(rate);goal={unit:profile.goalUnit,percent:div(buckets.investable,denominator),equivalent:Number(halfEven(buckets.investable*100n,big(rate)))/100,target:profile.goalAmount};}
+   if(safe(rate)&&rate>0){const denominator=big(profile.goalAmount)*big(rate);goal={unit:profile.goalUnit,basis:profile.obligations==null?'GROSS_BEFORE_UNDECLARED_OBLIGATIONS':'AFTER_DECLARED_OBLIGATIONS_AND_KNOWN_RESERVATIONS',percent:div(goalFree,denominator),equivalent:Number(halfEven(goalFree*100n,big(rate)))/100,target:profile.goalAmount};}
  }
  const gaps=[];
  if(unknownInvestable||eligible.length===0)gaps.push('OWNERSHIP_OR_SCOPE');
@@ -85,9 +99,15 @@ export function evaluateFit(summary,metadata,profile){
  if(profile.obligations==null)gaps.push('OBLIGATIONS');
  if(!goal)gaps.push('GOAL');
  if(!profile.horizon)gaps.push('HORIZON');
- if(!profile.access)gaps.push('ACCESS');
+ if(!profile.access||profile.access==='ندارم')gaps.push('ACCESS');
+ if(!profile.tolerance)gaps.push('TOLERANCE');
+ if(!profile.knowledge||profile.knowledge==='تازه شروع کرده‌ام'&&rows.some(x=>x.h.asset_type==='etf_leveraged'))gaps.push('KNOWLEDGE');
+ if(!profile.behavior)gaps.push('BEHAVIOR');
+ if(!profile.income||profile.income==='درآمد یا ذخیره نامطمئن')gaps.push('INCOME_CAPACITY_UNCERTAIN');
+ if(hasReservations)gaps.push('RESERVATION_TARGET_RECONCILIATION');
+ if(stress.state==='UNKNOWN')gaps.push('STRESS_UNMODELED');
  const readiness={state:gaps.length?'INPUTS_INCOMPLETE':'DESCRIPTIVE_INPUTS_PRESENT',gaps,productionGate:'BLOCKED_BY_GATE'};
- return {state:'DESCRIPTIVE_RESEARCH',target:blocked,readiness,buckets,ownedKnown,netWorth,unknownOwned,unknownInvestable,knownCount:known.length,totalCount:rows.length,knownTotal,uncertainShare:div(add(uncertain.map(({h})=>big(h.value_irr))),knownTotal),exposure,liquid,stress,goal,qualityOK};
+ return {state:'DESCRIPTIVE_RESEARCH',target:blocked,readiness,buckets,ownedKnown,netWorth,unknownOwned,unknownInvestable,knownCount:known.length,totalCount:rows.length,knownTotal,uncertainShare:div(add(uncertain.map(({h})=>big(h.value_irr))),knownTotal),exposure,liquid,stress,goal,qualityOK,allOwnedRisk:summary.risk?.dual_ring??{knownOwned:ownedKnown,equityExposure:div(ownedEquity,ownedKnown),unknownOwned,restricted:buckets.restricted,lossProbability:null}};
 }
 export function outlook({initial,monthly,years,rates,weights,inflation}){
  if(!safe(initial)||!safe(monthly)||!Number.isInteger(years)||years<1||years>10||!Array.isArray(rates)||rates.length!==4||rates.some(x=>!Number.isFinite(x)||x< -50||x>100)||!referencePatterns.includes(weights)||!Number.isFinite(inflation)||inflation<0||inflation>100)throw Error('invalid scenario');

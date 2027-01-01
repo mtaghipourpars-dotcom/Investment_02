@@ -53,6 +53,6 @@ def decide(case):
         beyond=age(selected)>bound
         result.update(value_irr=value_irr(quantity,selected["value"]),basis="LAST_VERIFIED",as_of=selected["effective_at"],coverage="STALE_ESTIMATE",market_history="STALE_LABEL_ONLY" if state=="STALE" and not beyond else "DISABLED")
         result["warning"]="نرخ آخرین ثبت معتبر؛ ارزش برآوردی است" if state=="STALE" else "ناهماهنگی منابع؛ نیازمند احتیاط؛ نرخ معیوب قرنطینه شد"
-        if beyond:result["warning"]+="؛ نرخ بسیار قدیمی است؛ برآورد ارزش امروز نیست"
+        if beyond:result.update(value_irr=None,coverage="UNKNOWN",basis=None,market_history="DISABLED",warning="آخرین نرخ معتبر بسیار قدیمی است و فقط سابقه است؛ ارزش امروز نامعلوم")
     else:result["warning"]="ارزش مشخص نیست؛ صفر نیست"
     return result

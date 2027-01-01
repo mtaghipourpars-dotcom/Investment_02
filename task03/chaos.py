@@ -27,9 +27,10 @@ class CircuitBreaker:
         self.failures=0;self.retry_at=None;self.probe=False
 
 def factor_ten(current, previous):
-    """Diagnostic: exact factor ten (or one tenth) only; never correct a quote automatically."""
+    """Diagnostic: 9.5–10.5x ratio in either direction; quarantine for review, never correct automatically."""
     if not comparable(current,previous) or previous["is_anomaly"] or current["value"] is None or previous["value"] is None:return False
-    return current["value"]==10*previous["value"] or previous["value"]==10*current["value"]
+    a,b=sorted((current["value"],previous["value"]))
+    return a>0 and 19*a<=2*b<=21*a
 
 def triangulate_gold(*, usd_irr_per_usd, international_usd_per_troy_ounce, local_irr_per_gram_18k):
     """Exact-unit diagnostic, synthetic 18K gold only; not a substitute/approval of independent quotes."""
