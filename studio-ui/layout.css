@@ -104,3 +104,11 @@ body{background:var(--bg);color:var(--text)}
  .ovp-markets-grid{grid-template-columns:1fr}
  .studio-fit-chips{grid-template-columns:1fr}
 }
+/* Explicit token precedence, contrast and compact mobile header. */
+.app-header .btn,.subbar .btn,.controls-bar .btn{transition:transform .18s var(--ease)}
+.app-header .btn-secondary,.subbar .btn-secondary,.controls-bar .btn-secondary{background:var(--surface);color:var(--text);border-color:var(--border-strong)}
+.app-header .btn-primary{background:var(--primary);color:var(--primary-text)}
+.app-header .btn-teal{background:#0B766F;color:#fff}
+:root[data-theme=dark] .app-header .btn-teal{background:var(--investor);color:#062522}
+.app-header .icon-btn{background:var(--surface);color:var(--text-2)}
+@media(max-width:760px){.studio-context #page-label{display:none}.studio-context{gap:6px}.controls-inner{padding-block:5px}}
